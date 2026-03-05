@@ -6,8 +6,8 @@ class DeviceBaseConst():
     def __init__(self):
         # 拼接得到copied_data_dir目录的完整路径
         self.current_dir=os.path.dirname(os.path.abspath(__file__))
-        self.copied_data_dir=os.path.join(self.current_dir, "copied_data_dir")
-        self.device_ids_and_names=self.extract_device_ids_and_names(json_file_path=os.path.join(self.copied_data_dir,"device_fact.json"))
+        self.temp_output_dir=os.path.join(self.current_dir, "temp_output")
+        self.device_ids_and_names=self.extract_device_ids_and_names(json_file_path=os.path.join(self.temp_output_dir,"device_fact.json"))
     def extract_device_ids_and_names(self,json_file_path: str = "device_fact.json") -> str:
         """
         从JSON文件中提取所有设备ID和设备名的组合，返回分号分隔的字符串
