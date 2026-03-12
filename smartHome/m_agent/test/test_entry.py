@@ -2,7 +2,7 @@ import os
 import re
 import traceback
 
-from smartHome.m_agent.agent.home_agent import run_ourAgent
+from smartHome.m_agent.agent.old_home_agent import run_ourAgent
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
 from smartHome.m_agent.common.logger import setup_dynamic_indent_logger
 from smartHome.m_agent.test.baselines_homeassitant.sage.sage_coordinator import run_sageAgent

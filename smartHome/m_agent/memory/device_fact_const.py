@@ -1,13 +1,14 @@
 import json
 import os
-
+from typing import List, Dict, Any
 
 class DeviceBaseConst():
     def __init__(self):
         # 拼接得到copied_data_dir目录的完整路径
         self.current_dir=os.path.dirname(os.path.abspath(__file__))
         self.temp_output_dir=os.path.join(self.current_dir, "temp_output")
-        self.device_ids_and_names=self.extract_device_ids_and_names(json_file_path=os.path.join(self.temp_output_dir,"device_fact.json"))
+        self.device_fact_file=os.path.join(self.temp_output_dir,"device_fact.json")
+        self.device_ids_and_names=self.extract_device_ids_and_names(json_file_path=self.device_fact_file)
     def extract_device_ids_and_names(self,json_file_path: str = "device_fact.json") -> str:
         """
         从JSON文件中提取所有设备ID和设备名的组合，返回分号分隔的字符串
@@ -46,7 +47,57 @@ class DeviceBaseConst():
 
         return result_str
 
+    def get_device_states_capabilities(self,device_id_list: List[str], json_file_path: str=None) -> Dict[str, Dict[str, Any]]:
+        """
+        根据设备ID列表和JSON文件路径，提取设备的状态、能力信息，形成字典
+        返回格式：{设备ID: {"states": 状态信息, "capabilities": 能力信息}, ...}
+
+        Args:
+            device_id_list: 设备ID列表，如 ["cf03cb835279ea4876ab6ee202aa9832", ...]
+            json_file_path: JSON文件的完整路径
+
+        Returns:
+            以设备ID为键，值为包含states、capabilities的字典
+
+        Raises:
+            FileNotFoundError: JSON文件不存在时抛出
+            json.JSONDecodeError: JSON文件格式错误时抛出
+        """
+        result_dict = {}
+        if json_file_path is None:
+            json_file_path=self.device_fact_file
+        try:
+            # 读取并解析JSON文件
+            with open(json_file_path, 'r', encoding='utf-8') as f:
+                device_data = json.load(f)
+
+            # 遍历设备ID列表，提取目标字段（仅states和capabilities）
+            for device_id in device_id_list:
+                if device_id in device_data:
+                    # 只提取states和capabilities，去掉冗余的device_id
+                    result_dict[device_id] = {
+                        "states": device_data[device_id].get("states"),
+                        "capabilities": device_data[device_id].get("capabilities")
+                    }
+                else:
+                    # 设备ID不存在时，states和capabilities设为None
+                    result_dict[device_id] = {
+                        "states": None,
+                        "capabilities": None
+                    }
+                    print(f"警告：设备ID {device_id} 未在JSON文件中找到")
+
+        except FileNotFoundError:
+            raise FileNotFoundError(f"错误：找不到指定的JSON文件 {json_file_path}")
+        except json.JSONDecodeError:
+            raise json.JSONDecodeError("错误：JSON文件格式不正确", json_file_path, 0)
+
+        return result_dict
+
+
+
 DEVICEBASECONST=DeviceBaseConst()
 
 if __name__ == "__main__":
-    print(DEVICEBASECONST.device_ids_and_names)
+    # print(DEVICEBASECONST.device_ids_and_names)
+    print(DEVICEBASECONST.get_device_states_capabilities(["31ae92d8a163d77f8d6a5741c0d1b89c","d914ad946380fb5987bc7ff313bb0a45"]))

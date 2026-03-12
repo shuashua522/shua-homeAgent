@@ -16,14 +16,11 @@ from smartHome.m_agent.agent.langchain_middleware import AgentContext, log_befor
 from smartHome.m_agent.common.get_llm import get_llm
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
 from smartHome.m_agent.memory.agent.query_agent import query_tool
+from smartHome.m_agent.memory.device_fact_const import DEVICEBASECONST
 from smartHome.m_agent.memory.fact_memory import SMARTHOMEMEMORY
-
+from langchain.tools import tool
 from pydantic import BaseModel, Field
 from typing import List  # 推荐导入List，规范类型注解
-
-from smartHome.m_agent.memory.vector_device import get_device_constraints_individual_match_text, \
-    get_device_all_states, get_device_all_capabilities, get_device_all_usage_habits, get_devices_states, \
-    get_devices_capabilities, get_devices_usage_habits
 
 
 class DeviceInfo(BaseModel):
@@ -113,7 +110,7 @@ class SmartHomeAgentState(TypedDict):
     llm_calls: int
 
 
-def node_router(state:SmartHomeAgentState)-> Command[Literal["filter_node","planner_node","deliver_node", END]]:
+def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
     """
     路由节点
     :param state:
@@ -121,14 +118,18 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["filter_node","plan
     """
 
     prompt = f"""
-        调用不同的节点来完成任务，比如任务中没有给出具体设备ID时，需要输出
-        filter：筛选出可用于完成任务的设备ID
-        do_task: 根据设备ID和任务来调用设备完成任务
-        answer: 交付任务，回复用户
+        【任务】{state["command"]}
+        调用工具来完成任务，如果任务中没有指明设备ID，需要先通过@tool tool_filter得到设备ID列表。
+        再得到设备ID列表后，可以将任务和设备IDs传递给@tool tool_planner来完成任务。
+        最后，汇报本次任务执行情况。
+        
+        **如果任务不是调用或者可能涉及到调用智能家居的任务，直接结束。并简短说明原因即可。但需谨慎，因为有些看似不会涉及智能家居，但可能属于用户的场景设定，比如“天气很糟”，对应提醒我关窗**
         """
     agent = create_agent(model=get_llm(),
                          tools=[
                                 # ask_human
+                             tool_filter,
+                             tool_planner
                                 ],
                          # response_format=DeviceIdList,
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
@@ -141,41 +142,21 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["filter_node","plan
         context=AgentContext(agent_name="home_路由节点")
     )
 
-    deviceInfoList = result["structured_response"]
-    # 无缩进（紧凑格式，适合传输/存储）
-    json_str_compact = deviceInfoList.model_dump_json()
-    # 带缩进（美化格式，适合调试/查看）
-    json_str_pretty = deviceInfoList.model_dump_json(indent=4)
-
-    content = [AIMessage(content=json_str_compact)]
+    content = [AIMessage(content=result["messages"][-1].content)]
     # if:
     return Command(
-        update={"messages": content,
-                "first_filter_devices":json_str_compact},  # Store raw results or error
-        goto="filter_2_node"
+        update={"messages": content,},  # Store raw results or error
+        goto="deliver_node"
     )
 
-def node_filter(state:SmartHomeAgentState)-> Command[Literal["router_node", END]]:
+@tool
+def tool_filter(task:str):
     """
-    筛选设备
-    :param state:
-    :return:
+    筛选出执行task所需的设备ID列表
     """
-    system_prompt = f"""
-            根据所有的设备简介（设备能做什么，能从设备获取到什么），选出可能能用于完成此次任务的设备ID列表，并简单说明理由.
-            - 通过调用工具获取设备信息
-            - 如果【任务】里的设备有限定条件，比如床边的灯、卧室的空调等，你不需要在意限定条件，只需要根据设备能做什么、能获取什么来筛选可能的设备，之后会根据限定条件进一步筛选
-            - 如果理由是可能性的，那么说明理由应该包含"可能"，否则容易误导。比如插座，可能连接着服务器。
-            """
     prompt = f"""
-        【任务】：{state["command"]}
-        【候选设备集】：{state["first_filter_devices"]}
-        - 候选设备的理由仅供参考，并不能说明该设备就一定满足条件。
-        如果用户指令包含约束条件，根据约束条件（设备环境信息、用户对设备的称呼等），从候选设备里挑出满足的设备。
-        - 比如用户要打开客厅餐桌的灯和卧室床边的灯，候选设备集里有两盏灯（灯1和灯2），那么需要调用tool获取这两盏灯各自与[[客厅，餐桌],[卧室，床边]]的相似记忆内容。
-        - 然后检查是否有说明这两盏灯满足条件，如果都不满足，那么不应该选用。比如灯1的检索到的记忆既没说明其在卧室，也没说明其在客厅，那么不该选出灯1
-        - 用户如果明确给出了设备ID，那就直接用好了，不用再分析
-        - 不要选出明显没用的设备
+        【任务】：{task}
+        调用查询工具来获取task中所需的设备IDs
         最后保留设备ID，和简单说明理由。如果没有任何设备满足约束条件，说明原因。
         """
     agent = create_agent(model=get_llm(),
@@ -194,39 +175,64 @@ def node_filter(state:SmartHomeAgentState)-> Command[Literal["router_node", END]
         context = AgentContext(agent_name="home_过滤节点")
     )
 
-    # deviceInfoList = result["structured_response"]
+    deviceInfoList = result["structured_response"]
     # # 无缩进（紧凑格式，适合传输/存储）
     # json_str_compact = deviceInfoList.model_dump_json()
     # # 带缩进（美化格式，适合调试/查看）
     # json_str_pretty = deviceInfoList.model_dump_json(indent=4)
-    json_str_compact=result["messages"][-1].content
+    # ans=result["messages"][-1].content
 
-    content = [AIMessage(content=json_str_compact)]
-    return Command(
-        update={"messages": content,
-                "filter_devices": json_str_compact},  # Store raw results or error
-        goto="router_node"
-    )
+    return deviceInfoList
 
-def node_planner(state:SmartHomeAgentState)-> Command[Literal["router_node", END]]:
+
+def device_id_list_to_ids(device_id_list_obj: DeviceIdList) -> List[str]:
+    """
+    将DeviceIdList对象转换为纯设备ID列表
+
+    Args:
+        device_id_list_obj: DeviceIdList类型的Pydantic对象
+
+    Returns:
+        仅包含设备ID的字符串列表，若devices为空则返回空列表
+
+    Example:
+        >>> obj = DeviceIdList(devices=[DeviceInfo(device_id="123", device_name="灯", device_reason="理由")])
+        >>> device_id_list_to_ids(obj)
+        ["123"]
+    """
+    # 遍历devices列表，提取每个DeviceInfo的device_id字段
+    device_ids = [device_info.device_id for device_info in device_id_list_obj.devices]
+    return device_ids
+@tool
+def tool_planner(task:str,devices:DeviceIdList):
     """
     规划和执行
     :param state:
     :return:
     """
+    # 补充可以根据设备ID获取设备能力、设备状态类型
+    device_info=DEVICEBASECONST.get_device_states_capabilities(device_id_list_to_ids(devices))
     prompt=f"""
-    【任务】：{state["command"]}
-    【候选设备集】：{state["second_filter_devices"]}
+    【任务】：{task}
+    【候选设备集】：{devices.model_dump_json()}
     根据任务及设备能力和状态类型、使用习惯，规划出应该让每个设备做什么
     - 计划表里的计划需要包含设备ID
-    - 除非用户明确包含持久化监控某个设备，否则计划中不能出现持久化操作
+    - 除非任务明确包含持久化监控某个设备或许显示提到持久化、建立自动化规则，否则计划中不能出现持久化操作
     - 不要奢望通过和用户交互得到答案，用户无法直接回复你。所以不要问用户，自己做。
     - 不要向用户确认计划！！！制定计划就自己执行
+    - 对于用户没有指明要调整设备到什么状态，如果存在用户偏好（通用偏好或者设备特定偏好），那么应该按照其规划调用方案；否则依照常理来规划。
+    - 如果需要知晓某个设备的使用偏好，请使用@tool query_tool查询对应设备ID的偏好
+    - 因为初始暂不可能掌握设备的实时状态，比如当前亮度值。所以如果任务包含类似调亮灯光这类，你要么在计划中指明调亮或者先定个获取设备状态的计划；绝不应该直接指定亮度值。
+    下面是参考信息：
+    [用户的通用偏好（不会存储特定与某个设备的偏好）]：{SMARTHOMEMEMORY.general_preferences}
+    [设备能力和属性信息]：{device_info}
     """
-    # todo 改成从设备列表获取 设备能力和获取状态
     agent = create_agent(
         model=get_llm(),
-        tools=[get_devices_states,get_devices_capabilities,get_devices_usage_habits,executor_planning],
+        tools=[
+            # get_devices_states,get_devices_capabilities,get_devices_usage_habits,
+                query_tool,
+               executor_planning],
         middleware=[log_before, log_response, log_before_agent, log_after_agent],
         context_schema=AgentContext
     )
@@ -234,7 +240,7 @@ def node_planner(state:SmartHomeAgentState)-> Command[Literal["router_node", END
         input={"messages": [
             {"role": "system", "content": prompt},
         ]},
-        context = AgentContext(agent_name="规划阶段")
+        context = AgentContext(agent_name="home_规划阶段")
     )
 
     # msg_content = "\n" + "\n".join(map(repr, result["messages"]))
@@ -242,14 +248,8 @@ def node_planner(state:SmartHomeAgentState)-> Command[Literal["router_node", END
     # GLOBALCONFIG.logger.info(msg_content)
     # GLOBALCONFIG.logger.info("\n")
 
-    content = [AIMessage(content=result["messages"][-1].content)]
-    return Command(
-        update={
-            "messages": content,
-            "planning_result": result["messages"][-1].content
-                },  # Store raw results or error
-        goto="router_node"
-    )
+    ans=result["messages"][-1].content
+    return ans
 
 def node_deliver(state:SmartHomeAgentState)-> Command[Literal[END]]:
     """
@@ -257,13 +257,12 @@ def node_deliver(state:SmartHomeAgentState)-> Command[Literal[END]]:
     :param state:
     :return:
     """
-    GLOBALCONFIG.print_nested_log(f"=======简要：==========\n{state['first_filter_devices']}\n{state['second_filter_devices']}\n{state['planning_result']}\n")
 
-    content = [AIMessage(content="end")]
+    # content = [AIMessage(content="end")]
     return Command(
         update={
-            "messages": content,
-            "final_answer": content
+            # "messages": content,
+            # "final_answer": content
         },  # Store raw results or error
         goto=END
     )
@@ -272,8 +271,6 @@ def run_ourAgent(task:str):
     agent_builder = StateGraph(SmartHomeAgentState)
     # Add nodes
     agent_builder.add_node("router_node", node_router)
-    agent_builder.add_node("filter_node", node_filter)
-    agent_builder.add_node("planner_node", node_planner)
     agent_builder.add_node("deliver_node", node_deliver)
 
     agent_builder.add_edge(START, "router_node")
@@ -293,11 +290,14 @@ def run_ourAgent(task:str):
     # for m in result["messages"]:
     #     m.pretty_print()
 
+    return result["messages"][-1].content
+
 
 if __name__ == "__main__":
     # run_ourAgent("开灯")
     # run_ourAgent("不，就打开我当前位置的灯就行")
-    run_ourAgent("打开客厅灯")
+    # run_ourAgent("打开客厅灯")
     # run_ourAgent("关闭所有灯，我睡觉时不留灯开着。也不用音乐。")
     # run_ourAgent("打开卧室灯164c1a92b8ce9cda0e2a8c13440b4722")
-    # run_ourAgent("打开卧室灯")
+    res=run_ourAgent("你好")
+    print(res)

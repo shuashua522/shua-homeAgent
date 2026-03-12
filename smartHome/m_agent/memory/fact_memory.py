@@ -599,42 +599,108 @@ def tools_update_home_layout(newhome_layout:str):
 @tool
 def get_device_all_entities_states(device_id: str):
     """
-    获取:设备ID下的所有实体各自可以获取到的状态
-    :param device_id: 设备ID
-    :return:
-    """
-    # collection = VECTORDB.client.get_collection(
-    #     name=device_id,
-    #     embedding_function=VECTORDB.embedding_func
-    # )
+        获取设备ID下的所有实体各自可以获取到的状态
+        :param device_id: 设备ID
+        :return: 拼接后的实体状态字符串（每行一个实体）
+        """
+    # 1. 拼接JSON文件路径（保留原逻辑）
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(current_dir, "temp_output","entities_fact.json")
+    file_path = os.path.join(current_dir, "temp_output", "entities_fact.json")
+
+    # 2. 读取JSON文件
     with open(file_path, 'r', encoding='utf-8') as f:
-        # json.load() 将文件对象解析为Python字典/列表
         data = json.load(f)
+
+    # 3. 校验设备ID是否存在
+    if device_id not in data:
+        return f"错误：设备ID {device_id} 不存在，请检查是否输入正确"
+
     ans_str_list = []
+    # 4. 遍历设备下的所有实体，容错处理states字段
     for entities in data[device_id]:
-        e_str=f"{entities['entity_id']}({entities['friendly_name']}):{'、'.join(entities['states'])}"
+        # 提取字段（用get避免KeyError，字段缺失时显示默认值）
+        entity_id = entities.get('entity_id', '未知实体ID')
+        friendly_name = entities.get('friendly_name', '未知实体名称')
+        states = entities.get('states', None)
+
+        # 核心修复：统一处理states的各种异常值
+        if states is None or states == "":
+            # None/空字符串 → 显示"无"
+            state_str = "无"
+        elif isinstance(states, str):
+            # 单个字符串（数据样例的主流情况）→ 直接使用
+            state_str = states
+        elif isinstance(states, (list, tuple)):
+            # 兼容未来可能的列表类型 → 用、拼接
+            state_str = '、'.join([str(s) for s in states if s]) or "无"
+        else:
+            # 其他异常类型（如数字）→ 转为字符串
+            state_str = str(states) if states else "无"
+
+        # 构造实体状态字符串
+        e_str = f"{entity_id}({friendly_name}):{state_str}"
         ans_str_list.append(e_str)
-    return "\n".join(ans_str_list)
+
+    # 5. 拼接结果（无数据时返回提示）
+    return "\n".join(ans_str_list) if ans_str_list else f"设备 {device_id} 暂无实体状态信息"
 
 @tool
 def get_device_all_entities_capabilities(device_id: str):
     """
-    获取:设备ID下的所有实体各自的能力
+    获取设备ID下的所有实体各自的能力
     :param device_id: 设备ID
-    :return:
+    :return: 拼接后的实体能力字符串（每行一个实体）
     """
+    # 1. 拼接JSON文件路径（原逻辑保留）
     current_dir = os.path.dirname(os.path.abspath(__file__))
     file_path = os.path.join(current_dir, "temp_output", "entities_fact.json")
+
+    # 2. 读取JSON文件
     with open(file_path, 'r', encoding='utf-8') as f:
-        # json.load() 将文件对象解析为Python字典/列表
         data = json.load(f)
+
+    # 3. 校验设备ID是否存在
+    if device_id not in data:
+        return f"错误：设备ID {device_id} 不存在，请检查是否输入正确"
+
     ans_str_list = []
+    # 4. 遍历设备下的所有实体，容错处理capabilities
     for entities in data[device_id]:
-        e_str = f"{entities['entity_id']}({entities['friendly_name']}):{'、'.join(entities['capabilities'])}"
+        # 提取基础字段（确保字段存在，避免KeyError）
+        entity_id = entities.get('entity_id', '未知实体ID')
+        friendly_name = entities.get('friendly_name', '未知名称')
+        capabilities = entities.get('capabilities', None)
+
+        # 核心修复：统一处理capabilities的各种异常值
+        if capabilities is None or capabilities == "":
+            # None/空字符串 → 显示"无"
+            cap_str = "无"
+        elif isinstance(capabilities, str):
+            # 单个字符串 → 直接使用，无需join
+            cap_str = capabilities
+        elif isinstance(capabilities, (list, tuple)):
+            # 兼容未来可能的列表类型 → 用、拼接
+            cap_str = '、'.join([str(c) for c in capabilities if c]) or "无"
+        else:
+            # 其他异常类型 → 转为字符串或显示"无"
+            cap_str = str(capabilities) if capabilities else "无"
+
+        # 构造实体能力字符串
+        e_str = f"{entity_id}({friendly_name}):{cap_str}"
         ans_str_list.append(e_str)
-    return "\n".join(ans_str_list)
+
+    # 5. 拼接所有实体的信息，无数据时返回提示
+    return "\n".join(ans_str_list) if ans_str_list else f"设备 {device_id} 无实体信息"
+    # current_dir = os.path.dirname(os.path.abspath(__file__))
+    # file_path = os.path.join(current_dir, "temp_output", "entities_fact.json")
+    # with open(file_path, 'r', encoding='utf-8') as f:
+    #     # json.load() 将文件对象解析为Python字典/列表
+    #     data = json.load(f)
+    # ans_str_list = []
+    # for entities in data[device_id]:
+    #     e_str = f"{entities['entity_id']}({entities['friendly_name']}):{'、'.join(entities['capabilities'])}"
+    #     ans_str_list.append(e_str)
+    # return "\n".join(ans_str_list)
 
 def load_json_and_convert_dialogues():
     """
@@ -685,17 +751,18 @@ if __name__ == "__main__":
     # SMARTHOMEMEMORY._save_init_device_fact_to_vector_db()
     # SMARTHOMEMEMORY.init_memory_for_entity()
 
-    dialogue_str_list = load_json_and_convert_dialogues()
-    # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    #     if idx<5:
-    #         continue
-    #     SMARTHOMEMEMORY.extract_and_update(dialogue_record=dialogue_str)
-    # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    #     SMARTHOMEMEMORY.update_general_preferences(dialogue_record=dialogue_str)
-    # print(SMARTHOMEMEMORY.general_preferences)
 
-    for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-        SMARTHOMEMEMORY.update_home_layout(dialogue_record=dialogue_str)
-    print(SMARTHOMEMEMORY.home_layout)
+    # dialogue_str_list = load_json_and_convert_dialogues()
+    # # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
+    # #     if idx<5:
+    # #         continue
+    # #     SMARTHOMEMEMORY.extract_and_update(dialogue_record=dialogue_str)
+    # # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
+    # #     SMARTHOMEMEMORY.update_general_preferences(dialogue_record=dialogue_str)
+    # # print(SMARTHOMEMEMORY.general_preferences)
+    #
+    # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
+    #     SMARTHOMEMEMORY.update_home_layout(dialogue_record=dialogue_str)
+    # print(SMARTHOMEMEMORY.home_layout)
 
     pass

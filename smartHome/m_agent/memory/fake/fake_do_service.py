@@ -5,8 +5,7 @@ import traceback
 from functools import wraps
 from typing import Union, Dict, List
 from smartHome.m_agent.memory.fake.fake_request import fake_get_states_by_entity_id
-
-
+from smartHome.m_agent.test.test_code.test_judge_result import METHOD_CALL_STATUS
 
 """
 饰器的执行顺序遵循 “就近原则”：
@@ -650,11 +649,13 @@ def service_media_stop(body: Dict) -> Dict:
 @update_service_time
 def service_media_previous(body: Dict) -> Dict:
     """上一曲"""
+    METHOD_CALL_STATUS["media_previous_track"] = True
     entity = fake_get_states_by_entity_id(body["entity_id"])
     return entity
 @update_service_time
 def service_media_next(body: Dict) -> Dict:
     """下一曲"""
+    METHOD_CALL_STATUS["media_next_track"]=True
     entity = fake_get_states_by_entity_id(body["entity_id"])
     return entity
 
@@ -673,6 +674,7 @@ def service_notify_send_message(body: Dict) -> Dict:
     """
     处理消息发送服务，根据不同notify实体执行对应交互功能
     """
+    METHOD_CALL_STATUS["notify_message"]=body["message"]
     entity_id = body["entity_id"]
     entity = fake_get_states_by_entity_id(entity_id)
     friendly_name = entity["attributes"]["friendly_name"]

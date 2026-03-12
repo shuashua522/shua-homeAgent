@@ -145,8 +145,8 @@ class VectorDB():
         # 步骤1：输入参数校验（保留原有逻辑）
         if not isinstance(collection_name, str) or len(collection_name.strip()) == 0:
             raise ValueError("集合名称（collection_name）不能为空且必须为字符串")
-        if not isinstance(old_content, str) or len(old_content.strip()) == 0:
-            raise ValueError("待匹配文本（old_content）不能为空且必须为字符串")
+        # if not isinstance(old_content, str) or len(old_content.strip()) == 0:
+        #     raise ValueError("待匹配文本（old_content）不能为空且必须为字符串")
         if not isinstance(topk, int) or topk <= 0:
             raise ValueError("TopK（topk）必须为正整数")
 
@@ -584,4 +584,7 @@ if __name__ == "__main__":
     #                                  doc_id="c9f7f84e6e0545dd81150278df0997a7",
     #                                  new_content="被用户叫做泥马"
     #                                  )
-    VECTORDB.print_all_collections_content()
+
+    print(VECTORDB.retrieve_similar_content(collection_name=VECTORDB.devicesDbName, old_content="",
+                                            device_id="21ab4b42c3e6a3fb27f93385082d4075"))
+    # VECTORDB.print_all_collections_content()

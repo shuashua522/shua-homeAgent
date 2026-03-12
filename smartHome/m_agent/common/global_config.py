@@ -47,6 +47,7 @@ class Global_Config():
         # 设置LangSmith跟踪开关和API密钥和标签
         os.environ["LANGSMITH_TRACING"] = llm_configparser.get('LangSmith', 'langsmith_tracing')
         os.environ["LANGSMITH_API_KEY"] = llm_configparser.get('LangSmith', 'langsmith_api_key')
+        os.environ["LANGSMITH_PROJECT"] = llm_configparser.get('LangSmith', 'LANGSMITH_PROJECT')
 
         return llm_configparser
 

@@ -19,6 +19,7 @@ class homeassitant_data():
         self.services = json.load(open(services_path, "r", encoding="utf-8"))
     def init_entities(self):
         self.entities = json.load(open(entities_path, "r", encoding="utf-8"))
+
 HOMEASSITANT_DATA=homeassitant_data()
 
 def fake_get_services_by_domain(domain:str):

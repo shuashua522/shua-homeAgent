@@ -1,6 +1,10 @@
 import traceback
 
 from langchain.tools import tool
+
+from smartHome.m_agent.test.test_code.test_judge_result import METHOD_CALL_STATUS
+
+
 def run_code(code_define: str, code_run: str):
     """
     Run some code in a string and return the result
@@ -33,6 +37,7 @@ def PythonInterpreterTool(command)->str:
     Use this tool to run python code to automate tasks when necessary.
     Use like python_interpreter(<python code string here>). Make sure the last line is the entrypoint to your code.
     """
+    METHOD_CALL_STATUS["persistent_code"]=command
     command = command.replace("```", "").replace("python", "")
     try:
         # 将代码分割为“定义部分”和“执行部分”：按最后一个换行符拆分
@@ -67,7 +72,7 @@ def NotifyOnConditionTool(function_name,notify_when,condition_description,action
     """
     Use this tool to get notified when a condition occurs. It should be called keys:
     function_name (str): name of the function that checks the condition
-    notify_when (bool): [true, false]
+    notify_when (bool): [true, false]，即当调用function_name对应的函数得到的布尔返回值==notify_when时，执行action_description描述的动作。
     condition_description (str)
     action_description (str): what to do when the condition is met
     """

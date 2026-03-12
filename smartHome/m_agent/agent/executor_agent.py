@@ -76,7 +76,7 @@ def check_device(task:str):
     :param task:
     :return:
     """
-    from smartHome.m_agent.agent.home_agent import run_ourAgent
+    from smartHome.m_agent.agent.old_home_agent import run_ourAgent
     return run_ourAgent(task=task)
 @tool
 def check_smart_home_action_execution(device_id: str,task:str):
@@ -160,6 +160,12 @@ def start_device_persistent_monitoring(device_id: str,when_true:str,then_do:str)
             3. 编写代码，在代码中可以直接调用函数tool_get_states_by_entity_id()，我会确保其在运行时存在
             4. 调用@tool PythonInterpreterTool 运行一次代码，确保编写执行无误
             5. 调用工具持久化监控
+            
+            关于编写的代码-注意事项：
+            - 编写的代码应分为“定义部分”和“执行部分”
+            - 应该包含一个函数，函数的返回值为布尔类型
+            - 最后一行为执行入口（如函数调用），其余为定义（如函数、变量定义）
+            - 函数的名字用来传递给@tool NotifyOnConditionTool，其返回值用于持续监控的条件判断
             """
     agent = create_agent(model=get_llm(),
                          tools=[get_device_all_entities_capabilities, tool_get_states_by_entity_id,PythonInterpreterTool,NotifyOnConditionTool],
