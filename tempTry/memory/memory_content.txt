@@ -1,0 +1,316 @@
+D:\anaconda\envs\mySmart_env\python.exe F:\PyCharm\shua-smartHomeAgent\smartHome\m_agent\memory\vector_device.py
+================================================================================
+📋 开始打印向量库所有集合及内容
+================================================================================
+
+【1】集合基本信息
+  - 集合名称（设备ID）：devicesInfo
+  - 集合元数据：{'description': '存储设备信息'}
+  - 集合内文档数量：56
+  - ------------------------------------------------------------
+  【文档1】
+    - 文档ID：7f62ad60fbdc422dbd3ee3918b291d40
+    - 文档内容：门窗接触状态（开/关）；光照度等级（枚举：弱，强）；电池电量（百分比，%）
+    - 文档元数据：{'usage_habits': False, 'source': 'N/A', 'supplementary_info': False, 'states': True, 'device_name': '门窗传感器', 'create_time': '2026-03-04T20:40:05.760530', 'device_id': 'cf03cb835279ea4876ab6ee202aa9832', 'capabilities': False, 'update_time': '2026-03-04T20:40:05.760530'}
+    --------------------------------------------------
+  【文档2】
+    - 文档ID：e34a21020ff1460bacf0a674aac5fa8f
+    - 文档内容：
+    - 文档元数据：{'supplementary_info': False, 'usage_habits': False, 'device_id': 'cf03cb835279ea4876ab6ee202aa9832', 'device_name': '门窗传感器', 'states': False, 'create_time': '2026-03-04T20:40:06.518107', 'source': 'N/A', 'update_time': '2026-03-04T20:40:06.518107', 'capabilities': True}
+    --------------------------------------------------
+  【文档3】
+    - 文档ID：ac6923d7a0634c2cb7cf14cf1c4924aa
+    - 文档内容：
+    - 文档元数据：{'source': 'N/A', 'usage_habits': True, 'update_time': '2026-03-04T20:40:06.728167', 'supplementary_info': False, 'states': False, 'create_time': '2026-03-04T20:40:06.728167', 'capabilities': False, 'device_name': '门窗传感器', 'device_id': 'cf03cb835279ea4876ab6ee202aa9832'}
+    --------------------------------------------------
+  【文档4】
+    - 文档ID：dc0f08651ed8433e887bb0d733fb0e6e
+    - 文档内容：supplementary_info: 设备安装位置=进家门；用户描述=按在进家的门上；device_id=cf03cb835279ea4876ab6ee202aa9832；device_name=门...
+    - 文档元数据：{'device_name': '门窗传感器', 'create_time': '2026-03-04T20:40:06.943061', 'capabilities': False, 'device_id': 'cf03cb835279ea4876ab6ee202aa9832', 'source': 'N/A', 'supplementary_info': True, 'states': False, 'usage_habits': False, 'update_time': '2026-03-04T20:40:06.943061'}
+    --------------------------------------------------
+  【文档5】
+    - 文档ID：5579c8ea75b54e55a531b1cd36458a16
+    - 文档内容：光照度：弱/强；电池电量：百分比(%)；门窗接触状态：开/关
+补充信息: 放置位置：客厅窗户
+    - 文档元数据：{'device_name': '门窗传感器', 'source': 'N/A', 'device_id': 'd914ad946380fb5987bc7ff313bb0a45', 'usage_habits': False, 'states': True, 'supplementary_info': False, 'update_time': '2026-03-04T20:40:07.156933', 'create_time': '2026-03-04T20:40:07.156933', 'capabilities': False}
+    --------------------------------------------------
+  【文档6】
+    - 文档ID：b4d30ca7a4da4bac87dd79bcf1f49cec
+    - 文档内容：
+    - 文档元数据：{'device_id': 'd914ad946380fb5987bc7ff313bb0a45', 'usage_habits': False, 'supplementary_info': False, 'device_name': '门窗传感器', 'update_time': '2026-03-04T20:40:07.371463', 'capabilities': True, 'source': 'N/A', 'create_time': '2026-03-04T20:40:07.371463', 'states': False}
+    --------------------------------------------------
+  【文档7】
+    - 文档ID：7956cc6f795d40558a9e6bc8df0d61dc
+    - 文档内容：
+    - 文档元数据：{'update_time': '2026-03-04T20:40:07.573924', 'capabilities': False, 'device_id': 'd914ad946380fb5987bc7ff313bb0a45', 'device_name': '门窗传感器', 'states': False, 'source': 'N/A', 'usage_habits': True, 'create_time': '2026-03-04T20:40:07.573924', 'supplementary_info': False}
+    --------------------------------------------------
+  【文档8】
+    - 文档ID：b7a258129b20411ab53e6e2d716a9761
+    - 文档内容：supplementary_info: 设备安装位置=客厅窗户；用户描述=按在客厅窗户上；device_id=d914ad946380fb5987bc7ff313bb0a45；device_name=...
+    - 文档元数据：{'supplementary_info': True, 'create_time': '2026-03-04T20:40:07.918860', 'capabilities': False, 'update_time': '2026-03-04T20:40:07.918860', 'states': False, 'usage_habits': False, 'device_name': '门窗传感器', 'device_id': 'd914ad946380fb5987bc7ff313bb0a45', 'source': 'N/A'}
+    --------------------------------------------------
+  【文档9】
+    - 文档ID：8492cabcfe70448487f4c1727e3f4a99
+    - 文档内容：灯: 开关状态(on/off)、亮度(brightness, 0-255)、当前灯效(effect)、色彩模式(color_mode); 按键实体: 按下触发/最近按下时间戳或瞬时按压事件（按键触发记...
+    - 文档元数据：{'create_time': '2026-03-04T20:40:08.120203', 'states': True, 'source': 'N/A', 'supplementary_info': False, 'capabilities': False, 'device_id': '31ae92d8a163d77f8d6a5741c0d1b89c', 'update_time': '2026-03-04T20:40:08.120203', 'usage_habits': False, 'device_name': '米家智能台灯Lite'}
+    --------------------------------------------------
+  【文档10】
+    - 文档ID：75a5d20c5f1648efa67abb6900758ad9
+    - 文档内容：灯光控制：开/关；调节亮度（连续，0-255）；选择/切换灯效（effect，支持列表: ['mode 0','mode 1','mode 2']）；按键触发：支持调用 button.press 触发...
+    - 文档元数据：{'capabilities': True, 'supplementary_info': False, 'usage_habits': False, 'create_time': '2026-03-04T20:40:08.357856', 'source': 'N/A', 'device_name': '米家智能台灯Lite', 'states': False, 'device_id': '31ae92d8a163d77f8d6a5741c0d1b89c', 'update_time': '2026-03-04T20:40:08.357856'}
+    --------------------------------------------------
+  【文档11】
+    - 文档ID：228b577025494cc19c030ad8deb795ec
+    - 文档内容：
+    - 文档元数据：{'states': False, 'create_time': '2026-03-04T20:40:08.594074', 'source': 'N/A', 'device_name': '米家智能台灯Lite', 'update_time': '2026-03-04T20:40:08.594074', 'capabilities': False, 'usage_habits': True, 'device_id': '31ae92d8a163d77f8d6a5741c0d1b89c', 'supplementary_info': False}
+    --------------------------------------------------
+  【文档12】
+    - 文档ID：fa2f96b374d04057aeb4df959c2e9b86
+    - 文档内容：设备ID: 31ae92d8a163d77f8d6a5741c0d1b89c
+设备类型: 米家智能台灯Lite
+用户补充信息: 用户称呼为“卧室床边的灯”；位置：卧室床边。
+    - 文档元数据：{'device_name': '米家智能台灯Lite', 'usage_habits': False, 'supplementary_info': True, 'update_time': '2026-03-04T20:40:08.797001', 'source': 'N/A', 'capabilities': False, 'device_id': '31ae92d8a163d77f8d6a5741c0d1b89c', 'create_time': '2026-03-04T20:40:08.797001', 'states': False}
+    --------------------------------------------------
+  【文档13】
+    - 文档ID：6216afbe72e646aea72ed0c47df3e96b
+    - 文档内容：开关状态（on/off）；亮度值；灯效模式（mode 0、mode 1、mode 2）；按键按下时间戳/最近按压事件（以时间戳或 ISO 8601 形式记录，包含：开关切换、亮度+、亮度- 等按键事件...
+    - 文档元数据：{'source': 'N/A', 'capabilities': False, 'device_id': 'e2bf03e9b274e88f9e7b6852d1e2c90d', 'update_time': '2026-03-04T20:40:09.000732', 'usage_habits': False, 'device_name': '米家智能台灯Lite', 'states': True, 'create_time': '2026-03-04T20:40:09.000732', 'supplementary_info': False}
+    --------------------------------------------------
+  【文档14】
+    - 文档ID：3adcc1a350f24cdda15b0a46d2449b3f
+    - 文档内容：开/关灯；调节亮度（支持设置具体亮度值）；选择/切换灯效（支持 mode 0、mode 1、mode 2）；触发按键（支持模拟按压/触发按钮，如开关切换、亮度+、亮度-，通过 button.press...
+    - 文档元数据：{'usage_habits': False, 'create_time': '2026-03-04T20:40:09.237024', 'device_id': 'e2bf03e9b274e88f9e7b6852d1e2c90d', 'device_name': '米家智能台灯Lite', 'capabilities': True, 'supplementary_info': False, 'source': 'N/A', 'update_time': '2026-03-04T20:40:09.237024', 'states': False}
+    --------------------------------------------------
+  【文档15】
+    - 文档ID：7d822f4c973746d29fa9e3f8ef8d6fb7
+    - 文档内容：usage_habits: 用户在看书/阅读时，偏好将此台灯设置为中等亮度（台灯开启，亮度中等）。备注：不要打开房间顶部的灯泡用于阅读。
+    - 文档元数据：{'device_id': 'e2bf03e9b274e88f9e7b6852d1e2c90d', 'source': 'N/A', 'update_time': '2026-03-04T20:40:09.575612', 'create_time': '2026-03-04T20:40:09.575612', 'usage_habits': True, 'supplementary_info': False, 'capabilities': False, 'device_name': '米家智能台灯Lite', 'states': False}
+    --------------------------------------------------
+  【文档16】
+    - 文档ID：2c12ea0b640f4d72bc1bf9a93a3fb667
+    - 文档内容：设备ID: e2bf03e9b274e88f9e7b6852d1e2c90d
+设备类型: 米家智能台灯Lite
+用户补充信息: 用户称呼为“书房的台灯”；位置：书房。
+    - 文档元数据：{'device_name': '米家智能台灯Lite', 'update_time': '2026-03-04T20:40:09.776921', 'create_time': '2026-03-04T20:40:09.776921', 'device_id': 'e2bf03e9b274e88f9e7b6852d1e2c90d', 'supplementary_info': True, 'capabilities': False, 'states': False, 'usage_habits': False, 'source': 'N/A'}
+    --------------------------------------------------
+  【文档17】
+    - 文档ID：c29bfae52f6e464f9ad94cebaf857034
+    - 文档内容：按键事件（一次性按下/单击/双击/长按）；网络变化事件（包含 event_type/event_types，支持变化前后值和时间戳）；网关接入方式（枚举：有线、2.4G 无线、5G 无线）；网关 IP...
+    - 文档元数据：{'states': True, 'update_time': '2026-03-04T20:40:10.036821', 'device_id': 'ac5c6e84654cf19a5f91d3d36d0ff05b', 'create_time': '2026-03-04T20:40:10.036821', 'source': 'N/A', 'supplementary_info': False, 'device_name': '小米智能多模网关2', 'capabilities': False, 'usage_habits': False}
+    --------------------------------------------------
+  【文档18】
+    - 文档ID：14bdcc887c3c40b1b51a567a9701b730
+    - 文档内容：设置指示灯亮度（number.set_value，接受1-100的整数百分比）；设置指示灯生效时间段（text.set_value，文本格式 HH:MM-HH:MM）；设置勿扰模式开/关（select...
+    - 文档元数据：{'states': False, 'source': 'N/A', 'update_time': '2026-03-04T20:40:10.283382', 'create_time': '2026-03-04T20:40:10.283382', 'device_name': '小米智能多模网关2', 'capabilities': True, 'usage_habits': False, 'supplementary_info': False, 'device_id': 'ac5c6e84654cf19a5f91d3d36d0ff05b'}
+    --------------------------------------------------
+  【文档19】
+    - 文档ID：8416ba92332341f3a28c233d80611fcd
+    - 文档内容：勿扰模式: 每晚22:00-次日07:00（网关指示灯已设置为勿扰）
+    - 文档元数据：{'create_time': '2026-03-04T20:40:10.520073', 'source': 'N/A', 'capabilities': False, 'device_name': '小米智能多模网关2', 'states': False, 'update_time': '2026-03-04T20:40:10.520073', 'device_id': 'ac5c6e84654cf19a5f91d3d36d0ff05b', 'usage_habits': True, 'supplementary_info': False}
+    --------------------------------------------------
+  【文档20】
+    - 文档ID：5341d3c702e94d97b6c3a91622752e80
+    - 文档内容：用户网络SSID: ccrv-tv
+    - 文档元数据：{'states': False, 'supplementary_info': True, 'device_name': '小米智能多模网关2', 'create_time': '2026-03-04T20:40:10.723079', 'capabilities': False, 'usage_habits': False, 'source': 'N/A', 'update_time': '2026-03-04T20:40:10.723079', 'device_id': 'ac5c6e84654cf19a5f91d3d36d0ff05b'}
+    --------------------------------------------------
+  【文档21】
+    - 文档ID：4c070c3da03a40fc9882c4a8fdebd5ee
+    - 文档内容：设备播放/空闲等媒体状态；播放控制相关属性（播放状态、media_content_type、device_class）；音量数值（volume_level），静音标志（is_volume_muted）...
+    - 文档元数据：{'capabilities': False, 'update_time': '2026-03-04T20:40:10.925961', 'source': 'N/A', 'states': True, 'create_time': '2026-03-04T20:40:10.925961', 'device_id': '21ab4b42c3e6a3fb27f93385082d4075', 'supplementary_info': False, 'device_name': '小米AI音箱（第二代）', 'usage_habits': False}
+    --------------------------------------------------
+  【文档22】
+    - 文档ID：152ebfd1877b41e499c00a60dfe9cc7a
+    - 文档内容：作为媒体播放器：播放、暂停、停止、播放/暂停切换、上一曲、下一曲、精确设置音量、音量步进、静音/取消静音；按钮触发：可通过调用 button.press 触发多种按键动作（示例：停止闹钟、唤醒、播放电...
+    - 文档元数据：{'states': False, 'device_id': '21ab4b42c3e6a3fb27f93385082d4075', 'create_time': '2026-03-04T20:40:11.162578', 'device_name': '小米AI音箱（第二代）', 'update_time': '2026-03-04T20:40:11.162578', 'usage_habits': False, 'capabilities': True, 'supplementary_info': False, 'source': 'N/A'}
+    --------------------------------------------------
+  【文档23】
+    - 文档ID：1348afaa662a4cd4bfdda791bdbe531c
+    - 文档内容：使用习惯：用户偏好接电话时将音箱静音（来电时将音箱静音或将音量调至最低）。
+    - 文档元数据：{'device_id': '21ab4b42c3e6a3fb27f93385082d4075', 'source': 'N/A', 'supplementary_info': False, 'device_name': '小米AI音箱（第二代）', 'usage_habits': True, 'capabilities': False, 'states': False, 'update_time': '2026-03-04T20:40:11.410222', 'create_time': '2026-03-04T20:40:11.410222'}
+    --------------------------------------------------
+  【文档24】
+    - 文档ID：b9328c98b84d4f5b984ac8889fc31ee0
+    - 文档内容：
+    - 文档元数据：{'create_time': '2026-03-04T20:40:11.893581', 'device_name': '小米AI音箱（第二代）', 'states': False, 'update_time': '2026-03-04T20:40:11.893581', 'source': 'N/A', 'supplementary_info': True, 'usage_habits': False, 'capabilities': False, 'device_id': '21ab4b42c3e6a3fb27f93385082d4075'}
+    --------------------------------------------------
+  【文档25】
+    - 文档ID：53f13e42063a439990e64a2bc3b3775a
+    - 文档内容：设备被重置事件；移动检测事件（motion）；光照度（lx）；无移动状态持续时间（秒）；自定义无人移动超时时间（分钟）；电池电量（%）。
+    - 文档元数据：{'usage_habits': False, 'capabilities': False, 'source': 'N/A', 'device_id': '53bea65f446cb0a8150250354cb28a40', 'states': True, 'supplementary_info': False, 'update_time': '2026-03-04T20:40:12.107976', 'create_time': '2026-03-04T20:40:12.107976', 'device_name': '小米人体传感器2S'}
+    --------------------------------------------------
+  【文档26】
+    - 文档ID：d295803b6f494f77abcdc732b5f9ab69
+    - 文档内容：触发并上报“检测到移动”事件；上报当前光照度值(lx)；上报无移动持续时间(秒)；上报和记录自定义无人移动超时(分钟)；测量并上报电池电量百分比；上报设备被重置事件
+补充信息: 放置位置：卧室
+    - 文档元数据：{'device_name': '小米人体传感器2S', 'device_id': '53bea65f446cb0a8150250354cb28a40', 'usage_habits': False, 'states': False, 'update_time': '2026-03-04T20:40:12.323707', 'source': 'N/A', 'create_time': '2026-03-04T20:40:12.323707', 'capabilities': True, 'supplementary_info': False}
+    --------------------------------------------------
+  【文档27】
+    - 文档ID：8c73a6f46a914871b7b4941b13f47b6d
+    - 文档内容：
+    - 文档元数据：{'usage_habits': True, 'states': False, 'capabilities': False, 'device_id': '53bea65f446cb0a8150250354cb28a40', 'device_name': '小米人体传感器2S', 'supplementary_info': False, 'source': 'N/A', 'create_time': '2026-03-04T20:40:12.536897', 'update_time': '2026-03-04T20:40:12.536897'}
+    --------------------------------------------------
+  【文档28】
+    - 文档ID：ec1da89560b54221a43b46d62b8238ad
+    - 文档内容：
+    - 文档元数据：{'states': False, 'source': 'N/A', 'supplementary_info': True, 'usage_habits': False, 'device_name': '小米人体传感器2S', 'update_time': '2026-03-04T20:40:12.740875', 'create_time': '2026-03-04T20:40:12.740875', 'device_id': '53bea65f446cb0a8150250354cb28a40', 'capabilities': False}
+    --------------------------------------------------
+  【文档29】
+    - 文档ID：87199fa3a9f34b4c982796d98c4df643
+    - 文档内容：移动检测事件(motion, 事件：检测到移动)；设备被重置事件；光照度(illuminance，单位:lx,state_class=measurement,device_class=illumina...
+    - 文档元数据：{'capabilities': False, 'source': 'N/A', 'create_time': '2026-03-04T20:40:12.977866', 'device_name': '小米人体传感器2S', 'usage_habits': False, 'device_id': 'f4cfb76e557dc1b961361465dc39b51d', 'states': True, 'update_time': '2026-03-04T20:40:12.977866', 'supplementary_info': False}
+    --------------------------------------------------
+  【文档30】
+    - 文档ID：0a0e4a20759a4b219cc95270de21b362
+    - 文档内容：检测并上报移动事件；上报设备被重置事件；测量并上报环境光照（光照度，lx）；上报无移动持续时间（秒）；支持设置/上报自定义无人移动超时时间（分钟）；上报电池电量
+    - 文档元数据：{'update_time': '2026-03-04T20:40:13.202930', 'states': False, 'capabilities': True, 'device_name': '小米人体传感器2S', 'create_time': '2026-03-04T20:40:13.202930', 'device_id': 'f4cfb76e557dc1b961361465dc39b51d', 'usage_habits': False, 'source': 'N/A', 'supplementary_info': False}
+    --------------------------------------------------
+  【文档31】
+    - 文档ID：4be44e3b05834f38ad3a79584bba314c
+    - 文档内容：
+    - 文档元数据：{'update_time': '2026-03-04T20:40:13.428391', 'usage_habits': True, 'device_id': 'f4cfb76e557dc1b961361465dc39b51d', 'states': False, 'supplementary_info': False, 'device_name': '小米人体传感器2S', 'create_time': '2026-03-04T20:40:13.428391', 'source': 'N/A', 'capabilities': False}
+    --------------------------------------------------
+  【文档32】
+    - 文档ID：d8fb3ae5b02f427db65a3f570f4cdf6e
+    - 文档内容：
+    - 文档元数据：{'usage_habits': False, 'device_name': '小米人体传感器2S', 'supplementary_info': True, 'device_id': 'f4cfb76e557dc1b961361465dc39b51d', 'capabilities': False, 'source': 'N/A', 'update_time': '2026-03-04T20:40:13.642817', 'states': False, 'create_time': '2026-03-04T20:40:13.642817'}
+    --------------------------------------------------
+  【文档33】
+    - 文档ID：af67b3e843ac4123aaf572e3b062ccc6
+    - 文档内容：移动检测（检测到移动事件）；无移动状态持续时间（秒）；光照度（亮度值）；自定义无人移动超时（分钟）；电池电量（%）；设备被重置事件
+补充信息: 放置位置：书房
+    - 文档元数据：{'usage_habits': False, 'supplementary_info': False, 'states': True, 'device_id': 'a5dfc87f668ed2c072472576ed40c62e', 'create_time': '2026-03-04T20:40:13.858291', 'device_name': '小米人体传感器2S', 'update_time': '2026-03-04T20:40:13.858291', 'source': 'N/A', 'capabilities': False}
+    --------------------------------------------------
+  【文档34】
+    - 文档ID：256d17dc22fd4e19905b0bd92426ce8b
+    - 文档内容：检测并上报移动事件；测量并上报光照度；记录并上报无移动持续时间；支持设置自定义无人移动超时时间（分钟）；上报电池电量；上报设备被重置事件
+    - 文档元数据：{'device_name': '小米人体传感器2S', 'states': False, 'source': 'N/A', 'update_time': '2026-03-04T20:40:14.083508', 'supplementary_info': False, 'device_id': 'a5dfc87f668ed2c072472576ed40c62e', 'capabilities': True, 'usage_habits': False, 'create_time': '2026-03-04T20:40:14.083508'}
+    --------------------------------------------------
+  【文档35】
+    - 文档ID：d971dc1f71194372932ffe4c3b39fd3a
+    - 文档内容：
+    - 文档元数据：{'update_time': '2026-03-04T20:40:14.319875', 'device_name': '小米人体传感器2S', 'capabilities': False, 'create_time': '2026-03-04T20:40:14.319875', 'source': 'N/A', 'states': False, 'device_id': 'a5dfc87f668ed2c072472576ed40c62e', 'supplementary_info': False, 'usage_habits': True}
+    --------------------------------------------------
+  【文档36】
+    - 文档ID：6809fe56a3a44eb89fe7ec8389e89e35
+    - 文档内容：
+    - 文档元数据：{'source': 'N/A', 'capabilities': False, 'update_time': '2026-03-04T20:40:14.534189', 'usage_habits': False, 'create_time': '2026-03-04T20:40:14.534189', 'device_id': 'a5dfc87f668ed2c072472576ed40c62e', 'states': False, 'supplementary_info': True, 'device_name': '小米人体传感器2S'}
+    --------------------------------------------------
+  【文档37】
+    - 文档ID：a5e3e2379876448ab092570e4e636eb7
+    - 文档内容：开关状态，亮度，色温（mired / 开尔文），颜色信息（hs_color, rgb_color, xy_color），颜色模式
+    - 文档元数据：{'create_time': '2026-03-04T20:40:14.749224', 'capabilities': False, 'source': 'N/A', 'states': True, 'supplementary_info': False, 'device_id': '164c1a92b8ce9cda0e2a8c13440b4722', 'update_time': '2026-03-04T20:40:14.749224', 'usage_habits': False, 'device_name': '灯泡  灯'}
+    --------------------------------------------------
+  【文档38】
+    - 文档ID：e3a3576c79634282b22f4aca760612b9
+    - 文档内容：开/关（支持 light.turn_on / light.turn_off / light.toggle）；调节亮度；调节色温（支持色温设置；属性包含 min_color_temp_kelvin: 2...
+    - 文档元数据：{'usage_habits': False, 'capabilities': True, 'create_time': '2026-03-04T20:40:14.974176', 'source': 'N/A', 'states': False, 'supplementary_info': False, 'device_id': '164c1a92b8ce9cda0e2a8c13440b4722', 'update_time': '2026-03-04T20:40:14.974176', 'device_name': '灯泡  灯'}
+    --------------------------------------------------
+  【文档39】
+    - 文档ID：681bce8fbd804ee9b9c4b455a57bfdaf
+    - 文档内容：
+    - 文档元数据：{'create_time': '2026-03-04T20:40:15.200995', 'supplementary_info': False, 'device_id': '164c1a92b8ce9cda0e2a8c13440b4722', 'usage_habits': True, 'capabilities': False, 'update_time': '2026-03-04T20:40:15.200995', 'states': False, 'source': 'N/A', 'device_name': '灯泡  灯'}
+    --------------------------------------------------
+  【文档40】
+    - 文档ID：626070a053dc4f0eb38f45c8429a0b6a
+    - 文档内容：设备ID: 164c1a92b8ce9cda0e2a8c13440b4722
+设备类型: 灯泡
+用户补充信息: 用户称呼为“卧室灯”；位置：卧室。
+    - 文档元数据：{'update_time': '2026-03-04T20:40:15.424461', 'usage_habits': False, 'states': False, 'capabilities': False, 'create_time': '2026-03-04T20:40:15.424461', 'device_id': '164c1a92b8ce9cda0e2a8c13440b4722', 'source': 'N/A', 'supplementary_info': True, 'device_name': '灯泡  灯'}
+    --------------------------------------------------
+  【文档41】
+    - 文档ID：39624e4d604a4475a2814cc9bfda4681
+    - 文档内容：开关状态, 亮度, 色温（mired, Kelvin）, 颜色值（HS, RGB, XY）
+    - 文档元数据：{'supplementary_info': False, 'capabilities': False, 'update_time': '2026-03-04T20:40:15.627917', 'create_time': '2026-03-04T20:40:15.627917', 'device_name': '灯泡  灯', 'usage_habits': False, 'device_id': 'b75d2b03c9dfaebf1f3b9d24551c5833', 'source': 'N/A', 'states': True}
+    --------------------------------------------------
+  【文档42】
+    - 文档ID：91df141ca9d048ed9fe46a0dd1dba431
+    - 文档内容：开/关（turn_on/turn_off/toggle）、调节亮度、调节色温（支持 mired 与 Kelvin）、设置颜色（支持 HS、RGB、XY）
+    - 文档元数据：{'supplementary_info': False, 'capabilities': True, 'device_id': 'b75d2b03c9dfaebf1f3b9d24551c5833', 'source': 'N/A', 'usage_habits': False, 'states': False, 'update_time': '2026-03-04T20:40:15.939629', 'create_time': '2026-03-04T20:40:15.939629', 'device_name': '灯泡  灯'}
+    --------------------------------------------------
+  【文档43】
+    - 文档ID：ed68c1ff924e453a8a577887ef51a341
+    - 文档内容：
+    - 文档元数据：{'create_time': '2026-03-04T20:40:16.152026', 'supplementary_info': False, 'states': False, 'capabilities': False, 'source': 'N/A', 'device_name': '灯泡  灯', 'device_id': 'b75d2b03c9dfaebf1f3b9d24551c5833', 'update_time': '2026-03-04T20:40:16.152026', 'usage_habits': True}
+    --------------------------------------------------
+  【文档44】
+    - 文档ID：bb877986ec2a4c699d7aeb2893128bce
+    - 文档内容：设备ID: b75d2b03c9dfaebf1f3b9d24551c5833
+设备类型: 灯泡
+用户补充信息: 用户称呼为“客厅灯”；位置：客厅。
+用户偏好/补充信息: 偏好色温 3000K（用户通常...
+    - 文档元数据：{'create_time': '2026-03-04T20:40:16.354832', 'capabilities': False, 'source': 'N/A', 'states': False, 'device_name': '灯泡  灯', 'update_time': '2026-03-04T20:40:16.354832', 'supplementary_info': True, 'device_id': 'b75d2b03c9dfaebf1f3b9d24551c5833', 'usage_habits': False}
+    --------------------------------------------------
+  【文档45】
+    - 文档ID：ecd211dd3d3e437b813cb3736729355f
+    - 文档内容：开关状态, 亮度, 色温(米雷德/mired & 开尔文/K), 颜色(HS, RGB, XY), color_mode, supported_color_modes
+    - 文档元数据：{'device_id': 'c86e3c14d0egbfc02g4cae35662d6944', 'capabilities': False, 'device_name': '灯泡  灯', 'source': 'N/A', 'states': True, 'usage_habits': False, 'supplementary_info': False, 'create_time': '2026-03-04T20:40:16.558288', 'update_time': '2026-03-04T20:40:16.558288'}
+    --------------------------------------------------
+  【文档46】
+    - 文档ID：3a2c10cecad040219cd2968c8fc31fe7
+    - 文档内容：设备ID: c86e3c14d0egbfc02g4cae35662d6944
+设备名: 灯泡  灯
+能力: 开/关；调节亮度；调节色温
+用户补充信息: 用户称呼为“书房灯泡”；位置：书房；作为书房氛围...
+    - 文档元数据：{'device_name': '灯泡  灯', 'update_time': '2026-03-04T20:40:16.784318', 'usage_habits': False, 'source': 'N/A', 'device_id': 'c86e3c14d0egbfc02g4cae35662d6944', 'states': False, 'supplementary_info': False, 'capabilities': True, 'create_time': '2026-03-04T20:40:16.784318'}
+    --------------------------------------------------
+  【文档47】
+    - 文档ID：264824bba95340e69f923755cf1b838d
+    - 文档内容：usage_habits: 用户在看书/阅读时，偏好不打开此房顶灯/灯泡（保持关闭）。备注：改用书房台灯，中等亮度。
+    - 文档元数据：{'source': 'N/A', 'states': False, 'capabilities': False, 'create_time': '2026-03-04T20:40:17.066170', 'supplementary_info': False, 'usage_habits': True, 'device_name': '灯泡  灯', 'device_id': 'c86e3c14d0egbfc02g4cae35662d6944', 'update_time': '2026-03-04T20:40:17.066170'}
+    --------------------------------------------------
+  【文档48】
+    - 文档ID：33a1f3a1e3fe4ddbaf9c0093f6059906
+    - 文档内容：设备ID: c86e3c14d0egbfc02g4cae35662d6944
+设备类型: 灯泡
+用户补充信息: 用户称呼为“书房灯”；位置：书房。
+    - 文档元数据：{'device_id': 'c86e3c14d0egbfc02g4cae35662d6944', 'usage_habits': False, 'capabilities': False, 'create_time': '2026-03-04T20:40:17.267434', 'update_time': '2026-03-04T20:40:17.267434', 'supplementary_info': True, 'device_name': '灯泡  灯', 'states': False, 'source': 'N/A'}
+    --------------------------------------------------
+  【文档49】
+    - 文档ID：5685cbdffc864e3b90ff789c54fb71ab
+    - 文档内容：开关状态（on/off）
+    - 文档元数据：{'device_id': 'df406d66e297203b9cbccd7f7b2b0376', 'capabilities': False, 'update_time': '2026-03-04T20:40:17.471852', 'create_time': '2026-03-04T20:40:17.471852', 'source': 'N/A', 'usage_habits': False, 'supplementary_info': False, 'device_name': '插座 开关', 'states': True}
+    --------------------------------------------------
+  【文档50】
+    - 文档ID：880557eea7944e279cd1b75e90a2b639
+    - 文档内容：可开启、关闭或切换插座电源（turn_on、turn_off、toggle）
+    - 文档元数据：{'update_time': '2026-03-04T20:40:17.674853', 'device_id': 'df406d66e297203b9cbccd7f7b2b0376', 'device_name': '插座 开关', 'source': 'N/A', 'create_time': '2026-03-04T20:40:17.674853', 'usage_habits': False, 'supplementary_info': False, 'capabilities': True, 'states': False}
+    --------------------------------------------------
+  【文档51】
+    - 文档ID：8ff300c88e9a4402b869097ff126744e
+    - 文档内容：
+    - 文档元数据：{'create_time': '2026-03-04T20:40:17.889281', 'supplementary_info': False, 'device_id': 'df406d66e297203b9cbccd7f7b2b0376', 'capabilities': False, 'source': 'N/A', 'usage_habits': True, 'update_time': '2026-03-04T20:40:17.889281', 'device_name': '插座 开关', 'states': False}
+    --------------------------------------------------
+  【文档52】
+    - 文档ID：0c117426a40c4ef69e4e0e1b3c279809
+    - 文档内容：设备ID: df406d66e297203b9cbccd7f7b2b0376
+设备类型: 插座
+用户补充信息: 该插座连着加湿器。
+用户偏好: 空气加湿器除非用户明确说关，否则不能被关闭（需用户明确命...
+    - 文档元数据：{'device_name': '插座 开关', 'capabilities': False, 'source': 'N/A', 'create_time': '2026-03-04T20:40:18.092904', 'states': False, 'usage_habits': False, 'device_id': 'df406d66e297203b9cbccd7f7b2b0376', 'update_time': '2026-03-04T20:40:18.092904', 'supplementary_info': True}
+    --------------------------------------------------
+  【文档53】
+    - 文档ID：c3e1a45336554d4e953ae2cda05f36ec
+    - 文档内容：开关状态（on/off）
+    - 文档元数据：{'create_time': '2026-03-04T20:40:18.307259', 'device_name': '插座', 'supplementary_info': False, 'usage_habits': False, 'device_id': 'e0517e77f3a8314caeddef8a8c3c1487', 'update_time': '2026-03-04T20:40:18.307259', 'capabilities': False, 'states': True, 'source': 'N/A'}
+    --------------------------------------------------
+  【文档54】
+    - 文档ID：47023b759b234991b4688ca9b567739e
+    - 文档内容：开关控制：支持打开 (turn_on)、关闭 (turn_off)、切换 (toggle)
+    - 文档元数据：{'update_time': '2026-03-04T20:40:18.543352', 'device_id': 'e0517e77f3a8314caeddef8a8c3c1487', 'states': False, 'capabilities': True, 'device_name': '插座', 'usage_habits': False, 'source': 'N/A', 'supplementary_info': False, 'create_time': '2026-03-04T20:40:18.543352'}
+    --------------------------------------------------
+  【文档55】
+    - 文档ID：1b98f48a2dda448799e88d0913d83772
+    - 文档内容：
+    - 文档元数据：{'device_name': '插座', 'create_time': '2026-03-04T20:40:18.747398', 'supplementary_info': False, 'update_time': '2026-03-04T20:40:18.747398', 'capabilities': False, 'usage_habits': True, 'source': 'N/A', 'states': False, 'device_id': 'e0517e77f3a8314caeddef8a8c3c1487'}
+    --------------------------------------------------
+  【文档56】
+    - 文档ID：903fd87a3d734fabbb0e6e14b059dc62
+    - 文档内容：设备ID: e0517e77f3a8314caeddef8a8c3c1487
+设备类型: 插座
+用户补充信息: 该插座连着风扇。
+    - 文档元数据：{'update_time': '2026-03-04T20:40:18.950366', 'states': False, 'usage_habits': False, 'capabilities': False, 'device_id': 'e0517e77f3a8314caeddef8a8c3c1487', 'device_name': '插座', 'supplementary_info': True, 'source': 'N/A', 'create_time': '2026-03-04T20:40:18.950366'}
+    --------------------------------------------------
+
+================================================================================
+✅  向量库所有集合及内容打印完成
+================================================================================

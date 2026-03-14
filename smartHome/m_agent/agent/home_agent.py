@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from typing_extensions import TypedDict, Annotated
 import operator
 
-from smartHome.m_agent.agent.executor_agent import executor_planning
+from smartHome.m_agent.agent.executor_agent import executor_planning, get_device_current_status
 from smartHome.m_agent.agent.human_interaction import ask_human
 from smartHome.m_agent.agent.langchain_middleware import AgentContext, log_before, log_response, log_before_agent, \
     log_after_agent
@@ -215,24 +215,27 @@ def tool_planner(task:str,devices:DeviceIdList):
     prompt=f"""
     【任务】：{task}
     【候选设备集】：{devices.model_dump_json()}
-    根据任务及设备能力和状态类型、使用习惯，规划出应该让每个设备做什么
+    根据任务及设备能力和状态类型、使用习惯，制定计划调用设备或者回答用户问题
     - 计划表里的计划需要包含设备ID
     - 除非任务明确包含持久化监控某个设备或许显示提到持久化、建立自动化规则，否则计划中不能出现持久化操作
     - 不要奢望通过和用户交互得到答案，用户无法直接回复你。所以不要问用户，自己做。
-    - 不要向用户确认计划！！！制定计划就自己执行
+    - **不要向用户确认计划！！！制定计划就自己执行**
     - 对于用户没有指明要调整设备到什么状态，如果存在用户偏好（通用偏好或者设备特定偏好），那么应该按照其规划调用方案；否则依照常理来规划。
     - 如果需要知晓某个设备的使用偏好，请使用@tool query_tool查询对应设备ID的偏好
-    - 因为初始暂不可能掌握设备的实时状态，比如当前亮度值。所以如果任务包含类似调亮灯光这类，你要么在计划中指明调亮或者先定个获取设备状态的计划；绝不应该直接指定亮度值。
+    - 如果需要知晓某个设备ID的实时状态来制定计划，请使用@tool get_device_current_status。例如类似调亮灯光这类任务，需要先知道当前亮度值，才能确定要调整后亮度值。
+    
     下面是参考信息：
     [用户的通用偏好（不会存储特定与某个设备的偏好）]：{SMARTHOMEMEMORY.general_preferences}
     [设备能力和属性信息]：{device_info}
     """
+    # 如果需要知晓某个设备ID的实时状态来制定计划，请使用@tool get_device_current_status。例如类似调亮灯光这类任务，需要先知道当前亮度值，才能确定要调整后亮度值。
     agent = create_agent(
         model=get_llm(),
         tools=[
             # get_devices_states,get_devices_capabilities,get_devices_usage_habits,
                 query_tool,
-               executor_planning],
+                get_device_current_status,
+                executor_planning],
         middleware=[log_before, log_response, log_before_agent, log_after_agent],
         context_schema=AgentContext
     )

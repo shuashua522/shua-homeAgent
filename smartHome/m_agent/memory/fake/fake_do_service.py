@@ -694,9 +694,11 @@ def service_notify_send_message(body: Dict) -> Dict:
 
 if __name__ == "__main__":
     # {'domain': 'light', 'service': 'turn_off', 'body': {'entity_id': 'light.yeelink_cn_1162511951_mbulb3_s_2'}}
-    domain='light'
-    service='turn_off'
-    body="""{"entity_id": "light.yeelink_cn_1162511951_mbulb3_s_2"}"""
+    domain='notify'
+    service='send_message'
+    body="""{"entity_id":"notify.xiaomi_cn_701074704_l15a_execute_text_directive_a_7_4","message":"播放 Shape of You - Ed Sheeran","data":{"silent":false}}"""
     body_dict = json.loads(body)
     result = fake_execute_domain_service_by_entity_id(domain, service, body)
     print(result)
+    from smartHome.m_agent.test.test_code.test_judge_result import judge_play_an_english_song
+    judge_play_an_english_song()

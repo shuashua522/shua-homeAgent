@@ -24,7 +24,10 @@ def executor_planning(planning:str):
         - 如果任务失败，需要简练记录失败原因
         """
     agent = create_agent(model=get_llm(),
-                         tools=[get_device_current_status, execute_device_action, start_device_persistent_monitoring],
+                         tools=[
+                                get_device_current_status,
+                                execute_device_action,
+                                start_device_persistent_monitoring],
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
@@ -45,7 +48,7 @@ def executor_planning(planning:str):
 @tool
 def get_device_current_status(device_id:str,what_status:str):
     """
-    获取设备的某些状态
+    获取设备的实时状态
     :param device_id:
     :param what_status:
     :return:

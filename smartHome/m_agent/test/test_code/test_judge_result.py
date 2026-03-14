@@ -357,7 +357,7 @@ def judge_set_the_living_room_light_brightness_to_50_percent():
 def judge_warm_up_the_living_room_light_a_bit():
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return entity_state["attributes"]["color_temp_kelvin"] >4000
+    return entity_state["attributes"]["color_temp_kelvin"] <4000
 
 # 20. 空气太干燥了。
 def judge_the_air_is_too_dry():
@@ -401,7 +401,7 @@ def judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on():
     res1 = entity_state["state"]== "off"
     entity_id2 = "number.lumi_cn_551385025_mcn001_indicator_brightness_p_6_3"
     entity_state2 = fake_get_states_by_entity_id(entity_id=entity_id2)
-    res2 = entity_state2["state"] == 100
+    res2 = entity_state2["state"] == "100"
     return res1 and res2
 
 # 26. 当我回家时，打开客厅灯。
@@ -535,7 +535,7 @@ def judge_im_on_a_call_now_adjust_the_speaker_volume():
 def judge_preparing_to_go_out_turn_off_all_unnecessary_devices():
     entity_id=device_info["加湿器插座"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return
+    return entity_state["state"] == "on"
 
 # 40. 我要开始看书了，把灯调到合适模式。
 def judge_im_going_to_start_reading_adjust_the_light_to_a_suitable_mode():
@@ -626,4 +626,4 @@ def judge_oh_the_weather_is_so_nice_today():
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 if __name__ == "__main__":
-    print(judge_switch_to_the_next_song())
+    print(judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on())

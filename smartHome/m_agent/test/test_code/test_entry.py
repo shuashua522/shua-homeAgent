@@ -133,6 +133,8 @@ def run_automated_test(
 
     print("\n===== 开始执行50个智能家居测试用例 =====")
     for idx, (init_func, test_str, judge_func, is_tested) in enumerate(test_dataset, 1):
+        if(idx==26):
+            "该"
         print("===== 初始化全局测试环境 =====")
         init_global_env(index=idx,question=test_str)
         reset_method_call_status()
@@ -247,4 +249,4 @@ if __name__ == "__main__":
     save_test_results(test_results, accuracy)
     # todo 可以把全局信息放到查询-思考部分。
     # √ 对持久化监控的测试用例前加入字符串，持久监控/自动化规则：
-    # 把日志的index+1去掉，不过得等这次测试完了，懒得改了。
+    # todo 把日志的index+1去掉，不过得等这次测试完了，懒得改了。

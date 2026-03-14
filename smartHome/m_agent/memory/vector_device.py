@@ -585,6 +585,6 @@ if __name__ == "__main__":
     #                                  new_content="被用户叫做泥马"
     #                                  )
 
-    print(VECTORDB.retrieve_similar_content(collection_name=VECTORDB.devicesDbName, old_content="",
-                                            device_id="21ab4b42c3e6a3fb27f93385082d4075"))
-    # VECTORDB.print_all_collections_content()
+    # print(VECTORDB.retrieve_similar_content(collection_name=VECTORDB.devicesDbName, old_content="",
+    #                                         device_id="21ab4b42c3e6a3fb27f93385082d4075"))
+    VECTORDB.print_all_collections_content()
