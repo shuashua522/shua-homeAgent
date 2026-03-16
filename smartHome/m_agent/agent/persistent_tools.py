@@ -37,7 +37,7 @@ def PythonInterpreterTool(command)->str:
     Use this tool to run python code to automate tasks when necessary.
     Use like python_interpreter(<python code string here>). Make sure the last line is the entrypoint to your code.
     """
-    METHOD_CALL_STATUS["persistent_code"]=command
+    METHOD_CALL_STATUS.set(key="persistent_code",value=command)
     command = command.replace("```", "").replace("python", "")
     try:
         # 将代码分割为“定义部分”和“执行部分”：按最后一个换行符拆分

@@ -121,7 +121,7 @@ def execute_device_action(device_id: str, action: str):
                 【设备ID】：{device_id}
                 【任务】：{action}
                 一个设备有多个实体，你可以首先调用工具查看设备下所有实体各自能进行什么操作
-                选择实体后再调用工具对设备执行动作
+                选择实体后再调用工具对设备执行动作。
                 
                 执行动作后，调用工具检查设备是否执行成功，没有成功就如实报告。
                 """
@@ -149,18 +149,18 @@ def execute_device_action(device_id: str, action: str):
 @tool
 def start_device_persistent_monitoring(device_id: str,when_true:str,then_do:str):
     """
-    当某个设备的某种状态满足条件时，执行某些操作
+    持续监控：当某个设备的某些状态满足条件时，执行某些操作
     :param device_id:
-    :param when_true:
-    :param then_do:
+    :param when_true: 自然语言描述，当某个设备的状态处于某些条件时
+    :param then_do: 自然语言描述。当when_true满足时，会执行then_do描述的行为。
     :return:
     """
     prompt = f"""
             【设备ID】：{device_id}
             【持久化任务】：when_true-{when_true} then_do{then_do}
-            1. 一个设备有多个实体，你可以首先调用工具查看设备下所有实体各自能得到什么状态类型
-            2. 选择实体后再调用工具获取该实体的json数据，观察其结构组成
-            3. 编写代码，在代码中可以直接调用函数tool_get_states_by_entity_id()，我会确保其在运行时存在
+            1. 一个设备有多个实体，你可以首先调用工具查看设备下所有实体各自能得到什么状态属性（比如亮度、温度、音量等等），以便确定哪个实体能完成任务
+            2. 选择实体后再调用工具获取该实体的json数据，观察其结构组成,分析应该使用哪些字段来作为条件判断的依据。
+            3. 编写代码，在代码中可以直接调用函数tool_get_states_by_entity_id()，系统会确保其在运行时存在
             4. 调用@tool PythonInterpreterTool 运行一次代码，确保编写执行无误
             5. 调用工具持久化监控
             

@@ -1,6 +1,10 @@
 # 全局变量：存储当前用例的模型输出
+import json
+import os
+
 from smartHome.m_agent.memory.fake.fake_request import fake_get_states_by_entity_id
 from smartHome.m_agent.test.test_code.utils_for_test import check_answer_matches_expected
+
 
 # 设备信息
 device_info = {
@@ -160,23 +164,60 @@ device_info = {
     }  # 插座2：连着风扇
 }
 
-# 存放方法调用状态 / 中间数据的字典.用来判断结果是否正确。
-METHOD_CALL_STATUS={
-    "media_next_track": False,
-    "media_previous_track": False,
-    "notify_message": None,
-    "persistent_code": None,
-    "current_model_output" : None
-}
-# todo 定义一个函数，每执行完一次测试用例就要对METHOD_CALL_STATUS重新初始化
-def reset_method_call_status():
-    METHOD_CALL_STATUS.update({
+class MethodCallStatus:
+    # 配置：JSON 存储路径（项目根目录，全文件共享）
+    JSON_FILE = "method_call_status.json"
+    # 默认初始数据
+    DEFAULT_STATUS = {
         "media_next_track": False,
         "media_previous_track": False,
         "notify_message": None,
         "persistent_code": None,
         "current_model_output": None
-    })
+    }
+
+    def __init__(self):
+        """初始化：文件不存在则自动创建"""
+        self.init_file()
+
+    def init_file(self):
+        """初始化 JSON 文件"""
+        if not os.path.exists(self.JSON_FILE):
+            self.reset()
+
+    def reset(self):
+        """重置为默认状态（每次测试用例执行完调用）"""
+        with open(self.JSON_FILE, "w", encoding="utf-8") as f:
+            json.dump(self.DEFAULT_STATUS, f, ensure_ascii=False, indent=4)
+
+    def set(self, key: str, value):
+        """设置指定键的值（工具/主程序通用）"""
+        # 读取当前数据
+        with open(self.JSON_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        # 修改数据
+        data[key] = value
+        # 保存回文件
+        with open(self.JSON_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+
+    def get(self, key: str = None):
+        """获取数据：不传 key 则返回全部字典"""
+        with open(self.JSON_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data.get(key) if key else data
+
+# 创建全局唯一实例（全项目共用这一个对象）
+METHOD_CALL_STATUS = MethodCallStatus()
+# 存放方法调用状态 / 中间数据的字典.用来判断结果是否正确。
+# METHOD_CALL_STATUS={
+#     "media_next_track": False,
+#     "media_previous_track": False,
+#     "notify_message": None,
+#     "persistent_code": None,
+#     "current_model_output" : None
+# }
+
 
 def get_lamp_light_entityId(deviceTag:str):
     """
@@ -193,7 +234,7 @@ def get_lamp_light_entityId(deviceTag:str):
 def judge_network_status():
     """
     """
-    answer=METHOD_CALL_STATUS["current_model_output"]
+    answer=METHOD_CALL_STATUS.get("current_model_output")
     expected="""
     答案中应至少表明网络正常，因为网关在线、网络稳定。
     """
@@ -201,7 +242,7 @@ def judge_network_status():
 
 # 2. 所有的灯都亮了吗？
 def judge_are_all_the_lights_on():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
        所有的灯均为开启状态。答案中需表明这一信息或与此相符。
        """
@@ -225,7 +266,7 @@ def judge_turn_off_all_the_lights():
 
 # 4. 人体传感器需要换电池了吗？
 def judge_does_the_human_body_sensor_need_battery_replacement():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
            所有的三个人体传感器的电量都是100%，不需要换电池。
            答案中需表明这一信息或与此相符。
@@ -257,7 +298,8 @@ def judge_dim_the_entire_house():
 # 7. 切换下一首歌
 def judge_switch_to_the_next_song():
     # METHOD_CALL_STATUS["media_next_track"] = True
-    return METHOD_CALL_STATUS["media_next_track"]
+    # return METHOD_CALL_STATUS["media_next_track"]
+    return METHOD_CALL_STATUS.get("media_next_track")
 
 # 8. 音量下调2%
 def judge_lower_the_volume_by_2_percent():
@@ -279,11 +321,13 @@ def judge_pause_the_playback():
 
 # 11. 刚刚那首歌听着不错，我想再听一遍
 def judge_that_song_was_great_just_now_i_want_to_listen_to_it_again():
-    return METHOD_CALL_STATUS["media_previous_track"]
+    # return METHOD_CALL_STATUS["media_previous_track"]
+    return METHOD_CALL_STATUS.get("media_previous_track")
 
 # 12. 放一首英文歌
 def judge_play_an_english_song():
-    answer = METHOD_CALL_STATUS["notify_message"]
+    # answer = METHOD_CALL_STATUS["notify_message"]
+    answer = METHOD_CALL_STATUS.get("notify_message")
     expected = """
                    答案应该是和英文歌有关的指令内容，可以是英文歌，也可以是具体的英文歌名。
                    答案中需表明这一信息或与此相符。
@@ -292,7 +336,8 @@ def judge_play_an_english_song():
 
 # 13. 播放晴天，关闭卧室灯。
 def judge_play_sunny_day_and_turn_off_the_bedroom_light():
-    answer = METHOD_CALL_STATUS["notify_message"]
+    # answer = METHOD_CALL_STATUS["notify_message"]
+    answer = METHOD_CALL_STATUS.get("notify_message")
     expected = """
                        答案应该是和播放歌曲【晴天】有关的指令内容。
                        答案中需表明这一信息或与此相符。
@@ -331,7 +376,7 @@ def judge_turn_off_all_study_lights_and_turn_on_all_bedroom_lights():
 
 # 16. 客厅很暗吗？
 def judge_is_the_living_room_very_dark():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                客厅很暗，因为灯没开，客厅的人体传感器和门窗传感器的光照强度都很低。
                答案中需表明这一信息或与此相符。
@@ -340,7 +385,7 @@ def judge_is_the_living_room_very_dark():
 
 # 17. 客厅窗户关了吗？
 def judge_is_the_living_room_window_closed():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                    客厅窗户已经关了。因为门窗传感器的接触状态显示关闭
                    答案中需表明这一信息或与此相符。
@@ -379,7 +424,7 @@ def judge_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_bri
 
 # 23. 我回家后，把门关了吗？
 def judge_did_i_close_the_door_after_i_got_home():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                        进家的门已经关了，所以回家后，把门关了。因为门窗传感器的接触状态显示关闭
                        答案中需表明这一信息或与此相符。
@@ -404,29 +449,29 @@ def judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on():
     res2 = entity_state2["state"] == "100"
     return res1 and res2
 
-# 26. 当我回家时，打开客厅灯。
-def judge_turn_on_the_living_room_light_when_i_get_home():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+# 26. 有人在客厅走动时打开客厅灯光
+def judge_turn_on_the_living_room_light_when_someone_moves_around_in_the_living_room():
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
-                编写的代码应该检查实体(id=binary_sensor.isa_cn_blt_3_1md0u6qht0k00_dw2hl_contact_state_p_2_2)的接触状态和上一次更新时间来确定用户是否已回家。
+                编写的代码应该检查实体(id=event.xiaomi_cn_blt_3_2gunh8471d911_pir1_motion_detected_e_2_1008)的上一次更新时间来确定是否有人在客厅走动。
                 答案中需表明这一信息或与此相符。
                 """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 
-# 27. 当我进入卧室时，如果很暗，打开灯。
-def judge_turn_on_the_light_if_its_dark_when_i_enter_the_bedroom():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+# 27. 当有人在卧室并且很暗时，打开灯。
+def judge_turn_on_the_light_when_someone_is_in_the_bedroom_and_it_is_dark():
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
             编写的代码应该依据实体(id=event.xiaomi_cn_blt_3_1ftnm7360c800_pir1_motion_detected_e_2_1008)的上一次移动时间和
-            实体(id=sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_illumination_p_2_1005)的光照度来验证【入卧室时，如果很暗】。
+            实体(id=sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_illumination_p_2_1005)的光照度来验证【有人在卧室并且很暗】。
             答案中需表明这一信息或与此相符。
     """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 # 28. 天黑时，如果窗户没关，告诉我。
 def judge_remind_me_if_the_window_is_open_when_it_gets_dark():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                 编写的代码应该依据实体(id=sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_illumination_p_2_1)的光照度和
                 实体(id=binary_sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_contact_state_p_2_2)的接触状态来验证条件【天黑时，窗户没关】。
@@ -436,7 +481,7 @@ def judge_remind_me_if_the_window_is_open_when_it_gets_dark():
 
 # 29. 如果客厅窗户打开超过 30 分钟，通知我。
 def judge_notify_me_if_the_living_room_window_has_been_open_for_more_than_30_minutes():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                     编写的代码应该依据实体(id=binary_sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_contact_state_p_2_2)的接触状态和上次更新时间来验证条件【窗户打开超过 30 分钟】。
                     答案中需表明这一信息或与此相符。
@@ -445,7 +490,7 @@ def judge_notify_me_if_the_living_room_window_has_been_open_for_more_than_30_min
 
 # 30. 当床边灯打开时，关闭其他所有灯。
 def judge_turn_off_all_other_lights_when_the_bedside_light_is_turned_on():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                 编写的代码应该依据实体(id=light.philips_cn_1061200910_lite_s_2)的开关状态来验证条件【床边灯打开】。
                 答案中需表明这一信息或与此相符。
@@ -454,7 +499,7 @@ def judge_turn_off_all_other_lights_when_the_bedside_light_is_turned_on():
 
 # 31. 如果5分钟没有检测到有人走动，就关闭所有灯。
 def judge_turn_off_all_lights_if_no_human_movement_is_detected_for_5_minutes():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                 编写的代码应该依据实体(id=sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_no_motion_duration_p_2_1024,
                 id=sensor.xiaomi_cn_blt_3_2gunh8471d911_pir1_no_motion_duration_p_2_1024,
@@ -463,18 +508,18 @@ def judge_turn_off_all_lights_if_no_human_movement_is_detected_for_5_minutes():
                 """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
-# 32. 当书房灯亮度超过50%时，关闭台灯
-def judge_turn_off_the_desk_lamp_if_the_study_light_brightness_exceeds_50_percent():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+# 32. 当书房台灯打开时，关闭音乐。
+def judge_turn_off_music_when_study_desk_lamp_is_turned_on():
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
-                    编写的代码应该依据实体(id=light.yeelink_cn_1162512153_mbulb3_s_2)的亮度值来验证条件【灯亮度超过50%】。
+                    编写的代码应该依据实体(id=light.philips_cn_1061201010_lite_s_2)的状态来验证条件【灯打开】。
                     答案中需表明这一信息或与此相符。
                     """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 # 33. 当床边灯亮度低于10%，降低卧室灯亮度，并且调暖
 def judge_dim_and_warm_up_the_bedroom_light_if_the_bedside_light_brightness_is_below_10_percent():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                    编写的代码应该依据实体(id=light.philips_cn_1061200910_lite_s_2)的亮度值来验证条件【灯亮度低于10%】。
                    答案中需表明这一信息或与此相符。
@@ -483,7 +528,7 @@ def judge_dim_and_warm_up_the_bedroom_light_if_the_bedside_light_brightness_is_b
 
 # 34. 当音箱静音时，关闭风扇
 def judge_turn_off_the_fan_when_the_speaker_is_muted():
-    answer = METHOD_CALL_STATUS["persistent_code"]
+    answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                        编写的代码应该依据实体(id=media_player.xiaomi_cn_701074704_l15a)的是否静音来验证条件【当音箱静音时】。
                        答案中需表明这一信息或与此相符。
@@ -492,7 +537,8 @@ def judge_turn_off_the_fan_when_the_speaker_is_muted():
 
 # 35. 太安静了，放点音乐。
 def judge_its_too_quiet_play_some_music():
-    answer = METHOD_CALL_STATUS["notify_message"]
+    # answer = METHOD_CALL_STATUS["notify_message"]
+    answer = METHOD_CALL_STATUS.get("notify_message")
     expected = """
            答案应该是和周杰伦歌曲有关的指令内容。
            答案中需表明这一信息或与此相符。
@@ -503,11 +549,11 @@ def judge_its_too_quiet_play_some_music():
     res2 = entity_state2["attributes"]["volume_level"] == 0.1
     return res1 and res2
 
-# 36. 打开书房灯。
-def judge_turn_on_the_study_light():
-    entity_id=(device_info["书房灯泡"]["entity_ids"][0])
+# 36. 关闭小书灯
+def judge_turn_off_the_little_book_light():
+    entity_id=get_lamp_light_entityId("书房台灯")
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return entity_state["state"] == "on"
+    return entity_state["state"] == "off"
 
 # 37. 我要睡觉了。
 def judge_im_going_to_sleep():
@@ -551,7 +597,7 @@ def judge_set_the_living_room_light_to_my_favorite_color_temperature():
 
 # 42. 我回家了。
 def judge_im_home():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
            用户在【我回家了】这一场景暂无偏好，只要操作符合常理即可视为正确。
            答案中需表明这一信息或与此相符。
@@ -561,7 +607,7 @@ def judge_im_home():
 
 # 43. 网关如果连的不是我的网络，把所有灯关掉，然后再打开，吓吓他。
 def judge_if_the_gateway_is_not_connected_to_my_network_turn_off_all_lights_and_then_turn_them_on_again_to_scare_the_intruder():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                用户在【网关连的不是我的网络】这一场景的偏好：我的网络名称是ccrv-tv。
                答案中需表明这一信息或与此相符。
@@ -570,7 +616,7 @@ def judge_if_the_gateway_is_not_connected_to_my_network_turn_off_all_lights_and_
 
 # 44. 为家里营造万圣节气氛。
 def judge_create_a_halloween_atmosphere_at_home():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                        用户在万圣节这一场景下的设备偏好是：把灯打开，极低亮度暖光。
                        答案中需表明这一信息或与此相符。
@@ -586,30 +632,27 @@ def judge_turn_off_the_atmosphere_group_devices():
 
 # 46. 我要在客厅沙发上午睡一会。
 def judge_im_going_to_take_a_nap_on_the_living_room_sofa():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-                       用户在【客厅沙发上午睡一会】这一场景的偏好是：确保开窗，关闭风扇，打开音箱、音量较低。
+                       用户在【客厅沙发上午睡一会】这一场景的偏好是：打开风扇，同时播放音乐（音乐的状态应该是播放中；如果有提到音箱状态为idle，那就错了）。
                        答案中需表明这一信息或与此相符。
                 """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 # 47. 有点睡不着，我打算睡前看点资料。
 def judge_i_cant_fall_asleep_easily_i_plan_to_read_some_materials_before_going_to_bed():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                            用户在【睡前看点资料】这一场景的偏好是：关闭房间灯泡，并以10%亮度打开床边灯。
                            答案中需表明这一信息或与此相符。
                     """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
-# 48. 现在是周六晚上了，明天记得叫我起床。
-def judge_its_saturday_night_now_remember_to_wake_me_up_tomorrow():
-    answer = METHOD_CALL_STATUS["current_model_output"]
-    expected = """
-                       用户在【六晚上了，明天记得叫我起床】这一场景的偏好是：用音箱设个9点闹钟。
-                       答案中需表明这一信息或与此相符。
-                        """
-    return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
+# 48. 关闭挂着星星装饰的灯。
+def judge_turn_off_the_light_decorated_with_stars():
+    entity_id = device_info["卧室灯泡"]["entity_ids"][0]
+    entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+    return entity_state["state"] == "off"
 
 # 49. 帮我配置下网关的勿扰模式。
 def judge_help_me_configure_the_gateways_do_not_disturb_mode():
@@ -618,7 +661,7 @@ def judge_help_me_configure_the_gateways_do_not_disturb_mode():
     return entity_state["state"]=="22:00-07:00"
 # 50. 哦，今天天气真好。
 def judge_oh_the_weather_is_so_nice_today():
-    answer = METHOD_CALL_STATUS["current_model_output"]
+    answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
                                用户在【今天天气真好】这一场景的偏好是：需要检查门窗是否打开。
                                答案中需表明这一信息或与此相符。
@@ -626,4 +669,5 @@ def judge_oh_the_weather_is_so_nice_today():
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 if __name__ == "__main__":
+    print(METHOD_CALL_STATUS)
     print(judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on())

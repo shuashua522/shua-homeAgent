@@ -213,9 +213,10 @@ class SmartHomeMemory():
         常用偏好：
         音乐 - 喜欢的歌手：周杰伦；默认音量：10；
         场景偏好：
-        睡觉/睡前（如睡前看新闻）：关闭房间灯泡，床边灯维持较低亮度（例如10%）；
         接电话时，音箱静音；
         看书时，不开吸顶灯/灯泡，台灯亮度中等；
+        睡觉时不想要任何灯光，家里所有的灯都关掉；
+        客厅午睡时，开启风扇插座并播放客厅音箱的音乐（当用户说“客厅午睡”时自动触发）；
         设备行为偏好：空气加湿器除非用户明确说关，否则不能关；
         通用照明偏好：默认色温 3000K（用户一般偏好色温为3000）；
         通用/场景组偏好：
@@ -745,6 +746,18 @@ def load_json_and_convert_dialogues():
         print(f"错误：执行过程中出现未知异常 -> {str(e)}")
         return []
 
+def update_convert_dialogues():
+
+    dialogue_str_list = load_json_and_convert_dialogues()
+    for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
+        if idx<18:
+            continue
+        SMARTHOMEMEMORY.extract_and_update(dialogue_record=dialogue_str)
+        SMARTHOMEMEMORY.update_general_preferences(dialogue_record=dialogue_str)
+        print(SMARTHOMEMEMORY.general_preferences)
+        SMARTHOMEMEMORY.update_home_layout(dialogue_record=dialogue_str)
+        print(SMARTHOMEMEMORY.home_layout)
+
 if __name__ == "__main__":
     # SMARTHOMEMEMORY.init_memory_for_entity()
     # SMARTHOMEMEMORY.init_memory_for_device()
@@ -752,17 +765,6 @@ if __name__ == "__main__":
     # SMARTHOMEMEMORY.init_memory_for_entity()
 
 
-    # dialogue_str_list = load_json_and_convert_dialogues()
-    # # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    # #     if idx<5:
-    # #         continue
-    # #     SMARTHOMEMEMORY.extract_and_update(dialogue_record=dialogue_str)
-    # # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    # #     SMARTHOMEMEMORY.update_general_preferences(dialogue_record=dialogue_str)
-    # # print(SMARTHOMEMEMORY.general_preferences)
-    #
-    # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    #     SMARTHOMEMEMORY.update_home_layout(dialogue_record=dialogue_str)
-    # print(SMARTHOMEMEMORY.home_layout)
+    update_convert_dialogues()
 
     pass

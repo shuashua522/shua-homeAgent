@@ -649,13 +649,13 @@ def service_media_stop(body: Dict) -> Dict:
 @update_service_time
 def service_media_previous(body: Dict) -> Dict:
     """上一曲"""
-    METHOD_CALL_STATUS["media_previous_track"] = True
+    METHOD_CALL_STATUS.set(key="media_previous_track",value=True)
     entity = fake_get_states_by_entity_id(body["entity_id"])
     return entity
 @update_service_time
 def service_media_next(body: Dict) -> Dict:
     """下一曲"""
-    METHOD_CALL_STATUS["media_next_track"]=True
+    METHOD_CALL_STATUS.set(key="media_next_track", value=True)
     entity = fake_get_states_by_entity_id(body["entity_id"])
     return entity
 
@@ -674,7 +674,7 @@ def service_notify_send_message(body: Dict) -> Dict:
     """
     处理消息发送服务，根据不同notify实体执行对应交互功能
     """
-    METHOD_CALL_STATUS["notify_message"]=body["message"]
+    METHOD_CALL_STATUS.set(key="notify_message", value=body["message"])
     entity_id = body["entity_id"]
     entity = fake_get_states_by_entity_id(entity_id)
     friendly_name = entity["attributes"]["friendly_name"]
@@ -700,5 +700,6 @@ if __name__ == "__main__":
     body_dict = json.loads(body)
     result = fake_execute_domain_service_by_entity_id(domain, service, body)
     print(result)
-    from smartHome.m_agent.test.test_code.test_judge_result import judge_play_an_english_song
-    judge_play_an_english_song()
+    # from smartHome.m_agent.test.test_code.test_judge_result import judge_play_an_english_song, METHOD_CALL_STATUS
+
+    # judge_play_an_english_song()

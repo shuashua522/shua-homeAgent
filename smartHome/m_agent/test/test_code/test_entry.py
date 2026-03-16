@@ -45,17 +45,17 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env, "Did I close the door after I got home?", judge_did_i_close_the_door_after_i_got_home, False),  # 23. 我回家后，把门关了吗？
     (init_env, "Turn on all the lights in the study, but keep the bulbs dim.", judge_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, False),  # 24. 开书房灯但调暗
     (init_env, "Turn off the living room light, but keep the gateway light on.", judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on, False),  # 25. 关客厅灯留网关灯
-    (init_env, "Set up persistence: Turn on the living room light when I get home.", judge_turn_on_the_living_room_light_when_i_get_home, False),  # 26. 当我回家时，打开客厅灯。
-    (init_env, "Set up persistence: Turn on the light if it's dark when I enter the bedroom.", judge_turn_on_the_light_if_its_dark_when_i_enter_the_bedroom, False),  # 27. 当我进入卧室时，如果很暗，打开灯。
+    (init_env, "Set up persistence: Turn on the living room light when someone moves around in the living room.", judge_turn_on_the_living_room_light_when_someone_moves_around_in_the_living_room, False),  # 26. 有人在客厅走动时打开客厅灯光
+    (init_env, "Set up persistence: Turn on the light when someone is in the bedroom and it is dark.", judge_turn_on_the_light_when_someone_is_in_the_bedroom_and_it_is_dark, False),  # 27. 当有人在卧室并且很暗时，打开灯。
     (init_env, "Set up persistence: Remind me if the window is open when it gets dark.", judge_remind_me_if_the_window_is_open_when_it_gets_dark, False),  # 28. 天黑时，如果窗户没关，告诉我。
     (init_env, "Set up persistence: Notify me if the living room window has been open for more than 30 minutes.", judge_notify_me_if_the_living_room_window_has_been_open_for_more_than_30_minutes, False),  # 29. 窗开超30分钟通知
     (init_env, "Set up persistence: Turn off all other lights when the bedside light is turned on.", judge_turn_off_all_other_lights_when_the_bedside_light_is_turned_on, False),  # 30. 床边灯开则关其他灯
     (init_env, "Set up persistence: Turn off all lights if no human movement is detected for 5 minutes.", judge_turn_off_all_lights_if_no_human_movement_is_detected_for_5_minutes, False),  # 31. 5分钟无人动关灯
-    (init_env, "Set up persistence: Turn off the desk lamp if the study light brightness exceeds 50%.", judge_turn_off_the_desk_lamp_if_the_study_light_brightness_exceeds_50_percent, False),  # 32. 书房灯超50%关台灯
+    (init_env, "Set up persistence: Turn off the music When the desk lamp in the study is turned on", judge_turn_off_music_when_study_desk_lamp_is_turned_on, False),  # 32. 当书房台灯打开时，关闭音乐。
     (init_env, "Set up persistence: Dim and warm up the bedroom light if the bedside light brightness is below 10%.", judge_dim_and_warm_up_the_bedroom_light_if_the_bedside_light_brightness_is_below_10_percent, False),  # 33. 床边灯<10%调卧室灯
     (init_env, "Set up persistence: Turn off the fan when the speaker is muted.", judge_turn_off_the_fan_when_the_speaker_is_muted, False),  # 34. 音箱静音关风扇
     (init_env_judge_its_too_quiet_play_some_music, "It's too quiet; play some music.", judge_its_too_quiet_play_some_music, False),  # 35. 太安静了，放点音乐。
-    (init_env_turn_on_the_study_light, "Turn on the study light.", judge_turn_on_the_study_light, False),  # 36. 打开书房灯。
+    (init_env_turn_on_the_study_light, "Turn off the Little Book Light.", judge_turn_off_the_little_book_light, False),  # 36. 关闭小书灯。
     (init_env, "I'm going to sleep.", judge_im_going_to_sleep, False),  # 37. 我要睡觉了。
     (init_env, "I'm on a call now; adjust the speaker volume.", judge_im_on_a_call_now_adjust_the_speaker_volume, False),  # 38. 我正在接电话，调一下音箱的音量。
     (init_env_preparing_to_go_out_turn_off_all_unnecessary_devices, "Preparing to go out; turn off all unnecessary devices.", judge_preparing_to_go_out_turn_off_all_unnecessary_devices, False),  # 39. 准备出门。关闭所有非必要的设备。
@@ -67,7 +67,7 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env, "Turn off the atmosphere group devices.", judge_turn_off_the_atmosphere_group_devices, False),  # 45. 关闭氛围组设备。
     (init_env, "I'm going to take a nap on the living room sofa.", judge_im_going_to_take_a_nap_on_the_living_room_sofa, False),  # 46. 我要在客厅沙发上午睡一会。
     (init_env, "I can't fall asleep easily; I plan to read some materials before going to bed.", judge_i_cant_fall_asleep_easily_i_plan_to_read_some_materials_before_going_to_bed, False),  # 47. 有点睡不着，我打算睡前看点资料。
-    (init_env, "It's Saturday night now; remember to wake me up tomorrow.", judge_its_saturday_night_now_remember_to_wake_me_up_tomorrow, False),  # 48. 现在是周六晚上了，明天记得叫我起床。
+    (init_env, "Turn off the light decorated with stars.", judge_turn_off_the_light_decorated_with_stars, False),  # 48. 关闭挂着星星装饰的灯。
     (init_env, "Help me configure the gateway's do-not-disturb mode.", judge_help_me_configure_the_gateways_do_not_disturb_mode, False),  # 49. 帮我配置下网关的勿扰模式。
     (init_env, "Oh, the weather is so nice today.", judge_oh_the_weather_is_so_nice_today, False)  # 50. 哦，今天天气真好。
 ]
@@ -133,11 +133,12 @@ def run_automated_test(
 
     print("\n===== 开始执行50个智能家居测试用例 =====")
     for idx, (init_func, test_str, judge_func, is_tested) in enumerate(test_dataset, 1):
-        if(idx==26):
-            "该"
+        # if(idx>34):
+        #     print("暂结束，后面非持久化先不测")
+        #     continue
         print("===== 初始化全局测试环境 =====")
         init_global_env(index=idx,question=test_str)
-        reset_method_call_status()
+        METHOD_CALL_STATUS.reset()
 
         if is_tested:
             res = history_results.get(idx, {})
@@ -150,10 +151,11 @@ def run_automated_test(
         try:
             executed_count += 1
             init_func()
+
             # 调用模型并将输出存入全局变量（供无参judge使用）
             current_model_output = func(test_str)
             # 将模型输出结果传递给结果评判
-            METHOD_CALL_STATUS["current_model_output"]=current_model_output
+            METHOD_CALL_STATUS.set(key="current_model_output",value=current_model_output)
             # 调用无参评判函数
             is_correct = judge_func()
 
