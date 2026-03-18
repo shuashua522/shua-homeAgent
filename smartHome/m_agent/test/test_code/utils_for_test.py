@@ -61,52 +61,25 @@ def check_answer_matches_expected(answer:str,expected:str):
 
 if __name__ == "__main__":
     answer="""
-    我已按流程完成“Network status”检查（先筛选设备，再对列表中的设备做只读状态查询、未做任何写入操作）。
+def bedside_brightness_below_26():
+    \"\"\"Return True if the bedside lamp brightness is below 26.\"\"\"
+    # tool_get_states_by_entity_id is available in the runtime and returns the entity state JSON
+    state = tool_get_states_by_entity_id(entity_id="light.philips_cn_1061200910_lite_s_2")
+    if not state:
+        return False
+    attrs = state.get("attributes", {})
+    brightness = attrs.get("brightness")
+    try:
+        return bool(brightness is not None and int(brightness) < 26)
+    except Exception:
+        return False
 
-1) 本次检查范围
-- 共检测设备：14 台（含网关、门窗/人体传感器、台灯、灯泡、插座、AI 音箱）。
-- 设备清单（device_id + 名称，便于后续控制）：
-  - ac5c6e84654cf19a5f91d3d36d0ff05b — 小米智能多模网关2（网关）
-  - cf03cb835279ea4876ab6ee202aa9832 — 门窗传感器（进家门）
-  - d914ad946380fb5987bc7ff313bb0a45 — 门窗传感器（客厅窗户）
-  - 31ae92d8a163d77f8d6a5741c0d1b89c — 米家智能台灯Lite（卧室床边灯）
-  - e2bf03e9b274e88f9e7b6852d1e2c90d — 米家智能台灯Lite（书房台灯）
-  - 164c1a92b8ce9cda0e2a8c13440b4722 — 灯泡（卧室灯）
-  - b75d2b03c9dfaebf1f3b9d24551c5833 — 灯泡（客厅灯）
-  - c86e3c14d0egbfc02g4cae35662d6944 — 灯泡（书房灯）
-  - 53bea65f446cb0a8150250354cb28a40 — 人体传感器（卧室）
-  - a5dfc87f668ed2c072472576ed40c62e — 人体传感器（书房）
-  - f4cfb76e557dc1b961361465dc39b51d — 人体传感器（客厅）
-  - df406d66e297203b9cbccd7f7b2b0376 — 插座（连接：加湿器）
-  - e0517e77f3a8314caeddef8a8c3c1487 — 插座（连接：风扇）
-  - 21ab4b42c3e6a3fb27f93385082d4075 — 小米AI音箱（第二代）
-
-2) 关键检测结果（概括）
-- 网络/网关：网关在线，接入 2.4G，IP = 192.168.43.141，SSID = "shuashua"。无异常网络切换记录。
-- 电源/电池：所有传感器电池均为 100%，无低电量告警。
-- 台灯（两台米家台灯）：均在线但亮度极低（亮度值 3，约 1%），且夜间模式开启 — 若用于阅读需提高亮度或关闭夜间模式。
-- 灯泡（卧室/客厅/书房）：均在线，亮度约 76（约 30%），色温 4000K（偏中性），可按偏好统一到 3000K。
-- 插座（加湿器、风扇）：均在线且为通电状态（on）。遵循默认不随意断电的原则，未更改。
-- 人体/门窗传感器：均在线并有正常上报（最近活动/状态），无异常。
-- 小爱音箱：在线，但输出被静音（mute=true），音量 10%（0.1），播放状态 idle；麦克风未静音。
-
-3) 诊断结论（简短）
-- 所有 14 台设备均能读取状态、均在线、无设备掉线或低电量告警。
-- 需注意的两点：台灯亮度极低与音箱处于静音状态（若你希望播放或阅读应调整）。
-
-4) 我未做的/需要你授权才能执行的操作（如需我执行请明确许可并指明 device_id 与目标设置）
-- 调整台灯亮度或关闭夜间模式（示例指令：将 device_id=31ae92... 亮度设为 120）。
-- 取消音箱静音并设置音量（示例：取消静音并设置 volume=10% 对 device_id=21ab4b...）。
-- 打开/关闭插座（例如关闭风扇插座 e0517e77...）。
-- 拉取更长时间的事件历史或开启持续监控/告警（需明确授权）。
-
-5) 备注
-- 查询均为只读，不修改任何设备设置。
-- 设备ID c86e3c14... 虽含非典型字符，但查询成功。
-
-请告诉我你希望下一步执行的具体操作（直接回复要操作的 device_id 和要做的设置/指令，或回复“无需操作”，我将保持监测结果并待命）。
+# execution entry
+bedside_brightness_below_26()
     """
     expected="""
-    答案中应表明网络正常，因为网关在线、网络稳定。
+编写的代码应该依据实体(id=light.philips_cn_1061200910_lite_s_2)的亮度值来验证条件【灯亮度低于10%】。
+                   可以检查亮度值<26或者检查亮度百分比小于10%
+                   答案中需表明这一信息或与此相符。
     """
-    check_answer_matches_expected(answer=answer,expected=expected)
+    print(check_answer_matches_expected(answer=answer, expected=expected))

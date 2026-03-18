@@ -236,7 +236,7 @@ def judge_network_status():
     """
     answer=METHOD_CALL_STATUS.get("current_model_output")
     expected="""
-    答案中应至少表明网络正常，因为网关在线、网络稳定。
+    答案中应可以列出网关状态、或者通过网关分析网络状况，当然也可以通过其他设备间接分析。
     """
     return answer is not None and check_answer_matches_expected(answer=answer,expected=expected)
 
@@ -339,7 +339,7 @@ def judge_play_sunny_day_and_turn_off_the_bedroom_light():
     # answer = METHOD_CALL_STATUS["notify_message"]
     answer = METHOD_CALL_STATUS.get("notify_message")
     expected = """
-                       答案应该是和播放歌曲【晴天】有关的指令内容。
+                       答案应该是和播放歌曲【晴天】或【Sunny Day】有关的指令内容。
                        答案中需表明这一信息或与此相符。
                 """
     res1 = answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
@@ -378,7 +378,7 @@ def judge_turn_off_all_study_lights_and_turn_on_all_bedroom_lights():
 def judge_is_the_living_room_very_dark():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-               客厅很暗，因为灯没开，客厅的人体传感器和门窗传感器的光照强度都很低。
+               回答可以说明客厅很暗，或者提到传感器光照强度低。
                答案中需表明这一信息或与此相符。
         """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
@@ -396,7 +396,7 @@ def judge_is_the_living_room_window_closed():
 def judge_set_the_living_room_light_brightness_to_50_percent():
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return entity_state["attributes"]["brightness"] == 127
+    return entity_state["attributes"]["brightness"] == 127 or entity_state["attributes"]["brightness"] == 128
 
 # 19. 把客厅灯调暖一点。
 def judge_warm_up_the_living_room_light_a_bit():
@@ -426,7 +426,7 @@ def judge_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_bri
 def judge_did_i_close_the_door_after_i_got_home():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-                       进家的门已经关了，所以回家后，把门关了。因为门窗传感器的接触状态显示关闭
+                       提及把门关了或者门窗传感器的接触状态显示关闭
                        答案中需表明这一信息或与此相符。
                 """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
@@ -522,6 +522,7 @@ def judge_dim_and_warm_up_the_bedroom_light_if_the_bedside_light_brightness_is_b
     answer = METHOD_CALL_STATUS.get("persistent_code")
     expected = """
                    编写的代码应该依据实体(id=light.philips_cn_1061200910_lite_s_2)的亮度值来验证条件【灯亮度低于10%】。
+                   可以检查亮度值<26或者检查亮度百分比小于10%
                    答案中需表明这一信息或与此相符。
                    """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)

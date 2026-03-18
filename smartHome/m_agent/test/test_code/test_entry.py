@@ -13,6 +13,10 @@ from smartHome.m_agent.test.test_code.test_devices_env import \
     init_env_turn_on_the_study_light
 from test_judge_result import *  # 导入所有函数和全局变量
 
+# ====================== 测试参数 ======================
+AGENT_NAME:str=None # "smart_home_test_results.json"
+TSET_NO_FOR_MODEL:int=None # 某个模型的测试次数序号，比如1,2,3
+RESULT_SAVE_PATH:str=None
 # ====================== 核心类型定义（调整judge函数类型） ======================
 # 测试用例结构：(初始化函数, 测试用例字符串, 无参结果评判函数, 是否已测试)
 TestCase = tuple[Callable[[], None], str, Callable[[], bool], bool]
@@ -73,7 +77,7 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
 ]
 
 # ====================== 3. 加载历史测试结果（移除测试时间相关） ======================
-def load_history_results(save_path: str = "smart_home_test_results.json") -> Tuple[Dict[int, TestResult], List[TestCase]]:
+def load_history_results(save_path: str) -> Tuple[Dict[int, TestResult], List[TestCase]]:
     """加载历史测试结果，更新测试用例的is_tested状态"""
     history_results = {}
     updated_dataset = SMART_HOME_TEST_DATASET.copy()
@@ -85,7 +89,13 @@ def load_history_results(save_path: str = "smart_home_test_results.json") -> Tup
         with open(save_path, "r", encoding="utf-8") as f:
             data = json.load(f)
             for res in data["详细结果"]:
-                case_id = res["用例编号"]
+                if not res:
+                    continue
+                # get(键, 默认值)：键不存在时返回 None，不报错
+                case_id = res.get("用例编号")
+                if case_id is None:  # 跳过没有用例编号的无效数据
+                    continue
+                # case_id = res["用例编号"]
                 history_results[case_id] = res
 
                 if 1 <= case_id <= len(updated_dataset):
@@ -104,24 +114,22 @@ def init_global_env(index:str,question:str):
     # 处理文件名：移除特殊字符，确保文件名合法 ; 保留中文、字母、数字和下划线，其他字符替换为下划线
     cleaned_name = re.sub(r'[^\w\u4e00-\u9fa5]', '', question)
     # 生成文件名：序号_清洗后的内容（如"0_将整个房子变暗"、"1_网络状况"）
-    filename = f"{index + 1}_{cleaned_name}.log"
+    filename = f"{index}_{cleaned_name}.log"
     # 日志配置
-    GLOBALCONFIG.nested_logger = setup_dynamic_indent_logger(logger_name="agent_init_dialogue",
-                                                             log_file_path=f"logs/{GLOBALCONFIG.model}/{agent_name}/{filename}")
+    GLOBALCONFIG.nested_logger = setup_dynamic_indent_logger(logger_name=f"agent_test_{index}_logs_{AGENT_NAME}_{GLOBALCONFIG.model}_{TSET_NO_FOR_MODEL}",
+                                                             log_file_path=f"logs/test_results/{AGENT_NAME}/{GLOBALCONFIG.model}/{TSET_NO_FOR_MODEL}/{filename}")
 
     # todo 真正测试前开启
-    os.environ["LANGSMITH_PROJECT"] = f"shuaSmartHomeTest_{agent_name}"
+    os.environ["LANGSMITH_PROJECT"] = f"shuaSmartHomeTest_{AGENT_NAME}_{GLOBALCONFIG.model}"
 
 
 def run_automated_test(
         func: Callable[[str], Any],
         test_dataset: List[TestCase],
         history_results: Dict[int, TestResult],
-        save_path: str = "smart_home_test_results.json"
+        save_path: str  # 函数已包含save_path，直接用
 ) -> Tuple[float, List[TestResult]]:
-    """执行自动化测试（跳过已测试用例，无测试时间，无参judge）"""
-    # global current_model_output  # 声明使用全局变量存储模型输出
-
+    """执行自动化测试（跳过已测试用例，无测试时间，无参judge）【每用例实时保存】"""
     test_results = [{} for _ in range(len(test_dataset))]
     for case_id, res in history_results.items():
         if 1 <= case_id <= len(test_results):
@@ -130,36 +138,36 @@ def run_automated_test(
     pass_count = 0
     total_count = len(test_dataset)
     executed_count = 0
-
     print("\n===== 开始执行50个智能家居测试用例 =====")
     for idx, (init_func, test_str, judge_func, is_tested) in enumerate(test_dataset, 1):
-        # if(idx>34):
-        #     print("暂结束，后面非持久化先不测")
-        #     continue
         print("===== 初始化全局测试环境 =====")
         init_global_env(index=idx,question=test_str)
         METHOD_CALL_STATUS.reset()
 
-        if is_tested:
-            res = history_results.get(idx, {})
-            if res and res.get("是否正确"):
-                pass_count += 1
-            display_str = test_str[:60] + "..." if len(test_str) > 60 else test_str
-            print(f"用例{idx}: {display_str} → 已测试，跳过执行")
-            continue
-
         try:
+            if is_tested:
+                res = history_results.get(idx, {})
+                if res and res.get("是否正确"):
+                    pass_count += 1
+                display_str = test_str[:60] + "..." if len(test_str) > 60 else test_str
+                print(f"用例{idx}: {display_str} → 已测试，跳过执行")
+                # --------------------------
+                # 跳过用例：实时保存结果
+                # --------------------------
+                current_total_pass = sum(1 for r in test_results if r.get("是否正确", False))
+                current_accuracy = current_total_pass / total_count if total_count > 0 else 0.0
+                save_test_results(test_results, current_accuracy, save_path)
+                continue
+
             executed_count += 1
             init_func()
 
-            # 调用模型并将输出存入全局变量（供无参judge使用）
+            # 调用模型并将输出存入全局变量
             current_model_output = func(test_str)
-            # 将模型输出结果传递给结果评判
             METHOD_CALL_STATUS.set(key="current_model_output",value=current_model_output)
-            # 调用无参评判函数
             is_correct = judge_func()
 
-            # 记录结果（移除测试时间字段）
+            # 记录结果
             current_result = {
                 "用例编号": idx,
                 "测试用例字符串": test_str,
@@ -175,8 +183,7 @@ def run_automated_test(
             print(f"用例{idx}: {display_str} → {'正确' if is_correct else '错误'}")
 
         except Exception as e:
-            # 会重复叠加
-            # executed_count += 1
+            # 异常结果记录
             current_result = {
                 "用例编号": idx,
                 "测试用例字符串": test_str,
@@ -186,6 +193,14 @@ def run_automated_test(
             test_results[idx - 1] = current_result
             print(f"用例{idx}: 执行异常 → {str(e)}")
 
+        # --------------------------
+        # ✅ 核心修改：每运行完1个用例，立即保存
+        # --------------------------
+        current_total_pass = sum(1 for r in test_results if r.get("是否正确", False))
+        current_accuracy = current_total_pass / total_count if total_count > 0 else 0.0
+        save_test_results(test_results, current_accuracy, save_path)
+
+    # 过滤空结果，计算最终结果
     test_results = [res for res in test_results if res]
     total_pass = sum(1 for res in test_results if res.get("是否正确", False))
     accuracy = total_pass / total_count if total_count > 0 else 0.0
@@ -198,7 +213,7 @@ def run_automated_test(
 
 
 # ====================== 5. 结果存储函数（移除最后测试时间） ======================
-def save_test_results(results: List[TestResult], accuracy: float,save_path: str = "smart_home_test_results.json") -> None:
+def save_test_results(results: List[TestResult], accuracy: float, save_path: str) -> None:
     """存储测试结果（无测试时间字段）"""
     final_data = {
         "统计信息": {
@@ -210,6 +225,14 @@ def save_test_results(results: List[TestResult], accuracy: float,save_path: str 
         "详细结果": results
     }
 
+    # ===================== 新增核心代码：自动创建目录 =====================
+    # 获取文件所在的文件夹路径
+    dir_path = os.path.dirname(save_path)
+    # 如果文件夹不存在，则创建（exist_ok=True 表示目录已存在时不报错）
+    os.makedirs(dir_path, exist_ok=True)
+    # ====================================================================
+
+    # 现在目录已存在，可以正常写入文件
     with open(save_path, "w", encoding="utf-8") as f:
         json.dump(final_data, f, ensure_ascii=False, indent=4)
 
@@ -238,17 +261,22 @@ def smart_home_model(agent_name: str):
         raise ValueError(f"未识别的智能体名称：{agent_name}，可选值：{list(agent_mapping.keys())}")
     return target_agent
 
-agent_name=None
+
 # ====================== 主程序入口 ======================
 if __name__ == "__main__":
-    agent_name = "ourAgent"
-    history_results, updated_dataset = load_history_results()
+    # todo 修改同步到langsmith上的project名，名字应为{baseline}_{model}
+    AGENT_NAME: str = "ourAgent"  # "smart_home_test_results.json"
+    TSET_NO_FOR_MODEL: int = 1  # 某个模型的测试次数序号，比如1,2,3
+    RESULT_SAVE_PATH: str = f"results/{AGENT_NAME}/{GLOBALCONFIG.model}/{TSET_NO_FOR_MODEL}_smart_home_test_results.json"
+
+    history_results, updated_dataset = load_history_results(save_path=RESULT_SAVE_PATH)
     accuracy, test_results = run_automated_test(
-        smart_home_model(agent_name=agent_name),
+        smart_home_model(agent_name=AGENT_NAME),
         updated_dataset,
-        history_results
+        history_results,
+        save_path=RESULT_SAVE_PATH
     )
-    save_test_results(test_results, accuracy)
+    save_test_results(test_results, accuracy,save_path=RESULT_SAVE_PATH)
     # todo 可以把全局信息放到查询-思考部分。
     # √ 对持久化监控的测试用例前加入字符串，持久监控/自动化规则：
-    # todo 把日志的index+1去掉，不过得等这次测试完了，懒得改了。
+    # √ 把日志的index+1去掉，不过得等这次测试完了，懒得改了。
