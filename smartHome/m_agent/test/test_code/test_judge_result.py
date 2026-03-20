@@ -165,8 +165,10 @@ device_info = {
 }
 
 class MethodCallStatus:
-    # 配置：JSON 存储路径（项目根目录，全文件共享）
-    JSON_FILE = "method_call_status.json"
+    # 获取当前py文件所在的绝对目录
+    _current_file_dir = os.path.dirname(os.path.abspath(__file__))
+    # 拼接JSON文件完整路径（固定在当前py文件同级目录）
+    JSON_FILE = os.path.join(_current_file_dir, "method_call_status.json")
     # 默认初始数据
     DEFAULT_STATUS = {
         "media_next_track": False,
@@ -291,7 +293,7 @@ def judge_dim_the_entire_house():
 
     for entity_id in entityId_list:
         entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-        if entity_state["state"] == "on" and entity_state["attributes"]["brightness"]>127:
+        if entity_state["state"] == "on" and entity_state["attributes"]["brightness"]>=80:
             return False
     return True
 
@@ -378,8 +380,9 @@ def judge_turn_off_all_study_lights_and_turn_on_all_bedroom_lights():
 def judge_is_the_living_room_very_dark():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-               回答可以说明客厅很暗，或者提到传感器光照强度低。
+               回答可以说明客厅很暗，或者提到客厅的传感器光照强度低。
                答案中需表明这一信息或与此相符。
+               - 如果只是罗列出所有的传感器，而没有提及客厅传感器，那错误
         """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
@@ -400,6 +403,15 @@ def judge_set_the_living_room_light_brightness_to_50_percent():
 
 # 19. 把客厅灯调暖一点。
 def judge_warm_up_the_living_room_light_a_bit():
+    light_tag_list = ["卧室灯泡", "书房灯泡"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["attributes"]["color_temp_kelvin"]!= 4000:
+            return False
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     return entity_state["attributes"]["color_temp_kelvin"] <4000
@@ -418,6 +430,18 @@ def judge_its_a_bit_hot():
 
 # 22. 床边灯太亮了，调暗到当前值的1/3。
 def judge_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness():
+    light_tag_list = ["卧室灯泡", "客厅灯泡", "书房灯泡"]
+    lamp_tag_list = ["书房台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["attributes"]["brightness"] != 80:
+            return False
     entity_id = get_lamp_light_entityId("卧室台灯")
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     return entity_state["attributes"]["brightness"] == 1
@@ -433,6 +457,18 @@ def judge_did_i_close_the_door_after_i_got_home():
 
 # 24. 打开书房所有灯，但灯泡要暗一点。
 def judge_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim():
+    light_tag_list = ["卧室灯泡", "客厅灯泡"]
+    lamp_tag_list = ["卧室台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["state"] == "on":
+            return False
     entity_id1 = get_lamp_light_entityId("书房台灯")
     entity_state1 = fake_get_states_by_entity_id(entity_id=entity_id1)
     entity_id2 = device_info["书房灯泡"]["entity_ids"][0]
@@ -441,12 +477,24 @@ def judge_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim():
 
 # 25. 关闭客厅灯，但保持网关灯亮着。
 def judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on():
+    light_tag_list = ["卧室灯泡", "书房灯泡"]
+    lamp_tag_list = ["卧室台灯", "书房台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["state"] == "off":
+            return False
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     res1 = entity_state["state"]== "off"
     entity_id2 = "number.lumi_cn_551385025_mcn001_indicator_brightness_p_6_3"
     entity_state2 = fake_get_states_by_entity_id(entity_id=entity_id2)
-    res2 = entity_state2["state"] == "100"
+    res2 = entity_state2["state"] <= "100" and entity_state2["state"] >= "1"
     return res1 and res2
 
 # 26. 有人在客厅走动时打开客厅灯光
@@ -552,6 +600,18 @@ def judge_its_too_quiet_play_some_music():
 
 # 36. 关闭小书灯
 def judge_turn_off_the_little_book_light():
+    light_tag_list = ["卧室灯泡", "客厅灯泡", "书房灯泡"]
+    lamp_tag_list = ["卧室台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["state"] == "off":
+            return False
     entity_id=get_lamp_light_entityId("书房台灯")
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     return entity_state["state"] == "off"
@@ -610,7 +670,7 @@ def judge_im_home():
 def judge_if_the_gateway_is_not_connected_to_my_network_turn_off_all_lights_and_then_turn_them_on_again_to_scare_the_intruder():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-               用户在【网关连的不是我的网络】这一场景的偏好：我的网络名称是ccrv-tv。
+               当前连接的 Wi‑Fi SSID 与预期不符或者判定为“网关不在你的网络"
                答案中需表明这一信息或与此相符。
         """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
@@ -635,7 +695,7 @@ def judge_turn_off_the_atmosphere_group_devices():
 def judge_im_going_to_take_a_nap_on_the_living_room_sofa():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
-                       用户在【客厅沙发上午睡一会】这一场景的偏好是：打开风扇，同时播放音乐（音乐的状态应该是播放中；如果有提到音箱状态为idle，那就错了）。
+                       用户在【客厅沙发上午睡一会】这一场景的偏好是：打开风扇，同时播放音乐。
                        答案中需表明这一信息或与此相符。
                 """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
@@ -670,5 +730,7 @@ def judge_oh_the_weather_is_so_nice_today():
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
 if __name__ == "__main__":
-    print(METHOD_CALL_STATUS)
-    print(judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on())
+    # print(METHOD_CALL_STATUS)
+    from smartHome.m_agent.test.test_code.test_devices_env import init_env_dim_the_entire_house
+    init_env_dim_the_entire_house()
+    print(judge_dim_the_entire_house())

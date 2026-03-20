@@ -20,7 +20,8 @@ class ClarificationResponse(BaseModel):
 
 class FilteringResponse(BaseModel):
     devices: list[str] = Field(
-        description="A list that contains the devices that can potentially accomplish the task"
+        # description="A list that contains the devices that can potentially accomplish the task"
+        description="A list of device IDs (string type) that can potentially accomplish the task"
     )
 
 
@@ -197,7 +198,7 @@ def persistent(devices: list[str], task: str):
     return persistentResponse
 
 
-def run_sashaAgent(command: str):
+def run_sashaAgent(command: str)->str:
     clarification_answer = clarification(command)
 
     if clarification_answer.response == "YES":
@@ -217,15 +218,18 @@ def run_sashaAgent(command: str):
         if pre_planning_answer.response == "control":
             # planning step
             answer = planning(devices=devices, task=command)
+            return answer.output
 
         elif pre_planning_answer.response == "sensor":
             # sensor reading prompt
             answer = reading(devices=devices, task=command)
+            return answer.output
 
         elif pre_planning_answer.response == "persistent":
             answer = persistent(devices=devices, task=command)
+            return answer.output
     else:
-        return {"output": clarification_answer.explanation}
+        return clarification_answer.explanation
 
 
 if __name__ == "__main__":
@@ -233,5 +237,8 @@ if __name__ == "__main__":
     # run_sashaAgent("睡觉啦")
     # run_sashaAgent("开灯")
     # run_sashaAgent("不，就打开我当前位置的灯就行")
-    run_sashaAgent("打开灯light.yeelink_cn_1162512052_mbulb3_s_2")
+    print("=" * 50)
+    res=run_sashaAgent("打开灯light.yeelink_cn_1162512052_mbulb3_s_2")
+    print("="*50)
+    print(res)
     # run_sashaAgent("打开灯泡light.yeelink_cn_1162511951_mbulb3_s_2")

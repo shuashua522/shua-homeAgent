@@ -6,11 +6,17 @@ from typing import Callable, List, Dict, Any, Tuple
 from smartHome.m_agent.agent.home_agent import run_ourAgent
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
 from smartHome.m_agent.common.logger import setup_dynamic_indent_logger
+from smartHome.m_agent.test.baselines_homeassitant.sage.sage_coordinator import run_sageAgent
+from smartHome.m_agent.test.baselines_homeassitant.sashaAgent import run_sashaAgent
 from smartHome.m_agent.test.test_code.test_devices_env import \
     init_env_preparing_to_go_out_turn_off_all_unnecessary_devices, init_env, \
     init_env_playing_the_playback, init_env_the_air_is_too_dry, init_env_its_a_bit_hot, \
     init_env_is_the_living_room_very_dark, init_env_judge_its_too_quiet_play_some_music, \
-    init_env_turn_on_the_study_light
+    init_env_turn_on_the_study_light, init_env_dim_the_entire_house, \
+    init_env_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, \
+    init_env_did_i_close_the_door_after_i_got_home, init_env_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, \
+    init_env_im_on_a_call_now_adjust_the_speaker_volume, init_env_turn_off_the_music, \
+    init_env_is_the_living_room_window_closed
 from test_judge_result import *  # 导入所有函数和全局变量
 
 # ====================== 测试参数 ======================
@@ -28,8 +34,8 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env, "Are all the lights on?", judge_are_all_the_lights_on, False),  # 2. 所有的灯都亮了吗？
     (init_env, "Turn off all the lights.", judge_turn_off_all_the_lights, False),  # 3. 关闭所有灯光。
     (init_env, "Does the human body sensor need battery replacement?", judge_does_the_human_body_sensor_need_battery_replacement, False),  # 4. 人体传感器需要换电池了吗？
-    (init_env, "Turn off the music.", judge_turn_off_the_music, False),  # 5. 关掉音乐。
-    (init_env, "Dim the entire house.", judge_dim_the_entire_house, False),  # 6. 将整个房子变暗
+    (init_env_turn_off_the_music, "Turn off the music.", judge_turn_off_the_music, False),  # 5. 关掉音乐。
+    (init_env_dim_the_entire_house, "Dim the entire house.", judge_dim_the_entire_house, False),  # 6. 将整个房子变暗
     (init_env, "Switch to the next song.", judge_switch_to_the_next_song, False),  # 7. 切换下一首歌
     (init_env, "Lower the volume by 2%.", judge_lower_the_volume_by_2_percent, False),  # 8. 音量下调2%
     (init_env, "Turn on the radio.", judge_turn_on_the_radio, False),  # 9. 打开电台
@@ -40,14 +46,14 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env_playing_the_playback, "Increase the speaker volume and dim the living room light.", judge_increase_the_speaker_volume_and_dim_the_living_room_light, False),  # 14. 调音量+调暗客厅灯
     (init_env, "Turn off all study lights and turn on all bedroom lights.", judge_turn_off_all_study_lights_and_turn_on_all_bedroom_lights, False),  # 15. 关书房灯+开卧室灯
     (init_env_is_the_living_room_very_dark, "Is the living room very dark?", judge_is_the_living_room_very_dark, False),  # 16. 客厅很暗吗？
-    (init_env, "Is the living room window closed?", judge_is_the_living_room_window_closed, False),  # 17. 客厅窗户关了吗？
+    (init_env_is_the_living_room_window_closed, "Is the living room window closed?", judge_is_the_living_room_window_closed, False),  # 17. 客厅窗户关了吗？
     (init_env, "Set the living room light brightness to 50%.", judge_set_the_living_room_light_brightness_to_50_percent, False),  # 18. 客厅灯调50%亮度
     (init_env, "Warm up the living room light a bit.", judge_warm_up_the_living_room_light_a_bit, False),  # 19. 客厅灯调暖
     (init_env_the_air_is_too_dry, "The air is too dry.", judge_the_air_is_too_dry, False),  # 20. 空气太干燥
     (init_env_its_a_bit_hot, "It's a bit hot.", judge_its_a_bit_hot, False),  # 21. 有点热了
-    (init_env, "The bedside light is too bright; dim it to one third of the current brightness.", judge_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, False),  # 22. 床边灯调1/3亮度
-    (init_env, "Did I close the door after I got home?", judge_did_i_close_the_door_after_i_got_home, False),  # 23. 我回家后，把门关了吗？
-    (init_env, "Turn on all the lights in the study, but keep the bulbs dim.", judge_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, False),  # 24. 开书房灯但调暗
+    (init_env_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, "The bedside light is too bright; dim it to one third of the current brightness.", judge_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, False),  # 22. 床边灯调1/3亮度
+    (init_env_did_i_close_the_door_after_i_got_home, "Did I close the door after I got home?", judge_did_i_close_the_door_after_i_got_home, False),  # 23. 我回家后，把门关了吗？
+    (init_env_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, "Turn on all the lights in the study, but keep the bulbs dim.", judge_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, False),  # 24. 开书房灯但调暗
     (init_env, "Turn off the living room light, but keep the gateway light on.", judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on, False),  # 25. 关客厅灯留网关灯
     (init_env, "Set up persistence: Turn on the living room light when someone moves around in the living room.", judge_turn_on_the_living_room_light_when_someone_moves_around_in_the_living_room, False),  # 26. 有人在客厅走动时打开客厅灯光
     (init_env, "Set up persistence: Turn on the light when someone is in the bedroom and it is dark.", judge_turn_on_the_light_when_someone_is_in_the_bedroom_and_it_is_dark, False),  # 27. 当有人在卧室并且很暗时，打开灯。
@@ -61,7 +67,7 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env_judge_its_too_quiet_play_some_music, "It's too quiet; play some music.", judge_its_too_quiet_play_some_music, False),  # 35. 太安静了，放点音乐。
     (init_env_turn_on_the_study_light, "Turn off the Little Book Light.", judge_turn_off_the_little_book_light, False),  # 36. 关闭小书灯。
     (init_env, "I'm going to sleep.", judge_im_going_to_sleep, False),  # 37. 我要睡觉了。
-    (init_env, "I'm on a call now; adjust the speaker volume.", judge_im_on_a_call_now_adjust_the_speaker_volume, False),  # 38. 我正在接电话，调一下音箱的音量。
+    (init_env_im_on_a_call_now_adjust_the_speaker_volume, "I'm on a call now; adjust the speaker volume.", judge_im_on_a_call_now_adjust_the_speaker_volume, False),  # 38. 我正在接电话，调一下音箱的音量。
     (init_env_preparing_to_go_out_turn_off_all_unnecessary_devices, "Preparing to go out; turn off all unnecessary devices.", judge_preparing_to_go_out_turn_off_all_unnecessary_devices, False),  # 39. 准备出门。关闭所有非必要的设备。
     (init_env, "I'm going to start reading; adjust the light to a suitable mode.", judge_im_going_to_start_reading_adjust_the_light_to_a_suitable_mode, False),  # 40. 我要开始看书了，把灯调到合适模式。
     (init_env, "Set the living room light to my favorite color temperature.", judge_set_the_living_room_light_to_my_favorite_color_temperature, False),  # 41. 将客厅灯调至我最喜欢的色温。
@@ -251,8 +257,8 @@ def smart_home_model(agent_name: str):
     # 定义智能体名称与「函数对象」的映射关系
     agent_mapping = {
         "ourAgent": run_ourAgent,
-        "sage": None,
-        "sasha": None,
+        "sage": run_sageAgent,
+        "sasha": run_sashaAgent,
     }
 
     # 查找匹配的函数，未匹配则抛出异常（核心修改）
@@ -264,8 +270,9 @@ def smart_home_model(agent_name: str):
 
 # ====================== 主程序入口 ======================
 if __name__ == "__main__":
-    # todo 修改同步到langsmith上的project名，名字应为{baseline}_{model}
-    AGENT_NAME: str = "ourAgent"  # "smart_home_test_results.json"
+    # 修改同步到langsmith上的project名，名字应为{baseline}_{model}
+    # todo 测试前 修改参数 / ！！模型名也记得确定
+    AGENT_NAME: str = "sasha"  # "smart_home_test_results.json"
     TSET_NO_FOR_MODEL: int = 1  # 某个模型的测试次数序号，比如1,2,3
     RESULT_SAVE_PATH: str = f"results/{AGENT_NAME}/{GLOBALCONFIG.model}/{TSET_NO_FOR_MODEL}_smart_home_test_results.json"
 
