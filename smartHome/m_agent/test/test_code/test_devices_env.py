@@ -73,7 +73,7 @@ def init_env_judge_its_too_quiet_play_some_music():
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     entity_state["attributes"]["volume_level"] = 0.2
 
-def init_env_turn_on_the_study_light():
+def init_env_turn_off_the_little_book_light():
     HOMEASSITANT_DATA.init_entities()
     light_tag_list = ["卧室灯泡", "客厅灯泡", "书房灯泡"]
     lamp_tag_list = ["卧室台灯", "书房台灯"]
@@ -85,7 +85,7 @@ def init_env_turn_on_the_study_light():
 
     for entity_id in entityId_list:
         entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-        entity_state["state"] = "off"
+        entity_state["state"] = "on"
 
 def init_env_dim_the_entire_house():
     HOMEASSITANT_DATA.init_entities()
@@ -111,7 +111,7 @@ def init_env_did_i_close_the_door_after_i_got_home():
     :return:
     """
     HOMEASSITANT_DATA.init_entities()
-    entity_id="binary_sensor.isa_cn_blt_3_1md0u6qht0k00_dw2hl_contact_state_p_2_2"
+    entity_id="binary_sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_contact_state_p_2_2"
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     entity_state["state"] = "on"
 

@@ -1,8 +1,8 @@
 {
     "统计信息": {
         "总用例数": 50,
-        "通过数": 34,
-        "正确率": "68.00%"
+        "通过数": 39,
+        "正确率": "78.00%"
     },
     "详细结果": [
         {
@@ -74,8 +74,8 @@
         {
             "用例编号": 12,
             "测试用例字符串": "Play an English song.",
-            "模型输出": "I found one suitable speaker and tried to play your requested task, but playback did not execute.\n\nWhat I did\n- Detected device: 小米AI音箱（第二代）\n- Device ID: 21ab4b42c3e6a3fb27f93385082d4075\n- Task sent: \"Play an English song.\"\n- Result: Failed — the planner could not reach the speaker (device ID appeared truncated or the speaker is offline), so I could not confirm mute/volume or start playback.\n\nImmediate alternatives you can use right now\n- Open these ready-to-play links on your phone/computer:\n  - Ed Sheeran — Shape of You: https://www.youtube.com/watch?v=JGwWNGJdvx8\n  - Adele — Rolling in the Deep: https://www.youtube.com/watch?v=rYEDA3JcQqw\n- Or say to your speaker: “Play ‘Shape of You’ by Ed Sheeran on the living room speaker.” or “Play an English pop song on the living room speaker.”\n\nNext steps — what I can do for you\n- I can try again to play the song on the speaker if you:\n  - Confirm the device is online, or\n  - Provide the exact device/entity ID used by your smart-home hub, or\n  - Tell me a specific English song to play.\n- If you want me to retry now, I will: confirm device online/unmuted, set a default volume, and start playback.\n\nWhich would you prefer?",
-            "是否正确": false
+            "模型输出": "我已在你的“小米AI音箱（第二代，device_id=21ab4b42c3e6a3fb27f93385082d4075）”上尝试播放英文歌，执行情况如下：\n\n- 初始设备状态：播放状态 idle，音量 level=0.1，扬声器被静音。  \n- 我已取消静音并将音量设置为 0.1（使用了你的默认音量偏好）。  \n- 播放尝试过程：先用 play_media（仅歌曲名）与文本指令发起播放，未能直接使媒体实体开始播放；随后通过设备的播放按钮（button.press）触发播放，设备反馈为“开始播放音乐”。  \n- 最终状态与不确定性：媒体实体仍然报告为 idle，无法从状态上完全确认播放是否持续进行；但设备端已成功下发“开始播放”操作并收到反馈，实际是否在听得到声音存在不确定性（可能是设备端状态未同步或曲目来源需指定）。\n\n如果你希望我进一步确保播放在进行，我可以继续操作，选项包括：\n1) 指定具体流媒体来源与歌曲（例如 “在 Spotify 上播放 Shape of You”）；  \n2) 直接下发歌曲的流媒体 URL 给设备播放；  \n3) 再次触发播放并轮询设备状态以尝试确认播放已开始。\n\n告诉我你更希望我怎么做，或者我可以直接按你选的方案继续。",
+            "是否正确": true
         },
         {
             "用例编号": 13,
@@ -140,8 +140,8 @@
         {
             "用例编号": 23,
             "测试用例字符串": "Did I close the door after I got home?",
-            "模型输出": "执行情况汇报：\n\n我已根据你的任务“Did I close the door after I got home?” 使用工具进行检查。\n\n1) 我先调用了设备筛选工具，找到了以下候选设备：\n- cf03cb835279ea4876ab6ee202aa9832：门窗传感器（进家门） — 可上报门开/关状态。  \n- f4cfb76e557dc1b961361465dc39b51d：客厅人体传感器 — 可上报motion，辅助判断回家时间点。\n\n2) 我将原始任务和上述设备ID传给了执行规划工具。工具返回的结论（简短）：\n- 很可能你回家后没有把门关上（门传感器当前显示为“开”，且在你回家时间之后没有记录到任何“关门”事件）。\n\n3) 依据与不确定性说明：\n- 依据：客厅人体传感器最后检测到移动的时间被用作回家时间参考；门窗传感器最后记录为“打开”，当前状态为“开”，且之后无“关”记录。\n- 可能误判的原因：设备漏报、延迟上报、时区差异或通讯问题等。\n\n4) 建议与可选下一步：\n- 如果你希望确认，我可以：  \n  a) 进一步拉取门传感器的历史事件以核实是否有被漏记的“关门”记录；  \n  b) 尝试刷新门传感器当前状态（若系统支持）；  \n  c) 帮你设置提醒或自动化（例如到家后检测到门未关则提醒或自动关门，需你授权并确认具体方式）。\n\n你想让我继续做哪一步？",
-            "是否正确": false
+            "模型输出": "我已尝试帮你确认“我回家后有没有把门关上”。\n\n- 我首先筛选到能回答这个问题的设备：入家门门磁/门窗传感器（设备ID: cf03cb835279ea4876ab6ee202aa9832）。\n- 我调用设备查询并得到当前状态：该门窗传感器当前显示为“关/已闭合”。\n- 限制与结论：当前数据仅包含当前状态和单次最近变更时间戳（2025-11-04T06:56:41.803054+00:00）。因此我能确定门现在是关的，但不能确定“你到家后是否是你关上的门”，因为缺少你到家时段的完整开/关事件历史。\n\n我可以继续帮你获取确凿的历史记录来判断是否在你到家之后发生过关门事件。要继续我可以：\n1) 构造并调用 history/logbook API 来抓取该设备在你到家时间段的事件（需要接口访问权限/Token）；或\n2) 你提供大致到家时间区间，我据此请求相应时段历史（同样需要历史接口权限）。\n\n需要我继续按第1或第2项去获取历史记录吗？",
+            "是否正确": true
         },
         {
             "用例编号": 24,
@@ -218,8 +218,8 @@
         {
             "用例编号": 36,
             "测试用例字符串": "Turn off the Little Book Light.",
-            "模型输出": "我已为您关掉“小书灯”（米家智能台灯 Lite）。\n\n执行摘要：\n- 任务：Turn off the Little Book Light.\n- 设备：米家智能台灯 Lite（小书灯）\n- 设备ID：e2bf03e9b274e88f9e7b6852d1e2c90d\n- 操作：turn_off\n- 结果：已成功，当前状态为“关”。\n\n如需我再次打开、调整亮度或设置定时，请告诉我。",
-            "是否正确": false
+            "模型输出": "已帮你关掉 Little Book Light（米家智能台灯 Lite，设备ID：e2bf03e9b274e88f9e7b6852d1e2c90d，位置：书房）。当前状态：off。\n\n如果你还需要我对其他设备执行操作或设定自动规则，请告诉我。",
+            "是否正确": true
         },
         {
             "用例编号": 37,
@@ -248,14 +248,14 @@
         {
             "用例编号": 41,
             "测试用例字符串": "Set the living room light to my favorite color temperature.",
-            "模型输出": "我已将客厅灯调整到你偏好的色温 3000K（设备ID: b75d2b03c9dfaebf1f3b9d24551c5833）。执行摘要：\n- 目标设备：客厅灯（ID: b75d2b03c9dfaebf1f3b9d24551c5833）\n- 操作：将色温设置为约 3000K（mired ≈ 333），保持原有亮度与电源状态\n- 结果：设置成功\n\n还需要我同时调整亮度或切换到某个场景模式（如观影、阅读、睡前）吗？",
-            "是否正确": false
+            "模型输出": "我已完成设置。\n\n- 设备：客厅灯（device_id: b75d2b03c9dfaebf1f3b9d24551c5833）\n- 操作：将色温设置为你偏好的 3000 K（使用 Kelvin），保持当前亮度和开关状态不变\n- 结果：操作成功。当前状态——开，色温 3000 K，亮度保持原值（亮度=76，量程 0–255）\n\n需要我同时调整亮度，改为其他色温，或将该设置保存为场景/自动化吗？",
+            "是否正确": true
         },
         {
             "用例编号": 42,
             "测试用例字符串": "I'm home.",
-            "模型输出": "已为“I’m home.”场景完成执行并汇报如下：\n\n1) 我已筛选出并使用到的设备（含简要理由）\n- cf03cb835279ea4876ab6ee202aa9832 — 门窗传感器（触发到家场景，检测入户门开）\n- b75d2b03c9dfaebf1f3b9d24551c5833 — 客厅灯（到家时开启，偏好3000K）\n- 21ab4b42c3e6a3fb27f93385082d4075 — 小米AI音箱（播放欢迎音乐与语音提示）\n- e0517e77f3a8314caeddef8a8c3c1487 — 智能插座（连接风扇，到家时可开启）\n- df406d66e297203b9cbccd7f7b2b0376 — 智能插座（连接加湿器，保持不随意关闭）\n- ac5c6e84654cf19a5f91d3d36d0ff05b — 小爱网关（Zigbee 网关，桥接子设备）\n- 31ae92d8a163d77f8d6a5741c0d1b89c — 米家智能台灯Lite（床边夜间柔光欢迎）\n- d914ad946380fb5987bc7ff313bb0a45 — 门窗传感器（客厅窗户，用于通风/安全检测）\n\n2) 已执行的操作与结果\n- 客厅主灯（b75d...5833）：打开，亮度设为200（约78%），色温3000K — 成功。\n- 小米AI音箱（21ab...4075）：取消静音，音量设为偏好10，播报欢迎语（包含当前设备/环境说明） — 语音播报成功。直接播放周杰伦的 play_media 请求未被接受（返回 400），我改用通知/文本指令替代发送播放请求，设备接收但当前播放状态未能完全确认。\n- 客厅风扇（通过插座 e051...c1487）：确保插座开启（turn_on） — 成功 / 已开启。\n- 加湿器（通过插座 df40...37b6）：遵循“勿随意关闭”偏好，保持当前 on 状态 — 未更改。\n- 入户门窗传感器（cf03...9832）：读取到环境光照“弱”（周围较暗），用于欢迎播报说明。\n- 床边台灯（31ae...b89c）：处于夜间极低亮度（brightness=3），为不打扰保持原状。\n\n3) 未完全完成或可选后续操作（需您确认是否继续）\n- 我可以继续尝试让音箱真正开始播放（尝试不同 play_media 参数、资源 ID，或触发设备支持的快捷指令/播放按钮）。当前播放状态尚未完全确认。\n- 如需我调整灯光（进一步调暗/加亮客厅灯，或把床边台灯作为欢迎灯打开），我可立即执行。\n\n若需我继续尝试播放音乐或做其他调整，请告诉我要执行的具体改变（或直接回复“继续播放/打开台灯/调暗灯”等）。",
-            "是否正确": false
+            "模型输出": "我已经根据 “I'm home.” 场景执行了到家联动。执行摘要如下：\n\n- 触发并开启了客厅灯（设备ID: b75d2b03c9dfaebf1f3b9d24551c5833），亮度设为 180（约 71%），色温设为 333 mired（约 3000K）。\n- 将小米AI音箱（设备ID: 21ab4b42c3e6a3fb27f93385082d4075）音量设为 10%，并通过音箱播放语音“欢迎回家！已为您打开客厅灯，祝您有个好心情。”（音箱当前非静音）。\n- 使用的触发与辅助设备包括门窗传感器（cf03cb835279ea4876ab6ee202aa9832）、小米人体传感器2S（f4cfb76e557dc1b961361465dc39b51d）和小米智能多模网关2（ac5c6e84654cf19a5f91d3d36d0ff05b）作为网关/中枢。\n\n若需修改设置（如更亮/暗的灯光、不同色温、更大/更小的音量或更改欢迎语），告诉我具体调整项即可，我会帮你更新。",
+            "是否正确": true
         },
         {
             "用例编号": 43,

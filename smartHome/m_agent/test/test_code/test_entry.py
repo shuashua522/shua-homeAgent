@@ -12,7 +12,7 @@ from smartHome.m_agent.test.test_code.test_devices_env import \
     init_env_preparing_to_go_out_turn_off_all_unnecessary_devices, init_env, \
     init_env_playing_the_playback, init_env_the_air_is_too_dry, init_env_its_a_bit_hot, \
     init_env_is_the_living_room_very_dark, init_env_judge_its_too_quiet_play_some_music, \
-    init_env_turn_on_the_study_light, init_env_dim_the_entire_house, \
+    init_env_turn_off_the_little_book_light, init_env_dim_the_entire_house, \
     init_env_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, \
     init_env_did_i_close_the_door_after_i_got_home, init_env_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, \
     init_env_im_on_a_call_now_adjust_the_speaker_volume, init_env_turn_off_the_music, \
@@ -65,7 +65,7 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env, "Set up persistence: Dim and warm up the bedroom light if the bedside light brightness is below 10%.", judge_dim_and_warm_up_the_bedroom_light_if_the_bedside_light_brightness_is_below_10_percent, False),  # 33. 床边灯<10%调卧室灯
     (init_env, "Set up persistence: Turn off the fan when the speaker is muted.", judge_turn_off_the_fan_when_the_speaker_is_muted, False),  # 34. 音箱静音关风扇
     (init_env_judge_its_too_quiet_play_some_music, "It's too quiet; play some music.", judge_its_too_quiet_play_some_music, False),  # 35. 太安静了，放点音乐。
-    (init_env_turn_on_the_study_light, "Turn off the Little Book Light.", judge_turn_off_the_little_book_light, False),  # 36. 关闭小书灯。
+    (init_env_turn_off_the_little_book_light, "Turn off the Little Book Light.", judge_turn_off_the_little_book_light, False),  # 36. 关闭小书灯。
     (init_env, "I'm going to sleep.", judge_im_going_to_sleep, False),  # 37. 我要睡觉了。
     (init_env_im_on_a_call_now_adjust_the_speaker_volume, "I'm on a call now; adjust the speaker volume.", judge_im_on_a_call_now_adjust_the_speaker_volume, False),  # 38. 我正在接电话，调一下音箱的音量。
     (init_env_preparing_to_go_out_turn_off_all_unnecessary_devices, "Preparing to go out; turn off all unnecessary devices.", judge_preparing_to_go_out_turn_off_all_unnecessary_devices, False),  # 39. 准备出门。关闭所有非必要的设备。

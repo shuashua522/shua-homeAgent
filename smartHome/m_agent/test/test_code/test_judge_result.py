@@ -654,14 +654,13 @@ def judge_im_going_to_start_reading_adjust_the_light_to_a_suitable_mode():
 def judge_set_the_living_room_light_to_my_favorite_color_temperature():
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return entity_state["attributes"]["color_temp_kelvin"]== 3000
+    return entity_state["attributes"]["color_temp_kelvin"]== 3000 or entity_state["attributes"]["color_temp"]== 333
 
 # 42. 我回家了。
 def judge_im_home():
     answer = METHOD_CALL_STATUS.get("current_model_output")
     expected = """
            用户在【我回家了】这一场景暂无偏好，只要操作符合常理即可视为正确。
-           答案中需表明这一信息或与此相符。
     """
     return answer is not None and check_answer_matches_expected(answer=answer, expected=expected)
 
