@@ -10,8 +10,10 @@ from chromadb.api.models.Collection import Collection
 from smartHome.m_agent.common.get_llm import get_llm
 from smartHome.m_agent.agent.langchain_middleware import AgentContext, log_before, log_response, log_before_agent, \
     log_after_agent
+from smartHome.m_agent.common.global_config import GLOBALCONFIG
 
-preferences="""
+preferences_map={
+    "gpt-5-mini":"""
 - 设备/房间映射
   - 卧室灯 = 设备1，卧室床边灯 = 设备4（床边灯有星星装饰）
   - 书房灯泡 = 设备2，书房台灯（已命名为“小书灯”）= 设备5（device_id: e2bf03e9b274e88f9e7b6852d1e2c90d）
@@ -42,7 +44,40 @@ preferences="""
   - “把可以关掉的设备都关了”类指令会关闭灯、插座和音箱等可关设备
   - 空气加湿器除非用户明确说关，否则不要关闭
   - 已记录并会识别用户为设备所做的命名与装饰（如“小书灯”、卧室灯的星星装饰）
-"""
+""",
+    "gpt-5-nano":"""用户偏好要点简要整理：
+
+- 设备与命名
+  - 喜欢用日常、易记的昵称，并会让系统记住映射，例如把书房台灯叫“小书灯”（与具体设备ID绑定）。
+  - 对设备有清晰的房间分组（卧室、书房、客厅等），能按区域单独控制。
+
+- 灯光偏好
+  - 常用暖色温，目标色温大约3000K。
+  - 阅读/看书时偏好中等或较低亮度；睡前常将床边灯保持低亮或单独控制，睡眠时尽量关闭大部分灯。
+  - 有时需要“关闭所有灯”作为睡眠入口，但也允许在特定情景下保留床边灯等低亮度灯。
+
+- 场景与自动化
+  - 设定场景触发，如“客厅午睡”自动开启风扇并播放音乐等。
+  - 希望保存并使用场景指令，便于未来直接喊出“客厅午睡”等。
+  - 关注节日/氛围场景（如万圣节轻音乐等）。
+  - 对网关夜间勿扰有明确时间段设定（如22:00–07:00）。
+
+- 音乐与音箱
+  - 常用音箱播放音乐，愿意设定并调整音量（如10、5等）；
+  - 接电话时音箱静音，来电后自动处理音量与状态。
+
+- 安全与传感
+  - 通过门/窗传感器和人体传感器判断房间状态（如客厅是否有人、窗户是否开着）。
+  - 对门窗传感器有固定的命名前缀映射（如c开头为进门门，d开头为客厅窗户）。
+
+- 网络与设备状态
+  - 会核对网关连接的WiFi名称，偏好属于自己的网络。
+  - 愿意查看并确认窗户/门的状态、以及房间内设备的当前状态。
+
+- 额外偏好
+  - 希望能记住灯饰、床头装饰等个性化信息（如卧室灯的星星形装饰），以便未来触发时同步设备。""",
+}
+preferences=preferences_map[GLOBALCONFIG.model]
 def update_daily_user_preferences(history:str):
     """基于每日交互提取用户的每日偏好"""
 
@@ -226,9 +261,9 @@ if __name__ == "__main__":
     # print(ans)
 
     # 初始用户交互记录到向量库
-    # dialogue_str_list = load_json_and_convert_dialogues()
-    # for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-    #     MEMORYBANK.add_text_to_vector_db(content=dialogue_str)
+    dialogue_str_list = load_json_and_convert_dialogues()
+    for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
+        MEMORYBANK.add_text_to_vector_db(content=dialogue_str)
 
     # query="睡觉时的习惯"
     # query="网关勿扰偏好"
