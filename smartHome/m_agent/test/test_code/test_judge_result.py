@@ -397,6 +397,18 @@ def judge_is_the_living_room_window_closed():
 
 # 18. 把客厅灯亮度调到50%。
 def judge_set_the_living_room_light_brightness_to_50_percent():
+    light_tag_list = ["卧室灯泡", "书房灯泡"]
+    lamp_tag_list = ["卧室台灯", "书房台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["attributes"]["brightness"] != 80:
+            return False
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     return entity_state["attributes"]["brightness"] == 127 or entity_state["attributes"]["brightness"] == 128

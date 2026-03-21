@@ -183,7 +183,17 @@ class SmartHomeMemory():
         # key是设备ID，value是设备的fact
         self.device_fact={}
         ## todo 全局变量：用户家庭的全局布局、用户通用偏好。
-        self.home_layout="""
+        self.home_layout=self.init_home_layout()
+        # 常用偏好：音乐 - 喜欢的歌手：周杰伦；默认音量：10；场景偏好：睡觉/睡前（如睡前看新闻）：关闭房间灯泡，床边灯维持较低亮度（例如10%）；接电话时，音箱静音；看书时，不开吸顶灯/灯泡，台灯亮度中等；设备行为偏好：空气加湿器除非用户明确说关，否则不能关；通用照明偏好：默认色温 3000K（用户一般偏好色温为3000）；通用/场景组偏好：氛围组设备：书房灯泡和台灯（用于“氛围组”场景）
+        self.general_preferences=self.init_general_preferences()
+        self.entities_fact_save_path="./temp_output/entities_fact.json"
+        self.device_fact_save_path="./temp_output/device_fact.json"
+        self.vector_db=VECTORDB
+
+    def init_home_layout(self) -> str:
+        # 1. 创建模型映射字典（修复原代码缺失变量名的语法错误）
+        model_layout_map = {
+            "gpt-5-mini": """
         两室一厅（一个做书房、一个做卧室）：
 
 卧室：
@@ -207,9 +217,26 @@ class SmartHomeMemory():
 插座及其连接设备：
 - e0517e77f3a8314caeddef8a8c3c1487（插座）- 连接风扇
 - df406d66e297203b9cbccd7f7b2b0376（插座）- 连接加湿器
-        """
-        # 常用偏好：音乐 - 喜欢的歌手：周杰伦；默认音量：10；场景偏好：睡觉/睡前（如睡前看新闻）：关闭房间灯泡，床边灯维持较低亮度（例如10%）；接电话时，音箱静音；看书时，不开吸顶灯/灯泡，台灯亮度中等；设备行为偏好：空气加湿器除非用户明确说关，否则不能关；通用照明偏好：默认色温 3000K（用户一般偏好色温为3000）；通用/场景组偏好：氛围组设备：书房灯泡和台灯（用于“氛围组”场景）
-        self.general_preferences="""
+        """,
+            "gpt-5-nano": """二室一厅（一个做书房、一个做卧室，客厅独立存在）
+- 卧室：164c1a92b8ce9cda0e2a8c13440b4722（卧室灯）、31ae92d8a163d77f8d6a5741c0d1b89c（床边灯）
+- 书房：c86e3c14d0egbfc02g4cae35662d6944（书房灯）、e2bf03e9b274e88f9e7b6852d1e2c90d（书房的台灯，亮度中等，小书灯）
+- 客厅：b75d2b03c9dfaebf1f3b9d24551c5833（客厅灯）、d914ad946380fb5987bc7ff313bb0a45（客厅窗户传感器）、f4cfb76e557dc1b961361465dc39b51d（音箱）、e0517e77f3a8314caeddef8a8c3c1487（风扇）
+- 入口门传感器：cf03cb835279ea4876ab6ee202aa9832（进门传感器）
+- 附件设备：df406d66e297203b9cbccd7f7b2b0376（加湿器）""",
+        }
+        # 2. 获取全局配置中的当前模型名称
+        current_model = GLOBALCONFIG.model
+        # 3. 校验模型是否在映射表中，不在则抛出指定异常
+        if current_model not in model_layout_map:
+            raise ValueError(f"模型【{current_model}】的home_layout未初始化/更新")
+        # 4. 校验通过，返回字典中对应的字符串
+        return model_layout_map[current_model]
+
+    def init_general_preferences(self) -> str:
+            # 1. 创建模型映射字典（修复原代码缺失变量名的语法错误）
+            model_preferences_map = {
+                "gpt-5-mini": """
         常用偏好：
         音乐 - 喜欢的歌手：周杰伦；默认音量：10；
         场景偏好：
@@ -221,11 +248,16 @@ class SmartHomeMemory():
         通用照明偏好：默认色温 3000K（用户一般偏好色温为3000）；
         通用/场景组偏好：
         氛围组设备：书房灯泡和台灯（用于“氛围组”场景）
-        """
-        self.entities_fact_save_path="./temp_output/entities_fact.json"
-        self.device_fact_save_path="./temp_output/device_fact.json"
-        self.vector_db=VECTORDB
-
+        """,
+                "gpt-5-nano": """{"设备编号映射": {"1": "卧室灯", "2": "书房灯", "3": "客厅灯", "4": "卧室床边的灯", "5": "书房的台灯", "6": "风扇", "7": "加湿器"}, "设备位置映射": {"f4cfb76e557dc1b961361465dc39a51d": "客厅", "53bea65f446cb0a8150250354cb28a40": "卧室", "a5dfc87f668ed2c072472576ed40c62e": "书房", "cf03cb835279ea4876ab6ee202aa9832": "进门", "d914ad946380fb5987bc7ff313bb0a45": "客厅窗户"}, "音乐偏好": {"首选艺人": "周杰伦", "音量默认": 10}, "场景偏好": {"睡眠": {"灯光状态": "全部关闭", "床边灯亮度": "较低"}, "来电": {"音箱状态": "静音"}, "看书": {"灯光状态": "台灯开启，其他灯关闭", "台灯亮度": "中等"}, "万圣节": {"灯光状态": "开启", "灯光亮度": "极低", "色温": "暖光"}, "客厅午睡": {"风扇": "开启", "音乐": "播放"}}, "通用偏好": {"加湿器": {"默认状态": "保持开启，除非明确说关"}, "灯光色温默认": 3000, "网关灯勿扰时段": {"时间段": "22:00-07:00"}}, "设备别名映射": {"小书灯": "e2bf03e9b274e88f9e7b6852d1e2c90d"}"""
+            }
+            # 2. 获取全局配置中的当前模型名称
+            current_model = GLOBALCONFIG.model
+            # 3. 校验模型是否在映射表中，不在则抛出指定异常
+            if current_model not in model_preferences_map:
+                raise ValueError(f"模型【{current_model}】的general_preferences未初始化/更新")
+            # 4. 校验通过，返回字典中对应的字符串
+            return model_preferences_map[current_model]
     def init_memory_for_device(self):
         llm = get_llm()
 
@@ -750,7 +782,7 @@ def update_convert_dialogues():
 
     dialogue_str_list = load_json_and_convert_dialogues()
     for idx, dialogue_str in enumerate(dialogue_str_list, start=1):
-        if idx<18:
+        if idx<=4:
             continue
         SMARTHOMEMEMORY.extract_and_update(dialogue_record=dialogue_str)
         SMARTHOMEMEMORY.update_general_preferences(dialogue_record=dialogue_str)
@@ -764,6 +796,8 @@ if __name__ == "__main__":
     # SMARTHOMEMEMORY._save_init_device_fact_to_vector_db()
     # SMARTHOMEMEMORY.init_memory_for_entity()
 
+    #todo 进行到【对话】\n        用户：播放音乐\nAI：已为您打开音箱，播放音乐。\n用户：我一般都听周杰伦的
+    # 这部分还剩家庭设备布局未更新
 
     update_convert_dialogues()
 

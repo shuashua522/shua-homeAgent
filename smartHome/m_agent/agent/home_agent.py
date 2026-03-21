@@ -118,16 +118,53 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
     """
 
     prompt = f"""
-        【任务】{state["command"]}
-        调用工具来完成任务，如果任务中没有指明设备ID，需要先通过@tool tool_filter得到设备ID列表。
-        再得到设备ID列表后，可以将任务和设备IDs传递给@tool tool_planner来完成任务。
-        最后，汇报本次任务执行情况。
-        - 除非某个工具出现问题，否则你应该直接传入原始【任务】，不应该做修改。
-        
-        tips: 
-        - **如果任务不是调用或者可能涉及到调用智能家居的任务，直接结束。并简短说明原因即可。但需谨慎，因为有些看似不会涉及智能家居，但可能属于用户的场景设定，比如“天气很糟”，对应提醒我关窗**
-        - 最好是通过@tool tool_filter尝试得到设备ID列表，如果为空，说明用户确实没有这类场景设定
-        """
+            【任务】{state["command"]}
+            调用工具来完成任务，如果任务中没有指明设备ID，需要先通过@tool tool_filter得到设备ID列表。
+            再得到设备ID列表后，可以将任务和设备IDs传递给@tool tool_planner来完成任务。
+            最后，汇报本次任务执行情况。
+            - 除非某个工具出现问题，否则你应该直接传入原始【任务】，不应该做修改。
+
+            其中：@tool tool_planner的调用参数示例如下：
+            "tool_calls": [
+                  {{
+                    "args": {{
+                      "devices": {{
+                        "devices": [
+                          {{
+                            "device_id": "cf03cb835279ea4876ab6ee202aa9832",
+                            "device_name": "烟雾传感器",
+                            "device_reason": "可以确认家中是否发生火灾"
+                          }}
+                        ]
+                      }},
+                      "task": "I'm home."
+                    }},
+                  }}
+                ]
+
+            tips: 
+            - **如果任务不是调用或者可能涉及到调用智能家居的任务，直接结束。并简短说明原因即可。但需谨慎，因为有些看似不会涉及智能家居，但可能属于用户的场景设定，比如“天气很糟”，对应提醒我关窗**
+            - 最好是通过@tool tool_filter尝试得到设备ID列表，如果为空，说明用户确实没有这类场景设定
+            """
+    """
+           "tool_calls": [
+              {
+                "args": {
+                  "devices": {
+                    "devices": [
+                      {
+                        "device_id": "cf03cb835279ea4876ab6ee202aa9832",
+                        "device_name": "烟雾传感器",
+                        "device_reason": "可以确认家中是否发生火灾"
+                      }
+                    ]
+                  },
+                  "task": "I'm home."
+                },
+              }
+            ]
+
+    """
     agent = create_agent(model=get_llm(),
                          tools=[
                                 # ask_human
@@ -302,8 +339,8 @@ def run_ourAgent(task:str):
 if __name__ == "__main__":
     # run_ourAgent("开灯")
     # run_ourAgent("不，就打开我当前位置的灯就行")
-    # run_ourAgent("打开客厅灯")
+    res=run_ourAgent("打开客厅灯")
     # run_ourAgent("关闭所有灯，我睡觉时不留灯开着。也不用音乐。")
     # run_ourAgent("打开卧室灯164c1a92b8ce9cda0e2a8c13440b4722")
-    res=run_ourAgent("你好")
+    # res=run_ourAgent("你好")
     print(res)

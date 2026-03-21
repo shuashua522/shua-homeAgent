@@ -86,7 +86,19 @@ def init_env_turn_off_the_little_book_light():
     for entity_id in entityId_list:
         entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
         entity_state["state"] = "on"
+def init_env_set_the_living_room_light_brightness_to_50_percent():
+    HOMEASSITANT_DATA.init_entities()
+    light_tag_list = ["卧室灯泡", "客厅灯泡", "书房灯泡"]
+    lamp_tag_list = ["卧室台灯", "书房台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
 
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        entity_state["attributes"]["brightness"] = 80
 def init_env_dim_the_entire_house():
     HOMEASSITANT_DATA.init_entities()
     light_tag_list = ["卧室灯泡", "客厅灯泡", "书房灯泡"]

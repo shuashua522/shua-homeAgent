@@ -131,6 +131,7 @@ def execute_device_action(device_id: str, action: str):
                 一个设备有多个实体，你可以首先调用工具查看设备下所有实体各自能进行什么操作
                 选择实体后再调用工具对设备执行动作
                 - 注意有些实体的状态可以采用不同的单位，比如百分比、具体数值等等。应该严格遵循任务中提出的单位来调度实体。
+                - 不要向用户提问，只需依照任务执行动作即可，任务中未提及的操作参数不应设置（比如任务只说开灯，那么亮度值和色温值就不必设置，采用原来的默认值）
                 """
     agent = create_agent(model=get_llm(),
                          tools=[get_device_all_entities_capabilities,tool_get_states_by_entity_id,tool_get_services_by_domain,tool_execute_action_by_entity_id,

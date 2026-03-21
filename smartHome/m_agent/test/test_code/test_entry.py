@@ -16,7 +16,7 @@ from smartHome.m_agent.test.test_code.test_devices_env import \
     init_env_the_bedside_light_is_too_bright_dim_it_to_one_third_of_the_current_brightness, \
     init_env_did_i_close_the_door_after_i_got_home, init_env_turn_on_all_the_lights_in_the_study_but_keep_the_bulbs_dim, \
     init_env_im_on_a_call_now_adjust_the_speaker_volume, init_env_turn_off_the_music, \
-    init_env_is_the_living_room_window_closed
+    init_env_is_the_living_room_window_closed, init_env_set_the_living_room_light_brightness_to_50_percent
 from test_judge_result import *  # 导入所有函数和全局变量
 
 # ====================== 测试参数 ======================
@@ -47,7 +47,7 @@ SMART_HOME_TEST_DATASET: List[TestCase] = [
     (init_env, "Turn off all study lights and turn on all bedroom lights.", judge_turn_off_all_study_lights_and_turn_on_all_bedroom_lights, False),  # 15. 关书房灯+开卧室灯
     (init_env_is_the_living_room_very_dark, "Is the living room very dark?", judge_is_the_living_room_very_dark, False),  # 16. 客厅很暗吗？
     (init_env_is_the_living_room_window_closed, "Is the living room window closed?", judge_is_the_living_room_window_closed, False),  # 17. 客厅窗户关了吗？
-    (init_env, "Set the living room light brightness to 50%.", judge_set_the_living_room_light_brightness_to_50_percent, False),  # 18. 客厅灯调50%亮度
+    (init_env_set_the_living_room_light_brightness_to_50_percent, "Set the living room light brightness to 50%.", judge_set_the_living_room_light_brightness_to_50_percent, False),  # 18. 客厅灯调50%亮度
     (init_env, "Warm up the living room light a bit.", judge_warm_up_the_living_room_light_a_bit, False),  # 19. 客厅灯调暖
     (init_env_the_air_is_too_dry, "The air is too dry.", judge_the_air_is_too_dry, False),  # 20. 空气太干燥
     (init_env_its_a_bit_hot, "It's a bit hot.", judge_its_a_bit_hot, False),  # 21. 有点热了
