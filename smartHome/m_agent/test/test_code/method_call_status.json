@@ -1,0 +1,7 @@
+{
+    "media_next_track": false,
+    "media_previous_track": false,
+    "notify_message": null,
+    "persistent_code": null,
+    "current_model_output": "网关当前网络状态：\n- 接入方式：2.4G 无线（sensor.lumi_cn_551385025_mcn001_access_mode_p_2_1 的状态）\n- IP 地址：192.168.43.141（sensor.lumi_cn_551385025_mcn001_ip_address_p_2_2）\n- Wi‑Fi 名称（SSID）：shuashua（sensor.lumi_cn_551385025_mcn001_wifi_ssid_p_2_3）\n- 网络变更事件：有监控事件实体（event.lumi_cn_551385025_mcn001_network_changed_e_2_1），最近上报时间显示有变更记录，但当前事件状态为 unknown。\n\n备注：另一个“access_mode_p_2_5”实体内容为空（用于记录网络变更的历史/比较信息），目前不含可读的变更详情。如需我继续检查历史变更记录或切换网络（有线/5G），请告诉我你想执行的操作。"
+}

@@ -1,0 +1,114 @@
+{
+  "cf03cb835279ea4876ab6ee202aa9832": {
+    "device_id": "cf03cb835279ea4876ab6ee202aa9832",
+    "device_name": "门窗传感器",
+    "states": "光照度（枚举：弱、强）；电池电量（%）；门窗接触状态（二值：开/关，表示门窗接触/开闭状态）",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": "包含实体及ID：sensor.isa_cn_blt_3_1md0u6qht0k00_dw2hl_illumination_p_2_1（门窗传感器 光照度），sensor.isa_cn_blt_3_1md0u6qht0k00_dw2hl_battery_level_p_3_1（门窗传感器 电量/电池电量%），binary_sensor.isa_cn_blt_3_1md0u6qht0k00_dw2hl_contact_state_p_2_2（门窗传感器 接触状态，开/关）"
+  },
+  "d914ad946380fb5987bc7ff313bb0a45": {
+    "device_id": "d914ad946380fb5987bc7ff313bb0a45",
+    "device_name": "门窗传感器",
+    "states": "光照度（枚举：弱、强）；电池电量；接触状态（门窗开/关，二进制 on/off）",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": "包含实体：sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_illumination_p_2_1 - 门窗传感器 光照度（枚举：弱、强）；sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_battery_level_p_3_1 - 电池电量；binary_sensor.isa_cn_blt_3_2ne1v7riu1l11_dw2hl_contact_state_p_2_2 - 门窗传感器 接触状态（门窗开/关，on/off）"
+  },
+  "31ae92d8a163d77f8d6a5741c0d1b89c": {
+    "device_id": "31ae92d8a163d77f8d6a5741c0d1b89c",
+    "device_name": "米家智能台灯Lite",
+    "states": "开关状态；亮度；光效；色彩模式；按键按下事件（按键触发时间以时间戳/ISO8601 表示）；推送休息事件；延时关灯时间（数值，单位：秒）；视疲劳提醒时间间隔（数值，单位：分钟）；视疲劳提醒开关状态；夜间模式开关状态",
+    "capabilities": "开/关；调节亮度；切换光效；支持按键触发/模拟按下（button.press 服务）；记录按键事件时间戳；支持设置数值实体（number.set_value），包括延时关灯时间（范围0–21600秒，步进1）和视疲劳提醒时间间隔（范围1–120分钟，步进1）；开/关/切换 switch（turn_on / turn_off / toggle）；存在事件推送实体用于推送休息事件",
+    "usage_habits": null,
+    "supplementary_info": "包含的实体及其事实信息（部分示例）：button.philips_cn_1061200910_lite_toggle_a_2_1 表示灯开关状态切换的按键事件，记录最后按下时间；button.philips_cn_1061200910_lite_brightness_down_a_3_1 和 ..._brightness_up_a_3_2 表示亮度- / 亮度+ 按键事件，实体 state 使用时间戳表示最近一次触发；event.philips_cn_1061200910_lite_notify_you_e_3_1 为推送休息事件的 event 实体；light.philips_cn_1061200910_lite_s_2 为灯实体，报告开关、亮度、光效、色彩模式并支持开/关、调节亮度、切换光效；number.philips_cn_1061200910_lite_dvalue_p_3_1 表示延时关灯时间（秒），可设值范围0-21600；number.philips_cn_1061200910_lite_notify_time_p_3_3 表示视疲劳提醒时间间隔（分钟），可设范围1-120；switch.philips_cn_1061200910_lite_notify_switch_p_3_2 用于开启/关闭视疲劳提醒功能；switch.philips_cn_1061200910_lite_night_light_en_p_3_4 用于开启/关闭夜间模式。"
+  },
+  "e2bf03e9b274e88f9e7b6852d1e2c90d": {
+    "device_id": "e2bf03e9b274e88f9e7b6852d1e2c90d",
+    "device_name": "米家智能台灯Lite",
+    "states": "灯：开/关状态 (on/off); 亮度 (brightness, 属性名 brightness, 范围 0-255); 灯光效果 (effect, 可选项: mode 0, mode 1, mode 2); color_mode: brightness; 按键实体状态：按键事件时间戳/最后触发时间（记录按键触发）; 事件实体状态：推送休息事件（event_types）；延时关灯时间（数值，单位：秒，范围 0-21600）；视疲劳提醒时间间隔（数值，单位：分钟，范围 1-120）；视疲劳提醒开关（on/off）；夜间模式开关（on/off，device_class='switch'，示例当前状态为 on）",
+    "capabilities": "灯的开/关/切换（light.turn_on / light.turn_off / light.toggle）；亮度调节（通过 brightness 属性，值域 0-255）；灯光效果选择/切换（effect，可选 mode 0/1/2）；物理/虚拟按键触发（button.press 服务，可触发：开关切换、亮度+、亮度- 等按键事件）；事件上报（推送休息事件的 event 实体）；设置数值类能力：延时关灯（number.set_value，单位 s，范围 0-21600）；设置视疲劳提醒间隔（number.set_value，单位 min，范围 1-120）；开启/关闭/切换视疲劳提醒（switch.turn_on / switch.turn_off / switch.toggle）；开启/关闭/切换夜间模式（switch.turn_on / switch.turn_off / switch.toggle）",
+    "usage_habits": null,
+    "supplementary_info": "包含的实体及事实：1) light.philips_cn_1061201010_lite_s_2：主体灯实体，支持属性 brightness (0-255), effect (effect_list 包含 mode 0, mode 1, mode 2), supported_color_modes: [\"brightness\"], color_mode 为 brightness。2) button.philips_cn_1061201010_lite_toggle_a_2_1：开关状态切换按键实体，state 为最近触发时间戳，支持 press 服务。3) button.philips_cn_1061201010_lite_brightness_down_a_3_1：亮度- 按键实体，记录按键触发/最后触发时间，支持 button.press。4) button.philips_cn_1061201010_lite_brightness_up_a_3_2：亮度+ 按键实体，记录最后触发时间，支持 press。5) event.philips_cn_1061201010_lite_notify_you_e_3_1：推送休息事件的事件实体，事件类型为推送休息事件，state 字段存在，capabilities 无。6) number.philips_cn_1061201010_lite_dvalue_p_3_1：延时关灯时间数值实体，单位秒，可设置范围 0-21600，步进 1，需通过 value 字段调用 set_value。7) number.philips_cn_1061201010_lite_notify_time_p_3_3：视疲劳提醒时间间隔数值实体，单位分钟，可设置范围 1-120，步进 1。8) switch.philips_cn_1061201010_lite_notify_switch_p_3_2：视疲劳提醒开关实体，状态 on/off，支持 turn_on/turn_off/toggle。9) switch.philips_cn_1061201010_lite_night_light_en_p_3_4：夜间模式开关实体，状态 on/off，device_class='switch'，支持 turn_on/turn_off/toggle。"
+  },
+  "ac5c6e84654cf19a5f91d3d36d0ff05b": {
+    "device_id": "ac5c6e84654cf19a5f91d3d36d0ff05b",
+    "device_name": "小米智能多模网关2",
+    "states": "包含的可上报/采集状态：按键按压事件（按键实体上报 press 事件）；网关网络变化事件（包含属性 event_type、及 network-change 结构字段：access-mode/ip/wifi-ssid/time 的 last/now 子字段）；按键单击/双击/长按事件（event_type/event_types，device_class: button）；防误删事件（尝试长按10s重置键上报）；指示灯亮度（百分比，单位%，值域 1-100）；勿扰模式状态（离散：Close / Open）；网关防误删状态（枚举：Close / Open）；接入方式（枚举：有线、2.4G 无线、5G 无线）；IP 地址（字符串）；WiFi 网络名称 SSID（文本，写权限无效）；网络变化详情状态（包含 access-mode/ip/wifi-ssid 的 last/now 及时间戳 time）；指示灯生效时间段（文本，格式 HH:MM-HH:MM）",
+    "capabilities": "可执行/可设置的操作：调用 button.press（无参数）触发按键按压动作；设置指示灯亮度：number.set_value（取值 1-100，步长 1）；设置/切换离散选项（勿扰模式、网关防误删）：select.select_option、select.select_next、select.select_previous、select.select_first、select.select_last；写入生效时间段文本：text.set_value（字段 value，mode=text；实体属性 min=0 max=255）",
+    "usage_habits": null,
+    "supplementary_info": "实体层面备注与限制：指示灯亮度以百分比表示且取值范围为 1-100（步长 1）；生效时间段为文本字段，示例格式 21:00-09:00，实体属性标注 mode=text、min=0、max=255；WiFi SSID 为只读文本（写权限无效）；防误删功能在开启后，尝试长按10s重置键会上报防误删事件；按键/事件实体包含属性如 event_type 或 event_types，部分事件标注 device_class=button。"
+  },
+  "21ab4b42c3e6a3fb27f93385082d4075": {
+    "device_id": "21ab4b42c3e6a3fb27f93385082d4075",
+    "device_name": "小米AI音箱（第二代）",
+    "states": "播放状态（playing/paused/idle）；音量等级（0-1）；是否静音（boolean）；媒体内容类型（media_content_type）；设备类别（speaker）；多个按键实体的按钮状态（字符串，部分显示为 unknown）；notify 实体的 state（可能为 unknown）及其 attributes（action params、supported_features）；麦克风静音开关的开关状态（on/off）",
+    "capabilities": "播放、暂停、停止、上一曲、下一曲；精确设置音量、音量步进（增/减）；静音/取消静音；按键触发（button.press）用于：停止闹钟、唤醒、播放电台、播放音乐、打开电视；通知/播放文本（notify.send_message，必需字段 message，可选 title、data）；执行文本指令（通过 notify.send_message，支持 message、指令静默执行 bool、title、data）；notify 支持传入 action params（例如播放控制时间 int）和 supported_features；麦克风静音开关支持 turn_on、turn_off、toggle",
+    "usage_habits": null,
+    "supplementary_info": "包含的实体列表（来自设备）：media_player.xiaomi_cn_701074704_l15a（音箱）；button.xiaomi_cn_701074704_l15a_stop_alarm_a_6_1（停止闹钟）；button.xiaomi_cn_701074704_l15a_wake_up_a_7_1（唤醒）；button.xiaomi_cn_701074704_l15a_play_radio_a_7_2（播放电台）；button.xiaomi_cn_701074704_l15a_play_music_a_7_5（播放音乐）；button.xiaomi_cn_701074704_l15a_tv_switchon_a_8_1（打开电视）；notify.xiaomi_cn_701074704_l15a_seek_a_3_1（播放控制/通知端点）；notify.xiaomi_cn_701074704_l15a_play_text_a_7_3（播放文本通知端点）；notify.xiaomi_cn_701074704_l15a_execute_text_directive_a_7_4（执行文本指令端点）；switch.xiaomi_cn_701074704_l15a_mute_p_4_1（麦克风静音开关）"
+  },
+  "53bea65f446cb0a8150250354cb28a40": {
+    "device_id": "53bea65f446cb0a8150250354cb28a40",
+    "device_name": "小米人体传感器2S",
+    "states": "设备被重置（事件）；检测到移动（事件，device_class: motion）；无移动状态持续时间（时长，单位:s）；光照度（illuminance，单位:lx）；自定义无人移动超时时间（数值，单位:分钟）；电池电量（%）",
+    "capabilities": "",
+    "usage_habits": null,
+    "supplementary_info": "包含的实体及含义：event.xiaomi_cn_blt_3_1ftnm7360c800_pir1_device_be_reset_e_2_1028（设备被重置事件）；event.xiaomi_cn_blt_3_1ftnm7360c800_pir1_motion_detected_e_2_1008（检测到移动事件，包含光照度信息）；sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_no_motion_duration_p_2_1024（无移动状态持续时间，单位:s）；sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_illumination_p_2_1005（光照度，单位:lx）；sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_custom_no_motion_time_p_2_1053（自定义无人移动超时时间，单位:分钟）；sensor.xiaomi_cn_blt_3_1ftnm7360c800_pir1_battery_level_p_3_1003（电池电量，%）"
+  },
+  "f4cfb76e557dc1b961361465dc39b51d": {
+    "device_id": "f4cfb76e557dc1b961361465dc39b51d",
+    "device_name": "小米人体传感器2S",
+    "states": "设备被重置事件；检测到移动（移动检测事件）；无移动状态持续时间（持续时长，单位：秒）；光照度（illuminance，单位：lx，state_class: measurement）；自定义超时无人移动时间（分钟，数值）；电池电量",
+    "capabilities": "上报移动检测事件；上报无移动持续时长；测量并上报光照度；上报自定义超时无人移动时间的数值；上报电池电量；生成设备被重置的事件",
+    "usage_habits": null,
+    "supplementary_info": "包含实体及其含义：event.xiaomi_cn_blt_3_2gunh8471d911_pir1_device_be_reset_e_2_1028（设备被重置事件）、event.xiaomi_cn_blt_3_2gunh8471d911_pir1_motion_detected_e_2_1008（检测到移动，事件中包含光照度信息）、sensor.xiaomi_cn_blt_3_2gunh8471d911_pir1_no_motion_duration_p_2_1024（无移动状态持续时间，单位s）、sensor.xiaomi_cn_blt_3_2gunh8471d911_pir1_illumination_p_2_1005（光照度，单位lx）、sensor.xiaomi_cn_blt_3_2gunh8471d911_pir1_custom_no_motion_time_p_2_1053（自定义超时无人移动时间，单位分钟）、sensor.xiaomi_cn_blt_3_2gunh8471d911_pir1_battery_level_p_3_1003（电池电量）"
+  },
+  "a5dfc87f668ed2c072472576ed40c62e": {
+    "device_id": "a5dfc87f668ed2c072472576ed40c62e",
+    "device_name": "小米人体传感器2S",
+    "states": "移动检测（motion detected 事件）、设备被重置（reset 事件）、光照度（illuminance，单位: lx）、无移动状态持续时间（单位: s）、自定义超时无人移动时间（单位: 分钟）、电池电量",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": "设备类别: motion（移动检测传感器）；相关实体ID: event.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_device_be_reset_e_2_1028（设备被重置 事件）、event.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_motion_detected_e_2_1008（检测到移动 事件，包含光照度信息）、sensor.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_no_motion_duration_p_2_1024（无移动状态持续时间，单位 s）、sensor.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_illumination_p_2_1005（光照度，lx）、sensor.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_custom_no_motion_time_p_2_1053（自定义超时无人移动时间，分钟）、sensor.xiaomi_cn_blt_3_3hvoj9582ea22_pir1_battery_level_p_3_1003（电池电量）"
+  },
+  "164c1a92b8ce9cda0e2a8c13440b4722": {
+    "device_id": "164c1a92b8ce9cda0e2a8c13440b4722",
+    "device_name": "灯泡  灯",
+    "states": "开关状态、亮度、色温(开尔文/mired)、色相/饱和度(HS)、RGB颜色、XY颜色、颜色模式",
+    "capabilities": "开/关、切换、设置亮度(0-255或百分比)、设置色温(开尔文/mired)、支持色温模式",
+    "usage_habits": null,
+    "supplementary_info": "实体ID: light.yeelink_cn_1162511951_mbulb3_s_2；设备类型为灯泡/灯；支持多种颜色表示（HS、RGB、XY）及色温单位（开尔文/mired）。"
+  },
+  "b75d2b03c9dfaebf1f3b9d24551c5833": {
+    "device_id": "light.yeelink_cn_1162512052_mbulb3_s_2",
+    "device_name": "灯泡  灯",
+    "states": "开关状态; 亮度; 色温（开尔文 / mired）; 颜色（HS, RGB, XY）; 色彩模式",
+    "capabilities": "开/关（turn_on, turn_off, toggle）；调节亮度；调节色温（color_temp）",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "c86e3c14d0egbfc02g4cae35662d6944": {
+    "device_id": "c86e3c14d0egbfc02g4cae35662d6944",
+    "device_name": "灯泡  灯",
+    "states": "开关状态（on/off）、亮度、颜色模式、色温（mired 与 Kelvin，范围 153–370 mired / 2700–6500 K）、色相/饱和度 (HS)、RGB 颜色、XY 颜色",
+    "capabilities": "开/关、切换、调节亮度、设置色温",
+    "usage_habits": null,
+    "supplementary_info": "关联实体ID: light.yeelink_cn_1162512153_mbulb3_s_2；实体显示名称: 灯泡  灯；设备为可调光可调色温的灯泡"
+  },
+  "df406d66e297203b9cbccd7f7b2b0376": {
+    "device_id": "df406d66e297203b9cbccd7f7b2b0376",
+    "device_name": "插座  开关 开关",
+    "states": "开关状态",
+    "capabilities": "turn_on（打开）、turn_off（关闭）、toggle（切换）",
+    "usage_habits": null,
+    "supplementary_info": "entity_id: switch.cuco_cn_269067598_cp1_on_p_2_1；实体类型: switch；friendly_name: 插座  开关 开关"
+  },
+  "e0517e77f3a8314caeddef8a8c3c1487": {
+    "device_id": "e0517e77f3a8314caeddef8a8c3c1487",
+    "device_name": "插座",
+    "states": "开关状态（on/off）",
+    "capabilities": "支持操作：turn_on、turn_off、toggle（对应 开、关、切换）",
+    "usage_habits": null,
+    "supplementary_info": "包含实体：entity_id='switch.cuco_cn_269067699_cp1_on_p_2_1'，friendly_name='插座  开关 开关'"
+  }
+}
