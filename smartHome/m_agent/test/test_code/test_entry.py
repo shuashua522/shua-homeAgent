@@ -272,7 +272,7 @@ def smart_home_model(agent_name: str):
 if __name__ == "__main__":
     # 修改同步到langsmith上的project名，名字应为{baseline}_{model}
     # todo 测试前 修改参数 / ！！模型名也记得确定
-    AGENT_NAME: str = "sasha"  # "smart_home_test_results.json"
+    AGENT_NAME: str = "sage"  # "smart_home_test_results.json"
     TSET_NO_FOR_MODEL: int = 1  # 某个模型的测试次数序号，比如1,2,3
     RESULT_SAVE_PATH: str = f"results/{AGENT_NAME}/{GLOBALCONFIG.model}/{TSET_NO_FOR_MODEL}_smart_home_test_results.json"
 

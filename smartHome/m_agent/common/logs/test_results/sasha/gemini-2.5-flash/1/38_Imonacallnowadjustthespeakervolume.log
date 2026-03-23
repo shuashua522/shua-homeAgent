@@ -1,0 +1,3 @@
+2026-03-23 12:33:03 - INFO - 进入 clarification ======================================
+2026-03-23 12:33:03 - INFO - HumanMessage(content="\n            你是一款控制智能家居的人工智能。你可以通过调用给定的工具来获取设备信息。\n            请回答：当前设备是否能成功执行用户的指令。\n            【任务】I'm on a call now; adjust the speaker volume.\n            ", additional_kwargs={}, response_metadata={}, id='fc715a5b-e613-42cc-8029-a58a20dd57ff')
+2026-03-23 12:33:07 - INFO - ToolMessage(content="Returning structured response: response='NO' explanation='我无法调整扬声器音量，因为我没有找到可以执行此操作的工具。我只能获取设备信息。'", name='ClarificationResponse', id='736a868c-4f5f-4cb4-b12c-edba19b5b7b0', tool_call_id='call_Rur3uhYa6DfolKU3U89YQ4sp')

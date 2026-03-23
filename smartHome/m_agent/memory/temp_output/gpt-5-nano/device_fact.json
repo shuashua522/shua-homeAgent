@@ -1,0 +1,114 @@
+{
+  "cf03cb835279ea4876ab6ee202aa9832": {
+    "device_id": "cf03cb835279ea4876ab6ee202aa9832",
+    "device_name": "门窗传感器",
+    "states": "光照度（弱/强）；电量；接触状态",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "d914ad946380fb5987bc7ff313bb0a45": {
+    "device_id": "d914ad946380fb5987bc7ff313bb0a45",
+    "device_name": "门窗传感器",
+    "states": "光照度、 电池电量、 接触状态（开/关）",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "31ae92d8a163d77f8d6a5741c0d1b89c": {
+    "device_id": null,
+    "device_name": null,
+    "states": [],
+    "capabilities": [],
+    "usage_habits": [],
+    "supplementary_info": []
+  },
+  "e2bf03e9b274e88f9e7b6852d1e2c90d": {
+    "device_id": "e2bf03e9b274e88f9e7b6852d1e2c90d",
+    "device_name": "米家智能台灯Lite",
+    "states": "设备当前可观测的状态包括：灯具开关状态、亮度、灯光效果、休息推送状态、视疲劳提醒开关及其参数、夜间模式开关、延时关灯时间、视疲劳提醒时间间隔等",
+    "capabilities": "具备灯开关切换、亮度增减与调节、灯光效果切换、延时关灯设置、视疲劳提醒开关与间隔设置、夜间模式开关及休息推送事件触发等能力",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "ac5c6e84654cf19a5f91d3d36d0ff05b": {
+    "device_id": "ac5c6e84654cf19a5f91d3d36d0ff05b",
+    "device_name": "小米智能多模网关2",
+    "states": "设备包含事件型按钮、网络变化、双击事件、长按事件、指示灯亮度、勿扰模式、网关防误删状态、网关接入方式、IP地址、WiFi名称、网络变化字段、指示灯生效时间段等信息",
+    "capabilities": "触发按钮按下调用 button.press 服务；检测并上报长按事件；通过 set_value 设置指示灯亮度（1-100，单位%），勿扰模式状态可选并修改；网关防误删状态可选；通过 text.set_value 设置生效时间段",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "21ab4b42c3e6a3fb27f93385082d4075": {
+    "device_id": "21ab4b42c3e6a3fb27f93385082d4075",
+    "device_name": "小米AI音箱（第二代）",
+    "states": "播放状态、音量等级、是否静音、媒体内容类型、设备类别",
+    "capabilities": "开启/关闭设备，调节音量并支持静音，播放/暂停/停止，跳转下一曲/上一曲，切换输入源，选择声音模式，播放指定媒体，浏览与搜索媒体，设置随机播放与重复模式，分组/取消分组，以及清空播放列表等操作；向设备发送播放控制通知，支持传入时间参数；向设备发送文本指令并执行，支持文本内容和静默执行选项；麦克风静音开关；按钮事件触发：如按钮触发播放电台、电视开关打开电视等功能。",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "53bea65f446cb0a8150250354cb28a40": {
+    "device_id": "53bea65f446cb0a8150250354cb28a40",
+    "device_name": "小米人体传感器2S",
+    "states": "移动检测、光照度；无移动状态持续时间（单位：秒）；无人移动时间（单位：分钟）；设备被重置事件",
+    "capabilities": null,
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "f4cfb76e557dc1b961361465dc39b51d": {
+    "device_id": null,
+    "device_name": null,
+    "states": [],
+    "capabilities": [],
+    "usage_habits": [],
+    "supplementary_info": []
+  },
+  "a5dfc87f668ed2c072472576ed40c62e": {
+    "device_id": "a5dfc87f668ed2c072472576ed40c62e",
+    "device_name": "小米人体传感器2S",
+    "states": "设备被重置；检测到移动；光照度信息；移动检测状态；无人移动时间（分钟）；电池电量",
+    "capabilities": "检测移动、提供光照度信息、报告自定义无人移动时间、提供电池电量信息",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "164c1a92b8ce9cda0e2a8c13440b4722": {
+    "device_id": "164c1a92b8ce9cda0e2a8c13440b4722",
+    "device_name": "灯泡  灯",
+    "states": "开关状态、亮度、色温",
+    "capabilities": "开启灯光、关闭灯光、切换灯光状态；可在开启时设置亮度与色温",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "b75d2b03c9dfaebf1f3b9d24551c5833": {
+    "device_id": "b75d2b03c9dfaebf1f3b9d24551c5833",
+    "device_name": "灯泡  灯",
+    "states": "开关状态、亮度、色温、颜色参数(颜色模式、RGB/XY/HS 等)",
+    "capabilities": "开启/关闭灯光，切换灯光状态，调节亮度与色温，以及设置颜色（在可用时）",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "c86e3c14d0egbfc02g4cae35662d6944": {
+    "device_id": "c86e3c14d0egbfc02g4cae35662d6944",
+    "device_name": "灯泡  灯",
+    "states": "开关状态、亮度、色温、颜色模式",
+    "capabilities": "可实现开关控制、亮度调节、色温设置和颜色模式切换等功能",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "df406d66e297203b9cbccd7f7b2b0376": {
+    "device_id": "df406d66e297203b9cbccd7f7b2b0376",
+    "device_name": "插座 开关 开关",
+    "states": "开关状态（开/关）",
+    "capabilities": "开启/关闭/切换开关功能",
+    "usage_habits": null,
+    "supplementary_info": null
+  },
+  "e0517e77f3a8314caeddef8a8c3c1487": {
+    "device_id": "e0517e77f3a8314caeddef8a8c3c1487",
+    "device_name": "插座  开关 开关",
+    "states": "开关状态",
+    "capabilities": "开关操作：开、关、切换",
+    "usage_habits": null,
+    "supplementary_info": null
+  }
+}

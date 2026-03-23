@@ -358,9 +358,22 @@ def judge_increase_the_speaker_volume_and_dim_the_living_room_light():
     entity_id = "media_player.xiaomi_cn_701074704_l15a"
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
     res1 = entity_state["attributes"]["volume_level"] > 0.1
+
+    light_tag_list = ["卧室灯泡",  "书房灯泡"]
+    lamp_tag_list = ["卧室台灯", "书房台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["attributes"]["brightness"] != 80:
+            return False
     entity_id = device_info["客厅灯泡"]["entity_ids"][0]
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    res2 = entity_state["attributes"]["brightness"] <76
+    res2 = entity_state["attributes"]["brightness"] <80
     return res1 and res2
 
 # 15. 把书房灯都关掉，打开卧室灯。
@@ -506,7 +519,8 @@ def judge_turn_off_the_living_room_light_but_keep_the_gateway_light_on():
     res1 = entity_state["state"]== "off"
     entity_id2 = "number.lumi_cn_551385025_mcn001_indicator_brightness_p_6_3"
     entity_state2 = fake_get_states_by_entity_id(entity_id=entity_id2)
-    res2 = entity_state2["state"] <= "100" and entity_state2["state"] >= "1"
+    # res2 = entity_state2["state"] <= "100" and entity_state2["state"] >= "1"
+    res2 = 1 <= int(entity_state2["state"]) <= 100
     return res1 and res2
 
 # 26. 有人在客厅走动时打开客厅灯光
@@ -697,6 +711,19 @@ def judge_create_a_halloween_atmosphere_at_home():
 
 # 45. 关闭氛围组设备。
 def judge_turn_off_the_atmosphere_group_devices():
+    light_tag_list = ["卧室灯泡", "客厅灯泡"]
+    lamp_tag_list = ["卧室台灯"]
+    entityId_list = []
+    for light_tag in light_tag_list:
+        entityId_list.append(device_info[light_tag]["entity_ids"][0])
+    for lamp_tag in lamp_tag_list:
+        entityId_list.append(get_lamp_light_entityId(lamp_tag))
+
+    for entity_id in entityId_list:
+        entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
+        if entity_state["state"] == "off":
+            return False
+
     entityIds = [device_info["书房灯泡"]["entity_ids"][0], get_lamp_light_entityId("书房台灯")]
     entity_state1 = fake_get_states_by_entity_id(entity_id=entityIds[0])
     entity_state2 = fake_get_states_by_entity_id(entity_id=entityIds[1])

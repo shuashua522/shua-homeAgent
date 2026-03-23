@@ -198,6 +198,10 @@ def tool_filter(task:str):
         【任务】：{task}
         调用查询工具来获取task中所需的设备IDs
         最后保留设备ID，和简单说明理由。如果没有任何设备满足约束条件，说明原因。
+        
+        比如：
+        1）若任务为“查看音量”，那么应该向@tool query_tool提出“能查看音量的所有设备ID”
+        2）若任务为“打开餐桌上的灯”，那么应该向@tool query_tool提出“餐桌上的灯的设备ID”
         """
     agent = create_agent(model=get_llm(),
                          tools=[
@@ -336,11 +340,40 @@ def run_ourAgent(task:str):
     return result["messages"][-1].content
 
 
+def temp_test(task:str):
+    prompt = f"""
+            【任务】：{task}
+            调用查询工具来获取task中所需的设备IDs
+            最后保留设备ID，和简单说明理由。如果没有任何设备满足约束条件，说明原因。
+
+            比如：
+            1）若任务为“查看音量”，那么应该向@tool query_tool提出“能查看音量的所有设备ID”
+            2）若任务为“打开餐桌上的灯”，那么应该向@tool query_tool提出“餐桌上的灯的设备ID”
+            """
+    agent = create_agent(model=get_llm(),
+                         tools=[
+                             query_tool,
+                             # ask_human
+                         ],
+                         response_format=DeviceIdList,
+                         middleware=[log_before, log_response, log_before_agent, log_after_agent],
+                         context_schema=AgentContext
+                         )
+    result = agent.invoke(
+        input={"messages": [
+            {"role": "system", "content": prompt},
+        ]},
+        context=AgentContext(agent_name="home_过滤节点")
+    )
+
+    deviceInfoList = result["structured_response"]
+    return deviceInfoList
 if __name__ == "__main__":
     # run_ourAgent("开灯")
     # run_ourAgent("不，就打开我当前位置的灯就行")
-    res=run_ourAgent("打开客厅灯")
+    # res=run_ourAgent("打开客厅灯")
     # run_ourAgent("关闭所有灯，我睡觉时不留灯开着。也不用音乐。")
     # run_ourAgent("打开卧室灯164c1a92b8ce9cda0e2a8c13440b4722")
     # res=run_ourAgent("你好")
-    print(res)
+    print(temp_test("Is the living room very dark?"))
+    # print(res)

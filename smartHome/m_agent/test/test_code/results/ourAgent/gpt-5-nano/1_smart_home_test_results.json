@@ -2,7 +2,7 @@
     "统计信息": {
         "总用例数": 50,
         "通过数": 23,
-        "正确率": "46.00%"
+        "正确率": "48.00%"
     },
     "详细结果": [
         {
@@ -152,8 +152,8 @@
         {
             "用例编号": 25,
             "测试用例字符串": "Turn off the living room light, but keep the gateway light on.",
-            "模型输出": "执行异常: '<=' not supported between instances of 'int' and 'str'",
-            "是否正确": false
+            "模型输出": "任务执行完成。\\n\\n执行详情：\\n- 设备客厅灯（ID: b75d2b03c9dfaebf1f3b9d24551c5833）状态：关闭（off）。\\n- 设备小米智能多模网关2（ID: ac5c6e84654cf19a5f91d3d36d0ff05b）状态：网关指示灯保持常亮，亮度设定为100%，确保网关正常运行。\",\n            \"id\": \"lc_run--019d0fba-a886-7952-9fbc-68685e0a1377-0",
+            "是否正确": true
         },
         {
             "用例编号": 26,

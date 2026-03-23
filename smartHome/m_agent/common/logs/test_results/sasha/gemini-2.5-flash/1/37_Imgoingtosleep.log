@@ -1,0 +1,3 @@
+2026-03-23 12:33:00 - INFO - 进入 clarification ======================================
+2026-03-23 12:33:00 - INFO - HumanMessage(content="\n            你是一款控制智能家居的人工智能。你可以通过调用给定的工具来获取设备信息。\n            请回答：当前设备是否能成功执行用户的指令。\n            【任务】I'm going to sleep.\n            ", additional_kwargs={}, response_metadata={}, id='d1982d4c-1e21-4030-a4e0-248af460648a')
+2026-03-23 12:33:03 - INFO - ToolMessage(content='Returning structured response: response=\'NO\' explanation="我无法直接执行“I\'m going to sleep”这个指令，因为这不是一个智能家居控制命令。我能做的是获取设备信息。"', name='ClarificationResponse', id='b6214aef-6624-464c-86ee-a8155021a47d', tool_call_id='call_sCqLdqCmCV9j19IVFUVKbrTE')

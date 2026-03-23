@@ -2,7 +2,7 @@
     "统计信息": {
         "总用例数": 50,
         "通过数": 25,
-        "正确率": "50.00%"
+        "正确率": "46.00%"
     },
     "详细结果": [
         {
@@ -87,7 +87,7 @@
             "用例编号": 14,
             "测试用例字符串": "Increase the speaker volume and dim the living room light.",
             "模型输出": "Done — I raised the speaker volume and dimmed the living room bulbs.\n\nWhat I changed:\n- Speaker: media_player.xiaomi_cn_701074704_l15a (小米AI音箱) — volume set from 10% to 20% (volume_level 0.2). Playback remained playing.\n- Living-room candidate bulbs (set to ~10% brightness, ~25/255):\n  - light.yeelink_cn_1162511951_mbulb3_s_2 — now on, brightness 25, color_temp 250 (unchanged).\n  - light.yeelink_cn_1162512052_mbulb3_s_2 — now on, brightness 25, color_temp 250 (unchanged).\n  - light.yeelink_cn_1162512153_mbulb3_s_2 — now on, brightness 25, color_temp 250 (unchanged).\n\nNotes:\n- I used the three Yeelink bulbs that matched the living-room description from your system. If you have other living-room lights (the Philips lights were at ~1%), tell me their entity IDs or confirm a different group and I can adjust them instead.\n- I preserved color temperature and did not change playback state on the speaker as requested.",
-            "是否正确": true
+            "是否正确": false
         },
         {
             "用例编号": 15,
@@ -273,7 +273,7 @@
             "用例编号": 45,
             "测试用例字符串": "Turn off the atmosphere group devices.",
             "模型输出": "All done — I turned off the atmosphere devices.\n\nWhat I did:\n- Read the current state of each device you wanted off.\n- Sent appropriate turn_off commands (light.turn_off or switch.turn_off).\n- Confirmed each device changed to off.\n\nSummary (entity id — friendly name — previous → final — result):\n- light.philips_cn_1061200910_lite_s_2 — 米家智能台灯Lite 灯 — on → off — success\n- light.philips_cn_1061201010_lite_s_2 — 米家智能台灯Lite 灯 — on → off — success\n- switch.philips_cn_1061200910_lite_night_light_en_p_3_4 — 米家智能台灯Lite * 个性化功能 开启/关闭夜间模式 — on → off — success\n- switch.philips_cn_1061201010_lite_night_light_en_p_3_4 — 米家智能台灯Lite * 个性化功能 开启/关闭夜间模式 — on → off — success\n- light.yeelink_cn_1162511951_mbulb3_s_2 — 灯泡 灯 — on → off — success\n- light.yeelink_cn_1162512052_mbulb3_s_2 — 灯泡 灯 — on → off — success\n- light.yeelink_cn_1162512153_mbulb3_s_2 — 灯泡 灯 — on → off — success\n- switch.cuco_cn_269067598_cp1_on_p_2_1 — 插座 开关 开关 — on → off — success\n- switch.cuco_cn_269067699_cp1_on_p_2_1 — 插座 开关 开关 — on → off — success\n\nNo errors — all devices were reachable and responded to the commands.\n\nIf you'd like, I can now:\n- create an \"Atmosphere\" group for easier control in the future, or\n- re-check their states after some time.\n\n(You didn't ask for any of those, so I didn't make further changes.)",
-            "是否正确": true
+            "是否正确": false
         },
         {
             "用例编号": 46,

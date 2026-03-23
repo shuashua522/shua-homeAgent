@@ -1,0 +1,114 @@
+{
+  "cf03cb835279ea4876ab6ee202aa9832": {
+    "device_id": "cf03cb835279ea4876ab6ee202aa9832",
+    "device_name": "门窗传感器",
+    "states": "光照状态、电池电量、门窗开关状态",
+    "capabilities": "",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "d914ad946380fb5987bc7ff313bb0a45": {
+    "device_id": "d914ad946380fb5987bc7ff313bb0a45",
+    "device_name": "门窗传感器",
+    "states": "光照状态、电池电量、接触状态",
+    "capabilities": "",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "31ae92d8a163d77f8d6a5741c0d1b89c": {
+    "device_id": "31ae92d8a163d77f8d6a5741c0d1b89c",
+    "device_name": "米家智能台灯Lite",
+    "states": "开关状态、亮度、延时关灯时间、视疲劳提醒时间间隔",
+    "capabilities": "开关灯、调节亮度、设置灯光效果、设置延时关灯时间、设置视疲劳提醒时间间隔、开启/关闭视疲劳提醒功能、开启/关闭夜间模式",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "e2bf03e9b274e88f9e7b6852d1e2c90d": {
+    "device_id": "e2bf03e9b274e88f9e7b6852d1e2c90d",
+    "device_name": "米家智能台灯Lite",
+    "states": "开关状态, 亮度, 颜色模式, 延时关灯时间, 视疲劳提醒时间间隔, 推送休息事件",
+    "capabilities": "控制开关, 调节亮度, 设置灯光效果, 设置延时关灯时间, 设置视疲劳提醒时间间隔",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "ac5c6e84654cf19a5f91d3d36d0ff05b": {
+    "device_id": "ac5c6e84654cf19a5f91d3d36d0ff05b",
+    "device_name": "小米智能多模网关2",
+    "states": "按压状态, 网络发生变化, 事件类型, 双击事件, 按键状态, 亮度, 开关状态, 防误删状态, 接入方式, IP地址, WiFi网络名称, 网络变化状态, 生效时间段",
+    "capabilities": "按压, 调节亮度, 设置勿扰模式状态, 设置防误删状态, 设置生效时间段",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "21ab4b42c3e6a3fb27f93385082d4075": {
+    "device_id": "21ab4b42c3e6a3fb27f93385082d4075",
+    "device_name": "小米AI音箱（第二代）",
+    "states": "按压状态、播放状态、音量、静音状态、媒体内容类型、通知状态、麦克风开关状态",
+    "capabilities": "停止闹钟、执行按压操作、调节音量、播放/暂停/停止媒体、切换歌曲、清空播放列表、静音/取消静音、快进/快退、选择输入源、发送通知、播放文本、执行文本指令、控制麦克风开关",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "53bea65f446cb0a8150250354cb28a40": {
+    "device_id": "53bea65f446cb0a8150250354cb28a40",
+    "device_name": "小米人体传感器2S",
+    "states": "事件类型, 移动检测, 光照度, 无移动持续时间, 无人移动时间, 电池电量",
+    "capabilities": "",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "f4cfb76e557dc1b961361465dc39b51d": {
+    "device_id": "f4cfb76e557dc1b961361465dc39b51d",
+    "device_name": "小米人体传感器2S",
+    "states": "设备被重置事件, 移动检测状态, 光照度, 无移动状态持续时间, 无人移动时间, 电池电量",
+    "capabilities": "",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "a5dfc87f668ed2c072472576ed40c62e": {
+    "device_id": "a5dfc87f668ed2c072472576ed40c62e",
+    "device_name": "小米人体传感器2S",
+    "states": "设备被重置事件, 移动状态, 光照度, 无移动状态持续时间, 自定义超时无人移动时间, 电池电量",
+    "capabilities": "",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "164c1a92b8ce9cda0e2a8c13440b4722": {
+    "device_id": "164c1a92b8ce9cda0e2a8c13440b4722",
+    "device_name": "灯泡",
+    "states": "开关状态、亮度、色温、颜色",
+    "capabilities": "开启、关闭、切换开关、调节亮度、调节色温",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "b75d2b03c9dfaebf1f3b9d24551c5833": {
+    "device_id": "b75d2b03c9dfaebf1f3b9d24551c5833",
+    "device_name": "灯泡",
+    "states": "开关状态、亮度、色温",
+    "capabilities": "开启、关闭、切换开关、调节色温、调节亮度",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "c86e3c14d0egbfc02g4cae35662d6944": {
+    "device_id": "c86e3c14d0egbfc02g4cae35662d6944",
+    "device_name": "灯泡",
+    "states": "开关状态、亮度、色温",
+    "capabilities": "开启、关闭、切换开关、调节亮度、调节色温",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "df406d66e297203b9cbccd7f7b2b0376": {
+    "device_id": "df406d66e297203b9cbccd7f7b2b0376",
+    "device_name": "插座",
+    "states": "开关状态",
+    "capabilities": "开启, 关闭, 切换开关",
+    "usage_habits": "",
+    "supplementary_info": ""
+  },
+  "e0517e77f3a8314caeddef8a8c3c1487": {
+    "device_id": "e0517e77f3a8314caeddef8a8c3c1487",
+    "device_name": "插座",
+    "states": "开关状态",
+    "capabilities": "打开、关闭、切换开关",
+    "usage_habits": "",
+    "supplementary_info": ""
+  }
+}

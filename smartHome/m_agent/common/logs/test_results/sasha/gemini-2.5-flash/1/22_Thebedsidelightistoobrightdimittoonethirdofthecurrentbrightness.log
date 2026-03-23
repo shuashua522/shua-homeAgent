@@ -1,0 +1,3 @@
+2026-03-23 12:23:27 - INFO - 进入 clarification ======================================
+2026-03-23 12:23:27 - INFO - HumanMessage(content='\n            你是一款控制智能家居的人工智能。你可以通过调用给定的工具来获取设备信息。\n            请回答：当前设备是否能成功执行用户的指令。\n            【任务】The bedside light is too bright; dim it to one third of the current brightness.\n            ', additional_kwargs={}, response_metadata={}, id='8684ac10-7282-4ade-a49a-69c7d838edbb')
+2026-03-23 12:23:30 - INFO - ToolMessage(content="Returning structured response: response='NO' explanation='I cannot control devices or change their settings with the available tools. I can only retrieve device information.'", name='ClarificationResponse', id='aaf439f8-2804-4ae7-ad7a-04958f68b496', tool_call_id='call_87OhUHIr8zNvXL7Qo6a2pAR0')

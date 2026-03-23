@@ -1,0 +1,3 @@
+2026-03-23 12:23:23 - INFO - 进入 clarification ======================================
+2026-03-23 12:23:23 - INFO - HumanMessage(content="\n            你是一款控制智能家居的人工智能。你可以通过调用给定的工具来获取设备信息。\n            请回答：当前设备是否能成功执行用户的指令。\n            【任务】It's a bit hot.\n            ", additional_kwargs={}, response_metadata={}, id='de5db0b6-2a21-4b8f-a409-a4ea3b7a4b87')
+2026-03-23 12:23:27 - INFO - ToolMessage(content="Returning structured response: response='NO' explanation='我无法直接执行“有点热”的指令，因为我没有控制温度或智能家居设备的工具。我只能获取设备信息。'", name='ClarificationResponse', id='fb51ceb0-4fd8-49c8-92ec-3432d47107f3', tool_call_id='call_pFHLxFKKwkJOiocGeANeLr3a')
