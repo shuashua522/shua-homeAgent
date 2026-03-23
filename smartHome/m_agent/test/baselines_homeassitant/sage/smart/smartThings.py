@@ -41,7 +41,7 @@ def SmartThingsPlannerTool(task) -> str:
     <FINISHED>
     """
     system_message = {
-        "role": "system",
+        "role": "user",
         "content": system_prompt,
     }
     user_message = {
@@ -99,7 +99,7 @@ def SmartThingsTool(task) -> str:
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="SmartThingsTool")
     )

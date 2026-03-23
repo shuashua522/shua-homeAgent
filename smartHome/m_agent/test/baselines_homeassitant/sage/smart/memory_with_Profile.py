@@ -76,6 +76,53 @@ preferences_map={
 
 - 额外偏好
   - 希望能记住灯饰、床头装饰等个性化信息（如卧室灯的星星形装饰），以便未来触发时同步设备。""",
+    "gemini-2.5-flash":"""用户的偏好总结如下：
+
+**1. 设备命名与位置映射：**
+*   **灯泡/台灯：**
+    *   ID 1: 卧室灯 (有星星形状装饰)
+    *   ID 2: 书房灯
+    *   ID 3: 客厅灯
+    *   ID 4: 卧室床边的灯
+    *   ID 5: 书房的台灯 (别名：小书灯)
+*   **插座：**
+    *   ID 6: 连接风扇
+    *   ID 7: 连接加湿器
+*   **传感器：**
+    *   ID c开头: 进家的门 (门窗传感器)
+    *   ID d开头: 客厅窗户 (门窗传感器)
+    *   ID f开头: 客厅 (人体传感器)
+    *   ID 5开头: 卧室 (人体传感器)
+    *   ID a开头: 书房 (人体传感器)
+*   **设备组：**
+    *   “氛围组设备” 指 书房灯泡 和 书房台灯。
+
+**2. 默认设置与行为：**
+*   **音乐播放：**
+    *   默认播放周杰伦的歌。
+    *   默认音量为 10。
+*   **灯光：**
+    *   默认色温为 3000K。
+*   **加湿器：**
+    *   除非明确指令，否则不能关闭。
+*   **网关灯：**
+    *   晚上 22:00 到 7:00 勿扰。
+*   **Wi-Fi网络：**
+    *   用户自己的网络名称是 "ccrv-tv"。
+
+**3. 场景与情境偏好：**
+*   **睡觉时：**
+    *   关闭所有灯光，不想要任何灯光。
+*   **接电话时：**
+    *   音箱静音（音量调至最低）。
+*   **看书时：**
+    *   只开书房台灯（亮度中等），不用开书房灯泡。
+*   **万圣节时：**
+    *   灯光设置为极低亮度暖光，并播放万圣节主题轻音乐。
+*   **睡前看新闻时：**
+    *   关闭房间灯泡，床边灯维持较低亮度（10%）。
+*   **客厅午睡时 (自定义场景)：**
+    *   打开风扇，同时播放音乐。"""
 }
 preferences=preferences_map[GLOBALCONFIG.model]
 def update_daily_user_preferences(history:str):
@@ -88,7 +135,7 @@ def update_daily_user_preferences(history:str):
     llm=get_llm()
     result = llm.invoke(
         [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ])
     return result.content
 def get_short_uuid_by_cut(length: int = 12) -> str:
@@ -204,7 +251,7 @@ def UserProfileTool(query:str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="UserProfileTool")
     )

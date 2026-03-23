@@ -2,6 +2,7 @@ import traceback
 from typing import List, Callable, Any
 
 from langchain.agents import create_agent
+from langgraph.errors import GraphRecursionError
 from langgraph.graph import MessagesState
 from langchain.tools import tool
 from smartHome.m_agent.agent.langchain_middleware import log_before, log_response, log_before_agent, log_after_agent, \
@@ -67,13 +68,19 @@ Begin!
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
-    result = agent.invoke(
-        input={"messages": [
-            {"role": "system", "content": system_prompt},
-        ]},
-        context=AgentContext(agent_name="ConditionCheckerTool")
-    )
-    return result["messages"][-1].content
+    try:
+        result = agent.invoke(
+            input={"messages": [
+                {"role": "user", "content": system_prompt},
+            ]},
+            config={"recursion_limit": 28},
+            context=AgentContext(agent_name="ConditionCheckerTool")
+        )
+        return result["messages"][-1].content
+    except GraphRecursionError:
+        return "已达到最大推理/工具调用步数，停止执行。"
+    except Exception as e:
+        return f"执行失败：{e}"
 
 @tool
 def NotifyOnConditionTool(function_name,notify_when,condition_description,action_description):

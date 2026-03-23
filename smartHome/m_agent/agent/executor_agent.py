@@ -1,3 +1,5 @@
+from langgraph.errors import GraphRecursionError
+
 from smartHome.m_agent.agent.langchain_middleware import log_before, log_response, log_before_agent, log_after_agent, \
     AgentContext
 from smartHome.m_agent.agent.persistent_tools import PythonInterpreterTool, NotifyOnConditionTool
@@ -33,7 +35,7 @@ def executor_planning(planning:str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="执行计划阶段")
     )
@@ -66,7 +68,7 @@ def get_device_current_status(device_id:str,what_status:str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="executor_读设备阶段")
     )
@@ -104,7 +106,7 @@ def check_smart_home_action_execution(device_id: str,task:str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="executor_验证设备阶段")
     )
@@ -142,7 +144,7 @@ def execute_device_action(device_id: str, action: str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="executor_操作设备阶段")
     )
@@ -177,13 +179,19 @@ def start_device_persistent_monitoring(device_id: str,when_true:str,then_do:str)
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
-    result = agent.invoke(
-        input={"messages": [
-            {"role": "system", "content": prompt},
-        ]},
-        context=AgentContext(agent_name="executor_设备持久监控阶段")
-    )
-    return result["messages"][-1].content
+    try:
+        result = agent.invoke(
+            input={"messages": [
+                {"role": "user", "content": prompt},
+            ]},
+            config={"recursion_limit": 28},
+            context=AgentContext(agent_name="executor_设备持久监控阶段")
+        )
+        return result["messages"][-1].content
+    except GraphRecursionError:
+        return "已达到最大推理/工具调用步数，停止执行。"
+    except Exception as e:
+        return f"执行失败：{e}"
 
 if __name__ == "__main__":
 
@@ -207,7 +215,7 @@ if __name__ == "__main__":
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="executor_设备持久监控阶段")
     )

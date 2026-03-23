@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import traceback
 from typing import Callable, List, Dict, Any, Tuple
 
 from smartHome.m_agent.agent.home_agent import run_ourAgent
@@ -190,14 +191,23 @@ def run_automated_test(
 
         except Exception as e:
             # 异常结果记录
+            # 异常结果记录
+            # 获取【完整异常堆栈信息】（包含行号、类、文件、调用栈）
+            full_exception_info = traceback.format_exc()
+
+            # 异常结果记录（存储完整信息）
             current_result = {
                 "用例编号": idx,
                 "测试用例字符串": test_str,
-                "模型输出": f"执行异常: {str(e)}",
+                # 替换为完整异常信息
+                "模型输出": f"执行异常:\n{full_exception_info}",
                 "是否正确": False
             }
             test_results[idx - 1] = current_result
-            print(f"用例{idx}: 执行异常 → {str(e)}")
+
+            # 控制台打印完整异常（方便调试）
+            print(f"用例{idx}: 执行异常 → 完整堆栈信息如下：")
+            print(full_exception_info)
 
         # --------------------------
         # ✅ 核心修改：每运行完1个用例，立即保存
@@ -272,7 +282,7 @@ def smart_home_model(agent_name: str):
 if __name__ == "__main__":
     # 修改同步到langsmith上的project名，名字应为{baseline}_{model}
     # todo 测试前 修改参数 / ！！模型名也记得确定
-    AGENT_NAME: str = "sasha"  # "smart_home_test_results.json"
+    AGENT_NAME: str = "ourAgent"  # "smart_home_test_results.json"
     TSET_NO_FOR_MODEL: int = 1  # 某个模型的测试次数序号，比如1,2,3
     RESULT_SAVE_PATH: str = f"results/{AGENT_NAME}/{GLOBALCONFIG.model}/{TSET_NO_FOR_MODEL}_smart_home_test_results.json"
 

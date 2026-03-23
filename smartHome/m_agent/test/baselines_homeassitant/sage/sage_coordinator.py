@@ -41,8 +41,9 @@ def run_sageAgent(command: str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
+        config={"recursion_limit": 47},
         context=AgentContext(agent_name="sage_coordinator")
     )
     return result["messages"][-1].content

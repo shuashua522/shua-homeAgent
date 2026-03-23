@@ -7,8 +7,7 @@ from smartHome.m_agent.agent.persistent_tools import PythonInterpreterTool, Noti
 from smartHome.m_agent.common.get_llm import get_llm
 from smartHome.m_agent.memory.fake.tools_fake_request import tool_get_services_by_domain, tool_get_all_entities, \
     tool_get_states_by_entity_id, tool_execute_action_by_entity_id
-
-
+from langchain.agents.structured_output import ToolStrategy
 class ClarificationResponse(BaseModel):
     response: str = Field(
         description="Answer by YES or NO if the task is possible or the query can be answered"
@@ -58,13 +57,13 @@ def clarification(task: str):
     agent = create_agent(model=get_llm(),
                          tools=[tool_get_all_entities, tool_get_services_by_domain, ],
                          system_prompt=system_prompt,
-                         response_format=ClarificationResponse,
+                         response_format=ToolStrategy(ClarificationResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="clarification")
     )
@@ -83,13 +82,13 @@ def filtering(task: str):
     agent = create_agent(model=get_llm(),
                          tools=[tool_get_all_entities, tool_get_services_by_domain, ],
                          system_prompt=system_prompt,
-                         response_format=FilteringResponse,
+                         response_format=ToolStrategy(FilteringResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="filtering")
     )
@@ -106,13 +105,13 @@ def pre_planning(devices: list[str], task: str):
     agent = create_agent(model=get_llm(),
                          tools=[tool_get_states_by_entity_id],
                          system_prompt=system_prompt,
-                         response_format=PrePlanningResponse,
+                         response_format=ToolStrategy(PrePlanningResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="pre_planning")
     )
@@ -132,13 +131,13 @@ def planning(devices: list[str], task: str):
                          tools=[tool_get_states_by_entity_id, tool_get_services_by_domain,
                                 tool_execute_action_by_entity_id],
                          system_prompt=system_prompt,
-                         response_format=PlanningResponse,
+                         response_format=ToolStrategy(PlanningResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="planning")
     )
@@ -157,13 +156,13 @@ def reading(devices: list[str], task: str):
     agent = create_agent(model=get_llm(),
                          tools=[tool_get_states_by_entity_id],
                          system_prompt=system_prompt,
-                         response_format=ReadingResponse,
+                         response_format=ToolStrategy(ReadingResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="reading")
     )
@@ -184,13 +183,13 @@ def persistent(devices: list[str], task: str):
     agent = create_agent(model=get_llm(),
                          tools=[tool_get_states_by_entity_id, PythonInterpreterTool, NotifyOnConditionTool],
                          system_prompt=system_prompt,
-                         response_format=PersistentResponse,
+                         response_format=ToolStrategy(PersistentResponse),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": system_prompt},
         ]},
         context=AgentContext(agent_name="persistent")
     )

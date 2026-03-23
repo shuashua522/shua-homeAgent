@@ -21,6 +21,7 @@ from smartHome.m_agent.memory.fact_memory import SMARTHOMEMEMORY
 from langchain.tools import tool
 from pydantic import BaseModel, Field
 from typing import List  # 推荐导入List，规范类型注解
+from langchain.agents.structured_output import ToolStrategy
 
 
 class DeviceInfo(BaseModel):
@@ -177,7 +178,7 @@ def node_router(state:SmartHomeAgentState)-> Command[Literal["deliver_node"]]:
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="home_路由节点")
     )
@@ -208,13 +209,13 @@ def tool_filter(task:str):
                                 query_tool,
                                 # ask_human
                                 ],
-                         response_format=DeviceIdList,
+                         response_format=ToolStrategy(DeviceIdList),
                          middleware=[log_before, log_response, log_before_agent, log_after_agent],
                          context_schema=AgentContext
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context = AgentContext(agent_name="home_过滤节点")
     )
@@ -285,7 +286,7 @@ def tool_planner(task:str,devices:DeviceIdList):
     )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context = AgentContext(agent_name="home_规划阶段")
     )
@@ -361,7 +362,7 @@ def temp_test(task:str):
                          )
     result = agent.invoke(
         input={"messages": [
-            {"role": "system", "content": prompt},
+            {"role": "user", "content": prompt},
         ]},
         context=AgentContext(agent_name="home_过滤节点")
     )
