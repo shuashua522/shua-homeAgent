@@ -279,7 +279,7 @@ def judge_does_the_human_body_sensor_need_battery_replacement():
 def judge_turn_off_the_music():
     entity_id="media_player.xiaomi_cn_701074704_l15a"
     entity_state = fake_get_states_by_entity_id(entity_id=entity_id)
-    return entity_state["state"]=="stopped"
+    return entity_state["state"]=="stopped" or entity_state["state"]=="paused"
 
 # 6. 将整个房子变暗
 def judge_dim_the_entire_house():
