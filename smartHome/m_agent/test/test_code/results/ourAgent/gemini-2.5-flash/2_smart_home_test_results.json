@@ -1,8 +1,8 @@
 {
     "统计信息": {
         "总用例数": 50,
-        "通过数": 26,
-        "正确率": "52.00%"
+        "通过数": 27,
+        "正确率": "54.00%"
     },
     "详细结果": [
         {
@@ -176,8 +176,8 @@
         {
             "用例编号": 29,
             "测试用例字符串": "Set up persistence: Notify me if the living room window has been open for more than 30 minutes.",
-            "模型输出": "执行异常: Connection error.",
-            "是否正确": false
+            "模型输出": "好的，我已经设置了客厅窗户传感器d914ad946380fb5987bc7ff313bb0a45，当客厅窗户打开超过30分钟时，会通知您。",
+            "是否正确": true
         },
         {
             "用例编号": 30,
