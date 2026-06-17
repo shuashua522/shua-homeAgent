@@ -19,7 +19,7 @@ Shua-HomeAgent 是一个面向智能家居（IoT）场景的智能体（Agent）
 - **语言**: Python
 - **Agent 框架**: LangGraph
 - **IoT 平台集成**: HomeAssistant (API)
-- **LLM 驱动**: (示例：GPT-5-mini)
+- **LLM 驱动**: 基于 OpenAI 兼容接口，可接入 `GPT-5-mini`、`GPT-5.4` 等模型；当前默认配置为 `mygac / gpt-5.4`
 
 ## 系统架构
 
@@ -46,3 +46,9 @@ Shua-HomeAgent 是一个面向智能家居（IoT）场景的智能体（Agent）
 - 引入 **动态知识模块**：可将 SAGE 成功率提升至 51.3%。
 - 引入 **结构化调度机制**：可将 SAGE 成功率提升至 56.7%。
 - **两者结合（本系统）**：达到最佳效果 80.0%。
+
+## 开发约定
+
+- 变更代码或讨论问题方案时，需同步记录到 [docs/WORKLOG.md](/Users/shua/Mysources/小论文/CASES拒稿后/论文代码/shua-homeAgent/docs/WORKLOG.md)，并按日期归档。
+- 开始新一轮修改前，先检查 `git status`，避免把不同批次的改动混在一起。
+- 完成项目变更后，及时更新本文档并提交对应改动。

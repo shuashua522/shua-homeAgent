@@ -227,7 +227,7 @@ class SmartHomeMemory():
             "gemini-2.5-flash": """两室一厅（一个做书房、一个做卧室）：卧室: 164c1a92b8ce9cda0e2a8c13440b4722（卧室灯）, 31ae92d8a163d77f8d6a5741c0d1b89c（卧室床边的灯）, 53bea65f446cb0a8150250354cb28a40（小米人体传感器2S）; 书房: c86e3c14d0egbfc02g4cae35662d6944（书房灯）, e2bf03e9b274e88f9e7b6852d1e2c90d（小书灯）, a5dfc87f668ed2c072472576ed40c62e（小米人体传感器2S）; 客厅: b75d2b03c9dfaebf1f3b9d24551c5833（客厅灯）, d914ad946380fb5987bc7ff313bb0a45（客厅窗户）, f4cfb76e557dc1b961361465dc39b51d（小米人体传感器2S）, e0517e77f3a8314caeddef8a8c3c1487（风扇）; 其他: df406d66e297203b9cbccd7f7b2b0376（加湿器）, cf03cb835279ea4876ab6ee202aa9832（进家的门）""",
         }
         # 2. 获取全局配置中的当前模型名称
-        current_model = GLOBALCONFIG.model
+        current_model = "gpt-5-mini" if GLOBALCONFIG.model == "gpt-5.4" else GLOBALCONFIG.model
         # 3. 校验模型是否在映射表中，不在则抛出指定异常
         if current_model not in model_layout_map:
             raise ValueError(f"模型【{current_model}】的home_layout未初始化/更新")
@@ -254,7 +254,7 @@ class SmartHomeMemory():
                 "gemini-2.5-flash": """1是卧室灯，2是书房灯，3是客厅灯，4是卧室床边的灯，6连着风扇7连着加湿器，c开头的是按在进家的门上，d开头的是按在客厅窗户上，f开头的在客厅，5开头的在卧室，a开头的在书房。我一般都听周杰伦的歌，音量 10 就行。睡觉时不想要任何灯光，家里所有的灯都关掉。接电话时，音箱静音。空气加湿器除非我明确说关，否则不能关。看书时，不用开灯泡，台灯亮度中等。在客厅午睡时，确保开窗，打开风扇，播放音乐。""",
             }
             # 2. 获取全局配置中的当前模型名称
-            current_model = GLOBALCONFIG.model
+            current_model = "gpt-5-mini" if GLOBALCONFIG.model == "gpt-5.4" else GLOBALCONFIG.model
             # 3. 校验模型是否在映射表中，不在则抛出指定异常
             if current_model not in model_preferences_map:
                 raise ValueError(f"模型【{current_model}】的general_preferences未初始化/更新")

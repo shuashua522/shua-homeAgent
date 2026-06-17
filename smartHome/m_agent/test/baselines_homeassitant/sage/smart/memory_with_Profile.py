@@ -77,7 +77,7 @@ preferences_map={
 - 额外偏好
   - 希望能记住灯饰、床头装饰等个性化信息（如卧室灯的星星形装饰），以便未来触发时同步设备。""",
 }
-preferences=preferences_map[GLOBALCONFIG.model]
+preferences=preferences_map["gpt-5-mini" if GLOBALCONFIG.model == "gpt-5.4" else GLOBALCONFIG.model]
 def update_daily_user_preferences(history:str):
     """基于每日交互提取用户的每日偏好"""
 

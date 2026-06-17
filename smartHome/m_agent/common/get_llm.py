@@ -4,6 +4,12 @@ from langchain_core.callbacks import CallbackManager
 from smartHome.m_agent.common.global_config import GLOBALCONFIG
 
 
+def _should_use_responses_api(model: str, base_url: str) -> bool:
+    normalized_model = (model or "").lower()
+    normalized_base_url = (base_url or "").lower()
+    return normalized_model.startswith("gpt-5") and "codex" in normalized_base_url
+
+
 def get_llm():
     # max_tokens: int = 1000
     provider=GLOBALCONFIG.provider
@@ -16,6 +22,7 @@ def get_llm():
         model_provider="openai",
         api_key=api_key,
         base_url=base_url,
+        use_responses_api=_should_use_responses_api(model=model, base_url=base_url),
         temperature=0,
         # max_tokens=max_tokens  # 配置max_tokens
     )
@@ -33,6 +40,7 @@ def create_custom_llm(model:str,base_url:str=GLOBALCONFIG.base_url,api_key:str=G
         model_provider="openai",
         api_key=api_key,
         base_url=base_url,
+        use_responses_api=_should_use_responses_api(model=model, base_url=base_url),
         temperature=0,
         # max_tokens=max_tokens  # 配置max_tokens
     )

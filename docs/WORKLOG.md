@@ -1,0 +1,18 @@
+# WORKLOG
+
+## 2026-06-17
+
+- 初始化项目工作记录文件。
+- 准备验证 `mygac` 提供方下的 `gpt-5.4` 是否可以在当前项目中跑通单个智能家居测试用例。
+- 检查到默认 Python 环境缺少 `langchain`，切换到项目环境 `mySmart_env`。
+- 补装 `sentence-transformers`，并完成 `all-MiniLM-L6-v2` 嵌入模型下载，打通向量检索初始化链路。
+- 修复 `gpt-5.4` 的模型兼容性问题：
+  - `fact_memory.py` 中为 `gpt-5.4` 复用 `gpt-5-mini` 的 `home_layout` 和 `general_preferences`。
+  - `sage/smart/memory_with_Profile.py` 中为 `gpt-5.4` 复用 `gpt-5-mini` 的 `preferences`，避免测试入口导入阶段报错。
+  - `common/get_llm.py` 中针对 `mygac` 的 `codex/v1` 端点启用 `responses API` 调用模式，解决 `chat.completions` 请求体不兼容的问题。
+- 实际跑通单用例：
+  - 用例编号：25
+  - 用例内容：`Turn off the living room light, but keep the gateway light on.`
+  - 模型：`mygac / gpt-5.4`
+  - 结果：`ok = true`
+  - 最终输出：`任务已完成：客厅灯已关闭，网关灯保持开启。`
