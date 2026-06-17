@@ -1,3 +1,17 @@
 # 忽略Langchain API配置文件（包含敏感密钥）
 smartHome/m_agent/common/llm_config.ini
 tempTry/memory/llm_config.ini
+
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+
+# macOS / local IDE artifacts
+.DS_Store
+.idea/claudeCodeTabState.xml
+
+# Test and local runtime outputs
+smartHome/m_agent/common/logs/test_results/ourAgent/gpt-5.4/
+smartHome/m_agent/memory/mygac_gpt-5.4_chroma_text_db/
+smartHome/m_agent/test/baselines_homeassitant/sage/smart/mygac_gpt-5.4_chroma_text_db/
+smartHome/m_agent/memory/dialogue_records.txt

@@ -16,3 +16,7 @@
   - 模型：`mygac / gpt-5.4`
   - 结果：`ok = true`
   - 最终输出：`任务已完成：客厅灯已关闭，网关灯保持开启。`
+- 清理本次验证产生的运行产物，并补充 `.gitignore`：
+  - 忽略 `__pycache__`、`.pyc`、`.DS_Store`、本地 `.idea` 状态文件。
+  - 忽略测试日志目录、Chroma 向量库目录和 `dialogue_records.txt`。
+  - 恢复 `method_call_status.json` 到默认空状态。

@@ -52,3 +52,4 @@ Shua-HomeAgent 是一个面向智能家居（IoT）场景的智能体（Agent）
 - 变更代码或讨论问题方案时，需同步记录到 [docs/WORKLOG.md](/Users/shua/Mysources/小论文/CASES拒稿后/论文代码/shua-homeAgent/docs/WORKLOG.md)，并按日期归档。
 - 开始新一轮修改前，先检查 `git status`，避免把不同批次的改动混在一起。
 - 完成项目变更后，及时更新本文档并提交对应改动。
+- 本地测试会生成日志、向量库缓存和 Python 缓存文件，这些运行产物默认不纳入版本控制。
