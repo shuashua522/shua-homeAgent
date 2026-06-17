@@ -21,6 +21,11 @@ Shua-HomeAgent 是一个面向智能家居（IoT）场景的智能体（Agent）
 - **IoT 平台集成**: HomeAssistant (API)
 - **LLM 驱动**: 基于 OpenAI 兼容接口，可接入 `GPT-5-mini`、`GPT-5.4` 等模型；当前默认配置为 `mygac / gpt-5.4`
 
+## 开发环境
+
+- 当前推荐的 Conda 环境名为 `shuaSmartHome_env`。
+- 可使用 `conda env create -f environment.yml` 创建环境，再用 `conda activate shuaSmartHome_env` 激活。
+
 ## 系统架构
 
 项目核心职责涵盖：

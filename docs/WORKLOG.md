@@ -20,3 +20,7 @@
   - 忽略 `__pycache__`、`.pyc`、`.DS_Store`、本地 `.idea` 状态文件。
   - 忽略测试日志目录、Chroma 向量库目录和 `dialogue_records.txt`。
   - 恢复 `method_call_status.json` 到默认空状态。
+- 复制当前 Conda 环境：
+  - 从 `mySmart_env` 克隆出新环境 `shuaSmartHome_env`。
+  - 校验新环境可正常导入 `langchain` 和 `sentence_transformers`。
+  - 刷新 `environment.yml` 为 `shuaSmartHome_env` 的实际导出结果，并移除机器相关的 `prefix`。
