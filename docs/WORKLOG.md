@@ -24,3 +24,13 @@
   - 从 `mySmart_env` 克隆出新环境 `shuaSmartHome_env`。
   - 校验新环境可正常导入 `langchain` 和 `sentence_transformers`。
   - 刷新 `environment.yml` 为 `shuaSmartHome_env` 的实际导出结果，并移除机器相关的 `prefix`。
+- 开始确认 `CASES` 投稿归档分支范围：
+  - 当前分支为 `master`，相对 `origin/master` 超前 3 个提交，远程已配置可直接推送。
+  - 当前未提交内容只剩：
+    - `.idea/smartHomeAgent.iml`：仅 Python SDK 名从 `mySmart_env` 变为 `shuaSmartHome_env`。
+    - `AGENTS.md`：项目协作约定文件。
+    - `项目记忆实现分析.md`：项目记忆机制分析文档。
+  - 初步判断：`.idea` 更像本地开发环境文件，不建议放入 `CASES` 归档；两个文档是否归档取决于你是否希望把“项目说明/协作约定”也作为旧版本的一部分保留。
+- 确认归档策略：
+  - `CASES` 归档分支只额外纳入 `项目记忆实现分析.md`。
+  - `.idea/smartHomeAgent.iml` 和 `AGENTS.md` 不进入归档分支。
